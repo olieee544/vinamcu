@@ -1,0 +1,17 @@
+# rank net  force_value  signal_prob  SCOAP_CC0 CC1  module  yosys_name
+1 n5077 1 0.0220 3 22 u_cpu dut.u_cpu._08962_.A
+2 n5088 0 0.9780 23 4 u_cpu dut.u_cpu._08969_.A2
+3 n5099 1 0.0161 2 24 u_cpu 
+4 n48135 1 0.0073 4 17 u_uart dut.u_uart._340_.B_N
+5 n48144 1 0.0010 4 26 u_uart dut.u_uart._343_.B
+6 n5186 1 0.0132 3 19 u_cpu dut.u_cpu._08996_.A2
+7 n5183 0 0.9690 15 3 u_cpu dut.u_cpu._08992_.B
+8 n5185 1 0.0310 4 16 u_cpu 
+9 n8055 1 0.0095 7 31 u_cpu 
+10 n8054 0 0.9905 30 6 u_cpu dut.u_cpu._09843_.C
+11 n28779 0 1.0000 257 14 u_cpu 
+12 n28778 1 0.0000 13 256 u_cpu dut.u_cpu._16036_.A
+13 n8053 0 0.9873 26 10 u_cpu 
+14 n8051 1 0.0127 9 25 u_cpu dut.u_cpu._09842_.B1
+15 n37258 0 1.0000 113 4 u_cpu dut.u_cpu.genblk2.pcpi_div._1162_.B
+16 n8048 1 0.0095 4 24 u_cpu 

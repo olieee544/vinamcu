@@ -1,0 +1,15 @@
+--- rtl/filelist_synth.f	2026-12-06 09:40:53.569511246 +0000
++++ rtl/filelist_synth.f	2026-12-06 09:41:16.660554595 +0000
+@@ -4,6 +4,12 @@
+ rtl/bus/ahb2apb.v
+ rtl/mem/ahb_flash.v
+ rtl/mem/ahb_sram.v
++rtl/mem/ahb_sram_mb.v
++rtl/mbist/mbist_algo_rom.v
++rtl/mbist/mbist_ctrl.v
++rtl/mbist/mbist_bira.v
++rtl/mbist/mbist_tdr.v
++rtl/mbist/mbist_subsys.v
+ rtl/periph/apb_uart.v
+ rtl/periph/apb_gpio.v
+ rtl/periph/apb_timer.v

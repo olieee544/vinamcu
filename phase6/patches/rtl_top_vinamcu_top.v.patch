@@ -1,0 +1,85 @@
+--- rtl/top/vinamcu_top.v	2026-12-06 09:40:53.567511246 +0000
++++ rtl/top/vinamcu_top.v	2026-12-06 09:40:53.627511254 +0000
+@@ -4,7 +4,9 @@
+ // PD_AON              = top glue, u_rstc u_pmu u_aon u_rtc u_tap
+ // Clocks: sys_clk (50 MHz), rtc_clk (32.768 kHz), tck (JTAG)
+ // Memory map: 0x0000_0000 FLASH 16K | 0x2000_0000 SRAM0 4K | 0x2000_1000 SRAM1 4K
+-// APB 0x4000_n000: 0 UART 1 GPIO 2 TIMER 3 SYSCTRL 4 SPI 5 I2C 6 WDT 7 RTC 8 AON_CTRL
++// APB 0x4000_n000: 0 UART 1 GPIO 2 TIMER 3 SYSCTRL 4 SPI 5 I2C 6 WDT 7 RTC 8 AON_CTRL 9 MBIST (Phase 6B)
++// Phase 6B: u_sram0/u_sram1 = ahb_sram_mb (MBIST port + spare row/col repair), u_mbist = engine+BIRA+APB (PD_CORE),
++//           u_mbtdr = JTAG MBIST TDRs (tck domain / CDC, PD_AON side), TAP gets MBIST_CTL / MBIST_STAT.
+ module vinamcu_top #(parameter FW_HEX = "fw/firmware.hex") (
+   input  wire        sys_clk,
+   input  wire        rtc_clk,
+@@ -51,7 +53,15 @@
+   assign core_iso_en = pmu_iso_en & ~test_mode;
+ 
+   // ---------------- JTAG TAP ----------------
+-  jtag_tap u_tap (.tck(tck), .trst_n(trst_n), .tms(tms), .tdi(tdi), .tdo(tdo), .tdo_oe(tdo_oe));
++  wire mb_sel_ctl, mb_sel_stat, mb_cdr, mb_shdr, mb_udr, mb_tdo;
++  jtag_tap u_tap (.tck(tck), .trst_n(trst_n), .tms(tms), .tdi(tdi), .tdo(tdo), .tdo_oe(tdo_oe),
++    .mb_sel_ctl(mb_sel_ctl), .mb_sel_stat(mb_sel_stat), .mb_cdr(mb_cdr), .mb_shdr(mb_shdr), .mb_udr(mb_udr), .mb_tdo(mb_tdo));
++
++  // MBIST JTAG test-data registers (tck domain) + synchronisers into sys_clk
++  wire [11:0] mb_cfg; wire mb_go; wire [71:0] mb_stat;
++  mbist_tdr u_mbtdr (.tck(tck), .trst_n(trst_n), .sys_clk(sys_clk), .sys_rst_n(rst_core_n),
++    .sel_ctl(mb_sel_ctl), .sel_stat(mb_sel_stat), .st_cdr(mb_cdr), .st_shdr(mb_shdr), .st_udr(mb_udr), .tdi(tdi),
++    .tdo_mb(mb_tdo), .cfg_sys(mb_cfg), .go_sys(mb_go), .stat_sys(mb_stat));
+ 
+   // ---------------- CPU ----------------
+   wire        mem_valid, mem_instr, mem_ready;
+@@ -97,15 +107,24 @@
+     .HTRANS(HTRANS), .HWRITE(HWRITE), .HRDATA(HRDATA_S0),
+     .HREADYOUT(HREADYOUT_S[0]), .HRESP(HRESP_S[0]));
+ 
+-  ahb_sram u_sram0 (
++  // ---- MBIST port + repair buses of the two SRAM banks ----
++  wire [1:0]  mb_tst_en; wire mb_tst_cen; wire [3:0] mb_tst_wen; wire [9:0] mb_tst_a; wire [31:0] mb_tst_d;
++  wire [31:0] mb_q0, mb_q1;
++  wire [1:0]  r0_rv, r1_rv; wire [19:0] r0_ra, r1_ra; wire r0_cv, r1_cv; wire [4:0] r0_ci, r1_ci;
++
++  ahb_sram_mb u_sram0 (
+     .HCLK(sys_clk), .HRESETn(rst_core_n), .HSEL(HSEL[1]), .HREADY(HREADY), .HADDR(HADDR),
+     .HTRANS(HTRANS), .HWRITE(HWRITE), .HSIZE(HSIZE), .HWDATA(HWDATA), .HRDATA(HRDATA_S1),
+-    .HREADYOUT(HREADYOUT_S[1]), .HRESP(HRESP_S[1]));
++    .HREADYOUT(HREADYOUT_S[1]), .HRESP(HRESP_S[1]),
++    .tst_en(mb_tst_en[0]), .tst_cen(mb_tst_cen), .tst_wen(mb_tst_wen), .tst_a(mb_tst_a), .tst_d(mb_tst_d), .tst_q(mb_q0),
++    .rep_row_v(r0_rv), .rep_row_a(r0_ra), .rep_col_v(r0_cv), .rep_col_i(r0_ci), .fi_bus(192'd0));
+ 
+-  ahb_sram u_sram1 (
++  ahb_sram_mb u_sram1 (
+     .HCLK(sys_clk), .HRESETn(rst_core_n), .HSEL(HSEL[2]), .HREADY(HREADY), .HADDR(HADDR),
+     .HTRANS(HTRANS), .HWRITE(HWRITE), .HSIZE(HSIZE), .HWDATA(HWDATA), .HRDATA(HRDATA_S2),
+-    .HREADYOUT(HREADYOUT_S[2]), .HRESP(HRESP_S[2]));
++    .HREADYOUT(HREADYOUT_S[2]), .HRESP(HRESP_S[2]),
++    .tst_en(mb_tst_en[1]), .tst_cen(mb_tst_cen), .tst_wen(mb_tst_wen), .tst_a(mb_tst_a), .tst_d(mb_tst_d), .tst_q(mb_q1),
++    .rep_row_v(r1_rv), .rep_row_a(r1_ra), .rep_col_v(r1_cv), .rep_col_i(r1_ci), .fi_bus(192'd0));
+ 
+   // ---------------- APB ----------------
+   wire [15:0]  PADDR; wire PWRITE, PENABLE; wire [31:0] PWDATA; wire [15:0] PSEL;
+@@ -116,7 +135,7 @@
+   generate for (g = 0; g < 16; g = g + 1) begin : g_prd
+     assign PRDATA_BUS[g*32 +: 32] = PRD[g];
+   end endgenerate
+-  generate for (g = 9; g < 16; g = g + 1) begin : g_unused       // unused slots -> SLVERR
++  generate for (g = 10; g < 16; g = g + 1) begin : g_unused      // unused slots -> SLVERR
+     assign PRD[g] = 32'h0; assign PREADY[g] = 1'b1; assign PSLVERR[g] = 1'b1;
+   end endgenerate
+ 
+@@ -129,6 +148,16 @@
+ 
+   wire timer_irq;  // routed to CPU IRQ in a later phase
+ 
++  // MBIST subsystem (PD_CORE): engine + BIRA + APB slot 9; control owner = test_mode ? TAP : APB
++  mbist_subsys u_mbist (.clk(sys_clk), .rst_n(rst_core_n), .test_mode(test_mode),
++    .PSEL(PSEL[9]), .PENABLE(PENABLE), .PWRITE(PWRITE), .PADDR(PADDR[11:0]), .PWDATA(PWDATA), .PRDATA(PRD[9]),
++    .PREADY(PREADY[9]), .PSLVERR(PSLVERR[9]),
++    .tap_cfg(mb_cfg), .tap_go(mb_go), .stat_o(mb_stat),
++    .tst_en(mb_tst_en), .tst_cen(mb_tst_cen), .tst_wen(mb_tst_wen), .tst_a(mb_tst_a), .tst_d(mb_tst_d),
++    .tst_q0(mb_q0), .tst_q1(mb_q1),
++    .rep0_row_v(r0_rv), .rep1_row_v(r1_rv), .rep0_row_a(r0_ra), .rep1_row_a(r1_ra),
++    .rep0_col_v(r0_cv), .rep1_col_v(r1_cv), .rep0_col_i(r0_ci), .rep1_col_i(r1_ci));
++
+   apb_uart u_uart (.PCLK(sys_clk), .PRESETn(rst_core_n), .PSEL(PSEL[0]), .PENABLE(PENABLE),
+     .PWRITE(PWRITE), .PADDR(PADDR[11:0]), .PWDATA(PWDATA), .PRDATA(PRD[0]),
+     .PREADY(PREADY[0]), .PSLVERR(PSLVERR[0]), .uart_tx(uart_tx), .uart_rx(uart_rx));

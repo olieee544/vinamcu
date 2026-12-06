@@ -1,0 +1,11 @@
+WARNING: rtl/mem/macros/flash_rom_4096x32.v:10: $readmemh(fw/firmware.hex): Not enough words in the file for the requested range [0:4095].
+WARNING: tb/tb_tdf.v:123: $readmemb(atpg_tdf/tb_pi.mem): Too many words in the file for the requested range [0:5].
+WARNING: tb/tb_tdf.v:123: $readmemb(atpg_tdf/tb_ld.mem): Too many words in the file for the requested range [0:5].
+WARNING: tb/tb_tdf.v:123: $readmemb(atpg_tdf/tb_ex.mem): Too many words in the file for the requested range [0:5].
+[tdf] INJECTED stuck-at-1 on u_aon._498_.D
+[tdf] pattern 0 chain sys0 cell 0: got 1 exp 0
+[tdf] pattern 3 chain sys0 cell 0: got 1 exp 0
+[tdf] pattern 5 chain sys0 cell 0: got 1 exp 0
+[tdf] patterns 6  scan_out compares 19422  mismatches 3
+=== TDF PATTERN SIM: FAILED ===
+tb/tb_tdf.v:138: $finish called at 273900000 (1ps)

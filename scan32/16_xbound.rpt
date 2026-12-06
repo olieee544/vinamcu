@@ -1,0 +1,6 @@
+VinaMCU memory X-bound / bypass report
+============================================================
+  u_flash.u_arr          flash_rom_4096x32     32/32 outputs bounded (mux2 S=test_mode)
+  u_sram0.u_mem          sram_sp_1024x32       32/32 outputs bounded (mux2 S=test_mode)
+  u_sram1.u_mem          sram_sp_1024x32       32/32 outputs bounded (mux2 S=test_mode)
+Total: 96 bounded outputs on 3 macros

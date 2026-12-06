@@ -1,0 +1,2 @@
+inputs matched 4459, outputs: 4511 / 4511, only in one bench: 0, compared 4511, MISMATCHING outputs: 0  (1024 random patterns)
+=== BENCH EQUIVALENCE: PASSED ===

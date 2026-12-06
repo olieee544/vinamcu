@@ -1,0 +1,3 @@
+# TIED
+PPI:u_rstc.u_sync_aon._2_/STF
+PPI:u_rstc.u_sync_core._2_/STF

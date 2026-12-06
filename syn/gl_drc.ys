@@ -1,0 +1,18 @@
+read_liberty -ignore_miss_func -ignore_miss_dir techlib/sky130_fd_sc_hd_func.lib
+delete sky130_fd_sc_hd__mux2_1 sky130_fd_sc_hd__mux2i_1
+read_verilog techlib/cells_dft_override.v
+read_verilog rtl/mem/macros/sram_sp_1024x32.v rtl/mem/macros/flash_rom_4096x32.v
+read_verilog syn/vinamcu_top.syn.v
+hierarchy -check -top vinamcu_top
+proc
+memory -nomap
+# fold mux-feedback hold logic back into flip-flop enables (needed to recognise qualified CDC captures)
+opt_dff
+flatten
+opt_clean
+write_json reports/11_gl_func.json
+delete -port vinamcu_top/test_mode
+connect -set test_mode 1'1
+opt -full
+opt_clean -purge
+write_json reports/11_gl_test.json

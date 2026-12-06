@@ -1,0 +1,88 @@
+### pre: rebuild atpg/ (18_model.json was excluded from the package by size)
+pre rc=0
+
+################ 7B-2 stage: sel ################
+[   1.1s] bench 61124 nodes, 108572 faults, LBIST observes 4104 sys scan cells, 8192 patterns, 32 chains
+[   2.8s] candidate nets: no real net name 35951, candidate 19955, cone has rtc/tck/async/clock source 757
+[  97.3s] patterns built + simulated (chain length 129)
+[ 113.0s] baseline coverage 73.69 %  (80002/108572), undetected 28570
+[ 118.3s] 7130 candidate nets can newly detect at least one of the 15000 sampled undetected faults
+[ 118.4s] greedy: 128 observation points cover 6518 of 15000 sampled faults
+[ 132.1s]     1024 patterns: no OP   68972 =  63.53 %   with 128 OP   83694 =  77.09 %
+[ 154.4s]     4096 patterns: no OP   76130 =  70.12 %   with 128 OP   89701 =  82.62 %
+[ 181.8s]     8192 patterns: no OP   80002 =  73.69 %   with 128 OP   92202 =  84.92 %
+[ 198.5s]   first   1 OP: 81901 = 75.43 % at 8192 patterns
+[ 208.1s]   first   2 OP: 82605 = 76.08 % at 8192 patterns
+[ 218.8s]   first   4 OP: 83127 = 76.56 % at 8192 patterns
+[ 228.0s]   first   8 OP: 83906 = 77.28 % at 8192 patterns
+[ 236.9s]   first  16 OP: 84967 = 78.26 % at 8192 patterns
+[ 245.9s]   first  32 OP: 87053 = 80.18 % at 8192 patterns
+[ 254.7s]   first  64 OP: 89441 = 82.38 % at 8192 patterns
+[ 263.0s]   first  96 OP: 91099 = 83.91 % at 8192 patterns
+[ 270.9s]   first 128 OP: 92202 = 84.92 % at 8192 patterns
+[ 270.9s] wrote /home/claude/cr7c/VinaMCU_DFT/tp/ops.txt, tp_report.rpt
+[7B-2] stage sel OK (18:29:39)
+
+################ 7B-2 stage: ins ################
+LBIST observation points inserted: 128  (scan/pre_flat.json -> scan_tp/pre_flat.json)
+structural check: 128 observation flops expected, original cells/ports/netnames untouched except the additions
+=== LBIST OP INSERTION CHECK: PASSED ===
+Scan flip-flops : 4554   Non-scan : 0   Coverage : 100.00 %
+Replaced cell types:
+chains 10  scan flops 4554  on chains 4554  sys chains 8 (len 529..530)  SCE nets 1
+=== SCAN JSON CHECK: PASSED ===
+  u_sram1.u_scol         sram_col_1024x1        1 outputs bounded (mux2 S=test_mode)
+Total: 98 bounded outputs on 5 macros
+VinaMCU X-source DRC (test_mode=1): macros=5  violations=0
+=== X-SOURCE DRC: PASSED ===
+[7B-2] stage ins OK (18:30:36)
+
+################ 7B-2 stage: mdl ################
+Primary outputs: 85   bench gates: 56663  {'NOT': 17341, 'AND': 21507, 'OR': 16680, 'XOR': 1135}
+Written: atpg_tp/vinamcu.bench, atpg_tp/vinamcu.map.json
+ATPG model self-check: 4639 outputs x 64 patterns, mismatches 0
+=== ATPG MODEL CHECK: PASSED ===
+old bench: 4459 inputs / 4511 outputs;  new bench: 4587 inputs / 4639 outputs
+(1) old outputs compared 4511, different in the new bench: 0 functional + 7 scan_out chain-end pins  (1024 random patterns, OP flops random)
+(1b) scan_out pins checked against the last cell of their chain in the new design: 10, wrong: 0
+(2) observation points checked 128, observing a different net than selected: 0
+=== LBIST OP END-TO-END CHECK: PASSED ===
+[7B-2] stage mdl OK (18:31:20)
+
+################ 7B-2 stage: cov ################
+      512 patterns :   79792   73.19 %
+     1024 patterns :   83731   76.80 %
+     2048 patterns :   86383   79.24 %
+     4096 patterns :   89242   81.86 %
+     8192 patterns :   91599   84.02 %
+undetected after 8192 patterns: 17419
+---- comparison (same tool, same 32-chain wiring, same PRPG seed) ----
+(run Phase 7B-1 for the 'without points' numbers)
+with 128 observation points:
+     2048 patterns :   86383   79.24 %
+     4096 patterns :   89242   81.86 %
+     8192 patterns :   91599   84.02 %
+[7B-2] stage cov OK (18:33:13)
+
+################ 7B-2 stage: chk ################
+
+Chains traced OK: 10/10   flip-flops: 4554   on chains: 4554
+Errors: 0
+=== SCAN CHAIN TRACE: PASSED ===
+
+Violations: 0
+Violations: 0   (waived: 0)
+=== GATE DFT-DRC/CDC: PASSED ===
+probe netlist: 128 observation flops kept alive, 0 negative controls -> scan_tp/probe/p1.json
+probe netlist: 128 observation flops kept alive, 3 negative controls -> scan_tp/probe/p2.json
+  negative control u_probe_neg_0 observes u_mbtdr._258_.Y
+  negative control u_probe_neg_1 observes u_mbtdr._511_.Y
+  negative control u_probe_neg_2 observes u_rtc._0625_.X
+[85] R0 original  : sys_clk FF bits 4162
+[85] R1 probe     : sys_clk FF bits 4290 (expected 4162 + 128 = 4290)   Violations: 0 Violations: 0   (waived: 0) 
+[85] R2 negative  : negative controls flagged 3 of 3; observation flops flagged 0 (must be 0)
+=== LBIST OP CDC PROBE: PASSED ===
+[7B-2] stage chk OK (18:39:12)
+
+######## PHASE 7B-2 (sel ins mdl cov chk) DONE ########
+RUN_ALL_RC=0

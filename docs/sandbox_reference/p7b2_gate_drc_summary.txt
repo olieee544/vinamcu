@@ -1,0 +1,3 @@
+Violations: 0
+Violations: 0   (waived: 0)
+=== GATE DFT-DRC/CDC: PASSED ===

@@ -1,0 +1,5 @@
+edt_comp: xor2 -> xnor2 (first occurrence, output pin renamed)
+[PASS] mutant of edt_comp detected: Unproven $equiv $auto$equiv_make.cc:260:find_same_wires$391: \dout_gold [3] \dout_gate [3]
+edt_decomp: xor2 -> xnor2 (first occurrence, output pin renamed)
+[PASS] mutant of edt_decomp detected: Unproven $equiv $auto$equiv_make.cc:297:find_same_wires$536: \nxt_gold [3] \nxt_gate [3]
+=== EDT LEC SELF-TEST: PASSED (2/2) ===

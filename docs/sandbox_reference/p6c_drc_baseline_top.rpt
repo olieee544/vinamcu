@@ -1,0 +1,15 @@
+VinaMCU RTL DFT DRC (test_mode = 1 netlist)
+============================================================
+Violations: 0
+
+Scan-readiness summary (flip-flop bits per clock domain)
+  rtc_clk   :   141 FF bits,   0 negedge,    0 without async/sync reset
+  sys_clk   :  2060 FF bits,   0 negedge,  622 without async/sync reset
+  tck       :    59 FF bits,   2 negedge,    0 without async/sync reset
+  TOTAL     :  2260 FF bits
+
+Memories (need scan bypass / MBIST later)
+     32 x 32  domain=sys_clk  ./rtl/core/picorv32.v:203.13-203.20
+   4096 x 32  domain=sys_clk  ./rtl/mem/macros/flash_rom_4096x32.v:9.14-9.17
+   1024 x 32  domain=sys_clk  ./rtl/mem/macros/sram_sp_1024x32.v:12.14-12.17
+   1024 x 32  domain=sys_clk  ./rtl/mem/macros/sram_sp_1024x32.v:12.14-12.17

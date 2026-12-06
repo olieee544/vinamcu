@@ -1,0 +1,11 @@
+read_liberty -ignore_miss_func -ignore_miss_dir /home/oliee/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_verilog -lib rtl/mem/macros/macros_bb.v
+read_verilog syn/vinamcu_top.dft_tp.v
+read_verilog scan_tp/xchk_w.v
+hierarchy -check -top chk_top
+flatten
+# keep the macro instances so the checker can see whether their Q bits still have loads
+setattr -set keep 1 t:sram_sp_1024x32 t:flash_rom_4096x32 t:sram_col_1024x1
+opt -full
+opt_clean -purge
+write_json scan_tp/16_xchk.json

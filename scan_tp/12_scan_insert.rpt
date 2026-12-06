@@ -1,0 +1,23 @@
+VinaMCU scan insertion report
+============================================================
+Scan flip-flops : 4554   Non-scan : 0   Coverage : 100.00 %
+Replaced cell types:
+  sky130_fd_sc_hd__dfrtn_1     -> sky130_fd_sc_hd__sdfrtn_1          2
+  sky130_fd_sc_hd__dfrtp_1     -> sky130_fd_sc_hd__sdfrtp_1       2173
+  sky130_fd_sc_hd__dfstp_2     -> sky130_fd_sc_hd__sdfstp_2        161
+  sky130_fd_sc_hd__dfxtp_1     -> sky130_fd_sc_hd__sdfxtp_1       2218
+
+Chains (negative-edge flops placed first):
+  sys0   domain=sys  length=  530  negedge=0
+  sys1   domain=sys  length=  530  negedge=0
+  sys2   domain=sys  length=  530  negedge=0
+  sys3   domain=sys  length=  530  negedge=0
+  sys4   domain=sys  length=  530  negedge=0
+  sys5   domain=sys  length=  529  negedge=0
+  sys6   domain=sys  length=  529  negedge=0
+  sys7   domain=sys  length=  529  negedge=0
+  rtc0   domain=rtc  length=  143  negedge=0
+  tck0   domain=tck  length=  174  negedge=2
+
+Test ports added: scan_en, scan_in_sys[7:0]/scan_out_sys[7:0], scan_in_rtc[0:0]/scan_out_rtc[0:0], scan_in_tck[0:0]/scan_out_tck[0:0]
+SCE = scan_en & test_mode (cell u_dft_scan_en_and)

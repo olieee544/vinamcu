@@ -1,0 +1,11 @@
+--- scripts/10m_gl_sim_mul.sh	2026-12-05 07:31:14.000000000 +0000
++++ scripts/10m_gl_sim_mul.sh	2026-12-06 10:32:20.140011573 +0000
+@@ -13,7 +13,7 @@
+ fi
+ echo "cell models: $MODEL"
+ iverilog -g2012 -DGATE_SIM -o reports/gl_sim_m.out $CELLS syn/vinamcu_top.syn.v \
+-  rtl/mem/macros/sram_sp_1024x32.v rtl/mem/macros/flash_rom_4096x32.v \
++  rtl/mem/macros/sram_sp_1024x32.v rtl/mem/macros/flash_rom_4096x32.v rtl/mem/macros/sram_col_1024x1.v \
+   $(tr '\n' ' ' < tb/filelist_tb.f) tb/tb_vinamcu.v tb/mul_probe.v
+ vvp reports/gl_sim_m.out | tee reports/10_gl_sim_m.log
+ grep -q "SYSTEM SIM \[GATE\]: PASSED" reports/10_gl_sim_m.log

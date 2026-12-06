@@ -1,0 +1,10 @@
+EDT 32 chains, 3047 cells, 2 in-channels x 104 edges = 208 free bits/pattern
+(a) P(all k care bits encodable in one pattern):
+    k=20: 100%   k=60: 100%   k=100: 100%   k=140: 100%   k=170: 100%   k=190: 93%   k=200: 58%
+(b) merging capacity (random cubes of m care bits per fault):
+    m= 3:   68.0 cubes / pattern, pattern full at   198 care bits  (vars 208)
+    m= 5:   40.6 cubes / pattern, pattern full at   196 care bits  (vars 208)
+    m=10:   19.9 cubes / pattern, pattern full at   193 care bits  (vars 208)
+    m=20:   10.0 cubes / pattern, pattern full at   193 care bits  (vars 208)
+    m=40:    4.9 cubes / pattern, pattern full at   192 care bits  (vars 208)
+All solutions verified against every care bit.

@@ -1,0 +1,18 @@
+# undetected faults by dominant source module (label = scan-cell prefix of the first labelled fanin)
+module            total      REDUNDANT TESTABLE (top-   UNOBSERVABLE
+u_cpu               875            863             12              0
+u_apb               624            623              1              0
+u_aon               233            233              0              0
+u_bridge             84             84              0              0
+u_gpio               64             64              0              0
+u_i2c                50             50              0              0
+u_tap                48             16              0             32
+u_rtc                39             26             13              0
+u_uart               33             33              0              0
+u_sram1              22             22              0              0
+PI                   21              1              0             20
+u_sram0              21             21              0              0
+u_timer              10             10              0              0
+u_rstc                8              0              0              8
+u_spi                 7              7              0              0
+u_wdt                 7              7              0              0

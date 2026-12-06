@@ -1,0 +1,10 @@
+WARNING: rtl/mem/macros/flash_rom_4096x32.v:10: $readmemh(fw/firmware.hex): Not enough words in the file for the requested range [0:4095].
+WARNING: tb/tb_chip_atpg.v:117: $readmemb(atpg_tdf/tb_pi.mem): Too many words in the file for the requested range [0:15].
+WARNING: tb/tb_chip_atpg.v:117: $readmemb(atpg_tdf/tb_ld.mem): Too many words in the file for the requested range [0:15].
+WARNING: tb/tb_chip_atpg.v:117: $readmemb(atpg_tdf/tb_ex.mem): Too many words in the file for the requested range [0:15].
+WARNING: tb/tb_chip_atpg.v:118: $readmemb(atpg_tdf/tb_mk.mem): Too many words in the file for the requested range [0:15].
+WARNING: tb/tb_chip_atpg.v:118: $readmemb(atpg_tdf/tb_po.mem): Too many words in the file for the requested range [0:15].
+[chip-tdf] PLL locked at 8350000 ns (ref 500.0 ns -> PLL 100.00 ns)
+[chip-tdf] patterns 16  scan_out compares 51792 (mismatch 0)  PO compares 0 (mismatch 0)  clock errors 0
+=== CHIP TDF PATTERN SIM (OCC): PASSED ===
+tb/tb_chip_atpg.v:141: $finish called at 676950000 (1ps)

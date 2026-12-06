@@ -1,0 +1,9 @@
+probe netlist: 128 observation flops kept alive, 0 negative controls -> /home/claude/w7/work/scan_tp/probe/p1.json
+probe netlist: 128 observation flops kept alive, 3 negative controls -> /home/claude/w7/work/scan_tp/probe/p2.json
+  negative control u_probe_neg_0 observes u_mbtdr._258_.Y
+  negative control u_probe_neg_1 observes u_mbtdr._511_.Y
+  negative control u_probe_neg_2 observes u_rtc._0625_.X
+[85] R0 original  : sys_clk FF bits 4162
+[85] R1 probe     : sys_clk FF bits 4290 (expected 4162 + 128 = 4290)   Violations: 0 Violations: 0   (waived: 0) 
+[85] R2 negative  : negative controls flagged 3 of 3; observation flops flagged 0 (must be 0)
+=== LBIST OP CDC PROBE: PASSED ===

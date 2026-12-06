@@ -1,0 +1,935 @@
+library (sky130_fd_sc_hd_func) {
+  /* FUNCTIONAL-ONLY subset, placeholder timing. NOT for STA. See gen_func_lib.py */
+  delay_model : table_lookup;
+  time_unit : "1ns";
+  voltage_unit : "1V";
+  current_unit : "1mA";
+  capacitive_load_unit (1, pf);
+  pulling_resistance_unit : "1kohm";
+  leakage_power_unit : "1nW";
+  nom_voltage : 1.8;
+  nom_temperature : 25;
+  nom_process : 1;
+  default_max_transition : 1.5;
+  default_input_pin_cap : 0.002;
+  default_output_pin_cap : 0.0;
+  default_inout_pin_cap : 0.002;
+  default_fanout_load : 1;
+  cell (sky130_fd_sc_hd__inv_1) {
+    area : 3.7536;
+    pin (A) { direction : input; capacitance : 0.002; }
+    pin (Y) { direction : output; function : "!A";
+      timing () { related_pin : "A"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__buf_1) {
+    area : 3.7536;
+    pin (A) { direction : input; capacitance : 0.002; }
+    pin (X) { direction : output; function : "A";
+      timing () { related_pin : "A"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__clkbuf_1) {
+    area : 3.7536;
+    dont_use : true;
+    pin (A) { direction : input; capacitance : 0.002; }
+    pin (X) { direction : output; function : "A";
+      timing () { related_pin : "A"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__nand2_1) {
+    area : 3.7536;
+    pin (A) { direction : input; capacitance : 0.002; }
+    pin (B) { direction : input; capacitance : 0.002; }
+    pin (Y) { direction : output; function : "!(A&B)";
+      timing () { related_pin : "A"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__nor2_1) {
+    area : 3.7536;
+    pin (A) { direction : input; capacitance : 0.002; }
+    pin (B) { direction : input; capacitance : 0.002; }
+    pin (Y) { direction : output; function : "!(A|B)";
+      timing () { related_pin : "A"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__and2_1) {
+    area : 6.256;
+    pin (A) { direction : input; capacitance : 0.002; }
+    pin (B) { direction : input; capacitance : 0.002; }
+    pin (X) { direction : output; function : "(A&B)";
+      timing () { related_pin : "A"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__or2_1) {
+    area : 6.256;
+    pin (A) { direction : input; capacitance : 0.002; }
+    pin (B) { direction : input; capacitance : 0.002; }
+    pin (X) { direction : output; function : "(A|B)";
+      timing () { related_pin : "A"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__nand3_1) {
+    area : 5.0048;
+    pin (A) { direction : input; capacitance : 0.002; }
+    pin (B) { direction : input; capacitance : 0.002; }
+    pin (C) { direction : input; capacitance : 0.002; }
+    pin (Y) { direction : output; function : "!(A&B&C)";
+      timing () { related_pin : "A"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "C"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__nor3_1) {
+    area : 5.0048;
+    pin (A) { direction : input; capacitance : 0.002; }
+    pin (B) { direction : input; capacitance : 0.002; }
+    pin (C) { direction : input; capacitance : 0.002; }
+    pin (Y) { direction : output; function : "!(A|B|C)";
+      timing () { related_pin : "A"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "C"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__and3_1) {
+    area : 6.256;
+    pin (A) { direction : input; capacitance : 0.002; }
+    pin (B) { direction : input; capacitance : 0.002; }
+    pin (C) { direction : input; capacitance : 0.002; }
+    pin (X) { direction : output; function : "(A&B&C)";
+      timing () { related_pin : "A"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "C"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__or3_1) {
+    area : 6.256;
+    pin (A) { direction : input; capacitance : 0.002; }
+    pin (B) { direction : input; capacitance : 0.002; }
+    pin (C) { direction : input; capacitance : 0.002; }
+    pin (X) { direction : output; function : "(A|B|C)";
+      timing () { related_pin : "A"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "C"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__nand4_1) {
+    area : 6.256;
+    pin (A) { direction : input; capacitance : 0.002; }
+    pin (B) { direction : input; capacitance : 0.002; }
+    pin (C) { direction : input; capacitance : 0.002; }
+    pin (D) { direction : input; capacitance : 0.002; }
+    pin (Y) { direction : output; function : "!(A&B&C&D)";
+      timing () { related_pin : "A"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "C"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "D"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__nor4_1) {
+    area : 6.256;
+    pin (A) { direction : input; capacitance : 0.002; }
+    pin (B) { direction : input; capacitance : 0.002; }
+    pin (C) { direction : input; capacitance : 0.002; }
+    pin (D) { direction : input; capacitance : 0.002; }
+    pin (Y) { direction : output; function : "!(A|B|C|D)";
+      timing () { related_pin : "A"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "C"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "D"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__and4_1) {
+    area : 8.7584;
+    pin (A) { direction : input; capacitance : 0.002; }
+    pin (B) { direction : input; capacitance : 0.002; }
+    pin (C) { direction : input; capacitance : 0.002; }
+    pin (D) { direction : input; capacitance : 0.002; }
+    pin (X) { direction : output; function : "(A&B&C&D)";
+      timing () { related_pin : "A"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "C"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "D"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__or4_1) {
+    area : 7.5072;
+    pin (A) { direction : input; capacitance : 0.002; }
+    pin (B) { direction : input; capacitance : 0.002; }
+    pin (C) { direction : input; capacitance : 0.002; }
+    pin (D) { direction : input; capacitance : 0.002; }
+    pin (X) { direction : output; function : "(A|B|C|D)";
+      timing () { related_pin : "A"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "C"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "D"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__nand2b_1) {
+    area : 6.256;
+    pin (A_N) { direction : input; capacitance : 0.002; }
+    pin (B) { direction : input; capacitance : 0.002; }
+    pin (Y) { direction : output; function : "!(!A_N&B)";
+      timing () { related_pin : "A_N"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__nor2b_1) {
+    area : 6.256;
+    pin (A) { direction : input; capacitance : 0.002; }
+    pin (B_N) { direction : input; capacitance : 0.002; }
+    pin (Y) { direction : output; function : "!(A|!B_N)";
+      timing () { related_pin : "A"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B_N"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__and2b_1) {
+    area : 7.5072;
+    pin (A_N) { direction : input; capacitance : 0.002; }
+    pin (B) { direction : input; capacitance : 0.002; }
+    pin (X) { direction : output; function : "(!A_N&B)";
+      timing () { related_pin : "A_N"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__or2b_1) {
+    area : 7.5072;
+    pin (A) { direction : input; capacitance : 0.002; }
+    pin (B_N) { direction : input; capacitance : 0.002; }
+    pin (X) { direction : output; function : "(A|!B_N)";
+      timing () { related_pin : "A"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B_N"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__xor2_1) {
+    area : 8.7584;
+    pin (A) { direction : input; capacitance : 0.002; }
+    pin (B) { direction : input; capacitance : 0.002; }
+    pin (X) { direction : output; function : "(A^B)";
+      timing () { related_pin : "A"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__xnor2_1) {
+    area : 8.7584;
+    pin (A) { direction : input; capacitance : 0.002; }
+    pin (B) { direction : input; capacitance : 0.002; }
+    pin (Y) { direction : output; function : "!(A^B)";
+      timing () { related_pin : "A"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__xor3_1) {
+    area : 23.7728;
+    pin (A) { direction : input; capacitance : 0.002; }
+    pin (B) { direction : input; capacitance : 0.002; }
+    pin (C) { direction : input; capacitance : 0.002; }
+    pin (X) { direction : output; function : "(A^B^C)";
+      timing () { related_pin : "A"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "C"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__mux2_1) {
+    area : 11.2608;
+    pin (A0) { direction : input; capacitance : 0.002; }
+    pin (A1) { direction : input; capacitance : 0.002; }
+    pin (S) { direction : input; capacitance : 0.002; }
+    pin (X) { direction : output; function : "((A0&!S)|(A1&S))";
+      timing () { related_pin : "A0"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "A1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "S"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__mux2i_1) {
+    area : 10.0096;
+    pin (A0) { direction : input; capacitance : 0.002; }
+    pin (A1) { direction : input; capacitance : 0.002; }
+    pin (S) { direction : input; capacitance : 0.002; }
+    pin (Y) { direction : output; function : "!((A0&!S)|(A1&S))";
+      timing () { related_pin : "A0"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "A1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "S"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__maj3_1) {
+    area : 10.0096;
+    pin (A) { direction : input; capacitance : 0.002; }
+    pin (B) { direction : input; capacitance : 0.002; }
+    pin (C) { direction : input; capacitance : 0.002; }
+    pin (X) { direction : output; function : "((A&B)|(A&C)|(B&C))";
+      timing () { related_pin : "A"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "C"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__a21oi_1) {
+    area : 5.0048;
+    pin (A1) { direction : input; capacitance : 0.002; }
+    pin (A2) { direction : input; capacitance : 0.002; }
+    pin (B1) { direction : input; capacitance : 0.002; }
+    pin (Y) { direction : output; function : "!((A1&A2)|B1)";
+      timing () { related_pin : "A1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "A2"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__o21ai_0) {
+    area : 5.0048;
+    pin (A1) { direction : input; capacitance : 0.002; }
+    pin (A2) { direction : input; capacitance : 0.002; }
+    pin (B1) { direction : input; capacitance : 0.002; }
+    pin (Y) { direction : output; function : "!((A1|A2)&B1)";
+      timing () { related_pin : "A1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "A2"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__a21o_1) {
+    area : 7.5072;
+    pin (A1) { direction : input; capacitance : 0.002; }
+    pin (A2) { direction : input; capacitance : 0.002; }
+    pin (B1) { direction : input; capacitance : 0.002; }
+    pin (X) { direction : output; function : "((A1&A2)|B1)";
+      timing () { related_pin : "A1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "A2"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__o21a_1) {
+    area : 7.5072;
+    pin (A1) { direction : input; capacitance : 0.002; }
+    pin (A2) { direction : input; capacitance : 0.002; }
+    pin (B1) { direction : input; capacitance : 0.002; }
+    pin (X) { direction : output; function : "((A1|A2)&B1)";
+      timing () { related_pin : "A1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "A2"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__a22oi_1) {
+    area : 7.5072;
+    pin (A1) { direction : input; capacitance : 0.002; }
+    pin (A2) { direction : input; capacitance : 0.002; }
+    pin (B1) { direction : input; capacitance : 0.002; }
+    pin (B2) { direction : input; capacitance : 0.002; }
+    pin (Y) { direction : output; function : "!((A1&A2)|(B1&B2))";
+      timing () { related_pin : "A1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "A2"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B2"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__o22ai_1) {
+    area : 6.256;
+    pin (A1) { direction : input; capacitance : 0.002; }
+    pin (A2) { direction : input; capacitance : 0.002; }
+    pin (B1) { direction : input; capacitance : 0.002; }
+    pin (B2) { direction : input; capacitance : 0.002; }
+    pin (Y) { direction : output; function : "!((A1|A2)&(B1|B2))";
+      timing () { related_pin : "A1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "A2"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B2"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__a22o_1) {
+    area : 8.7584;
+    pin (A1) { direction : input; capacitance : 0.002; }
+    pin (A2) { direction : input; capacitance : 0.002; }
+    pin (B1) { direction : input; capacitance : 0.002; }
+    pin (B2) { direction : input; capacitance : 0.002; }
+    pin (X) { direction : output; function : "((A1&A2)|(B1&B2))";
+      timing () { related_pin : "A1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "A2"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B2"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__o22a_1) {
+    area : 8.7584;
+    pin (A1) { direction : input; capacitance : 0.002; }
+    pin (A2) { direction : input; capacitance : 0.002; }
+    pin (B1) { direction : input; capacitance : 0.002; }
+    pin (B2) { direction : input; capacitance : 0.002; }
+    pin (X) { direction : output; function : "((A1|A2)&(B1|B2))";
+      timing () { related_pin : "A1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "A2"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B2"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__a211oi_1) {
+    area : 7.5072;
+    pin (A1) { direction : input; capacitance : 0.002; }
+    pin (A2) { direction : input; capacitance : 0.002; }
+    pin (B1) { direction : input; capacitance : 0.002; }
+    pin (C1) { direction : input; capacitance : 0.002; }
+    pin (Y) { direction : output; function : "!((A1&A2)|B1|C1)";
+      timing () { related_pin : "A1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "A2"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "C1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__o211ai_1) {
+    area : 7.5072;
+    pin (A1) { direction : input; capacitance : 0.002; }
+    pin (A2) { direction : input; capacitance : 0.002; }
+    pin (B1) { direction : input; capacitance : 0.002; }
+    pin (C1) { direction : input; capacitance : 0.002; }
+    pin (Y) { direction : output; function : "!((A1|A2)&B1&C1)";
+      timing () { related_pin : "A1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "A2"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "C1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__a31oi_1) {
+    area : 6.256;
+    pin (A1) { direction : input; capacitance : 0.002; }
+    pin (A2) { direction : input; capacitance : 0.002; }
+    pin (A3) { direction : input; capacitance : 0.002; }
+    pin (B1) { direction : input; capacitance : 0.002; }
+    pin (Y) { direction : output; function : "!((A1&A2&A3)|B1)";
+      timing () { related_pin : "A1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "A2"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "A3"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__o31ai_1) {
+    area : 7.5072;
+    pin (A1) { direction : input; capacitance : 0.002; }
+    pin (A2) { direction : input; capacitance : 0.002; }
+    pin (A3) { direction : input; capacitance : 0.002; }
+    pin (B1) { direction : input; capacitance : 0.002; }
+    pin (Y) { direction : output; function : "!((A1|A2|A3)&B1)";
+      timing () { related_pin : "A1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "A2"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "A3"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__a32oi_1) {
+    area : 8.7584;
+    pin (A1) { direction : input; capacitance : 0.002; }
+    pin (A2) { direction : input; capacitance : 0.002; }
+    pin (A3) { direction : input; capacitance : 0.002; }
+    pin (B1) { direction : input; capacitance : 0.002; }
+    pin (B2) { direction : input; capacitance : 0.002; }
+    pin (Y) { direction : output; function : "!((A1&A2&A3)|(B1&B2))";
+      timing () { related_pin : "A1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "A2"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "A3"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B2"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__a221oi_1) {
+    area : 8.7584;
+    pin (A1) { direction : input; capacitance : 0.002; }
+    pin (A2) { direction : input; capacitance : 0.002; }
+    pin (B1) { direction : input; capacitance : 0.002; }
+    pin (B2) { direction : input; capacitance : 0.002; }
+    pin (C1) { direction : input; capacitance : 0.002; }
+    pin (Y) { direction : output; function : "!((A1&A2)|(B1&B2)|C1)";
+      timing () { related_pin : "A1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "A2"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B2"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "C1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__o221ai_1) {
+    area : 8.7584;
+    pin (A1) { direction : input; capacitance : 0.002; }
+    pin (A2) { direction : input; capacitance : 0.002; }
+    pin (B1) { direction : input; capacitance : 0.002; }
+    pin (B2) { direction : input; capacitance : 0.002; }
+    pin (C1) { direction : input; capacitance : 0.002; }
+    pin (Y) { direction : output; function : "!((A1|A2)&(B1|B2)&C1)";
+      timing () { related_pin : "A1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "A2"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B2"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "C1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__a311oi_1) {
+    area : 8.7584;
+    pin (A1) { direction : input; capacitance : 0.002; }
+    pin (A2) { direction : input; capacitance : 0.002; }
+    pin (A3) { direction : input; capacitance : 0.002; }
+    pin (B1) { direction : input; capacitance : 0.002; }
+    pin (C1) { direction : input; capacitance : 0.002; }
+    pin (Y) { direction : output; function : "!((A1&A2&A3)|B1|C1)";
+      timing () { related_pin : "A1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "A2"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "A3"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "C1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__o311ai_0) {
+    area : 8.7584;
+    pin (A1) { direction : input; capacitance : 0.002; }
+    pin (A2) { direction : input; capacitance : 0.002; }
+    pin (A3) { direction : input; capacitance : 0.002; }
+    pin (B1) { direction : input; capacitance : 0.002; }
+    pin (C1) { direction : input; capacitance : 0.002; }
+    pin (Y) { direction : output; function : "!((A1|A2|A3)&B1&C1)";
+      timing () { related_pin : "A1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "A2"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "A3"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "C1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__a41oi_1) {
+    area : 8.7584;
+    pin (A1) { direction : input; capacitance : 0.002; }
+    pin (A2) { direction : input; capacitance : 0.002; }
+    pin (A3) { direction : input; capacitance : 0.002; }
+    pin (A4) { direction : input; capacitance : 0.002; }
+    pin (B1) { direction : input; capacitance : 0.002; }
+    pin (Y) { direction : output; function : "!((A1&A2&A3&A4)|B1)";
+      timing () { related_pin : "A1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "A2"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "A3"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "A4"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__o41ai_1) {
+    area : 8.7584;
+    pin (A1) { direction : input; capacitance : 0.002; }
+    pin (A2) { direction : input; capacitance : 0.002; }
+    pin (A3) { direction : input; capacitance : 0.002; }
+    pin (A4) { direction : input; capacitance : 0.002; }
+    pin (B1) { direction : input; capacitance : 0.002; }
+    pin (Y) { direction : output; function : "!((A1|A2|A3|A4)&B1)";
+      timing () { related_pin : "A1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "A2"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "A3"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "A4"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__a2bb2oi_1) {
+    area : 8.7584;
+    pin (A1_N) { direction : input; capacitance : 0.002; }
+    pin (A2_N) { direction : input; capacitance : 0.002; }
+    pin (B1) { direction : input; capacitance : 0.002; }
+    pin (B2) { direction : input; capacitance : 0.002; }
+    pin (Y) { direction : output; function : "!((!A1_N&!A2_N)|(B1&B2))";
+      timing () { related_pin : "A1_N"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "A2_N"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B2"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__o2bb2ai_1) {
+    area : 8.7584;
+    pin (A1_N) { direction : input; capacitance : 0.002; }
+    pin (A2_N) { direction : input; capacitance : 0.002; }
+    pin (B1) { direction : input; capacitance : 0.002; }
+    pin (B2) { direction : input; capacitance : 0.002; }
+    pin (Y) { direction : output; function : "!(!(A1_N&A2_N)&(B1|B2))";
+      timing () { related_pin : "A1_N"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "A2_N"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B2"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__a21boi_0) {
+    area : 7.5072;
+    pin (A1) { direction : input; capacitance : 0.002; }
+    pin (A2) { direction : input; capacitance : 0.002; }
+    pin (B1_N) { direction : input; capacitance : 0.002; }
+    pin (Y) { direction : output; function : "!((A1&A2)|!B1_N)";
+      timing () { related_pin : "A1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "A2"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B1_N"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__o21bai_1) {
+    area : 7.5072;
+    pin (A1) { direction : input; capacitance : 0.002; }
+    pin (A2) { direction : input; capacitance : 0.002; }
+    pin (B1_N) { direction : input; capacitance : 0.002; }
+    pin (Y) { direction : output; function : "!((A1|A2)&!B1_N)";
+      timing () { related_pin : "A1"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "A2"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+      timing () { related_pin : "B1_N"; timing_sense : non_unate;
+        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__conb_1) {
+    area : 3.7536;
+    pin (HI) { direction : output; function : "1"; }
+    pin (LO) { direction : output; function : "0"; }
+  }
+  cell (sky130_fd_sc_hd__dfxtp_1) {
+    area : 20.0192;
+    ff (IQ, IQ_N) { clocked_on : "CLK"; next_state : "D"; }
+    pin (CLK) { direction : input; clock : true; capacitance : 0.002; }
+    pin (D) { direction : input; capacitance : 0.002; }
+    pin (Q) { direction : output; function : "IQ";
+      timing () { related_pin : "CLK"; timing_type : rising_edge;
+        cell_rise (scalar) { values ("0.3"); }  cell_fall (scalar) { values ("0.3"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__dfrtp_1) {
+    area : 25.024;
+    ff (IQ, IQ_N) { clocked_on : "CLK"; next_state : "D"; clear : "!RESET_B"; }
+    pin (CLK) { direction : input; clock : true; capacitance : 0.002; }
+    pin (D) { direction : input; capacitance : 0.002; }
+    pin (RESET_B) { direction : input; capacitance : 0.002; }
+    pin (Q) { direction : output; function : "IQ";
+      timing () { related_pin : "CLK"; timing_type : rising_edge;
+        cell_rise (scalar) { values ("0.3"); }  cell_fall (scalar) { values ("0.3"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__dfstp_1) {
+    area : 26.2752;
+    ff (IQ, IQ_N) { clocked_on : "CLK"; next_state : "D"; preset : "!SET_B"; }
+    pin (CLK) { direction : input; clock : true; capacitance : 0.002; }
+    pin (D) { direction : input; capacitance : 0.002; }
+    pin (SET_B) { direction : input; capacitance : 0.002; }
+    pin (Q) { direction : output; function : "IQ";
+      timing () { related_pin : "CLK"; timing_type : rising_edge;
+        cell_rise (scalar) { values ("0.3"); }  cell_fall (scalar) { values ("0.3"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+  cell (sky130_fd_sc_hd__dfrtn_1) {
+    area : 25.024;
+    ff (IQ, IQ_N) { clocked_on : "!CLK_N"; next_state : "D"; clear : "!RESET_B"; }
+    pin (CLK_N) { direction : input; clock : true; capacitance : 0.002; }
+    pin (D) { direction : input; capacitance : 0.002; }
+    pin (RESET_B) { direction : input; capacitance : 0.002; }
+    pin (Q) { direction : output; function : "IQ";
+      timing () { related_pin : "CLK_N"; timing_type : falling_edge;
+        cell_rise (scalar) { values ("0.3"); }  cell_fall (scalar) { values ("0.3"); }
+        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }
+    }
+  }
+}

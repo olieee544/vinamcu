@@ -1,0 +1,10 @@
+--- scripts/23_tdf_sim.sh	2026-12-05 08:40:09.000000000 +0000
++++ scripts/23_tdf_sim.sh	2026-12-06 10:32:20.140011573 +0000
+@@ -7,6 +7,6 @@
+ [ -f "$PDKV/primitives.v" ] && [ -f "$PDKV/sky130_fd_sc_hd.v" ] || { echo "ERROR: PDK verilog models not found"; exit 1; }
+ python3 scripts/gen_tdf_tb.py "$NET" atpg_tdf tb/tb_tdf.v
+ iverilog -g2012 -DFUNCTIONAL -DUNIT_DELAY=#1 -o atpg_tdf/tb_tdf.out "$PDKV/primitives.v" "$PDKV/sky130_fd_sc_hd.v" "$NET" \
+-  rtl/mem/macros/sram_sp_1024x32.v rtl/mem/macros/flash_rom_4096x32.v tb/tb_tdf.v
++  rtl/mem/macros/sram_sp_1024x32.v rtl/mem/macros/flash_rom_4096x32.v rtl/mem/macros/sram_col_1024x1.v tb/tb_tdf.v
+ vvp atpg_tdf/tb_tdf.out | tee "$LOG"
+ grep -q "TDF PATTERN SIM: PASSED" "$LOG"

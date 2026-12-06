@@ -1,0 +1,6 @@
+`verilator_config
+// Third-party IP: PicoRV32 is used unmodified -> its own lint findings are not fixed here.
+lint_off -file "*rtl/core/picorv32.v"
+// PicoRV32 uses a synchronous reset, VinaMCU logic uses async-assert/sync-deassert on the same
+// synchronized rst_core_n. Functionally safe (de-assertion is synchronous, see rst_sync.v).
+lint_off -rule SYNCASYNCNET -file "*rtl/top/vinamcu_top.v"

@@ -1,0 +1,67 @@
+
+======== python3 scripts/lbist_gen.py --check ========
+polynomial degree  8 primitive: yes
+polynomial degree 16 primitive: yes
+polynomial degree 32 primitive: yes
+polynomial degree 64 primitive: yes
+phase-shifter algebra (bit-level LFSR vs field delay), 64 channels: mismatches 0
+statistics over 16384 bits, 32 channels: worst |ones-0.5| = 0.0105, worst |agree-0.5| = 0.0114
+minimum circular separation over all 64 channels: 2521470033596907  (= 2^51.16)
+GEN CHECK: PASSED
+
+======== python3 scripts/70_lbist_model.py --selfcheck ========
+MISR W=8: period of the autonomous register = 255 (expect 255) ok
+MISR W=16: period of the autonomous register = 65535 (expect 65535) ok
+W=8 single-bit errors: 512 cases, aliased 0
+W=8 random error streams: 554 aliased of 150000, expected 586 +/- 24 (2^-8)  ok
+model determinism / seed sensitivity: ok (sig c46a9929 vs 78bc6e99)
+MODEL SELF-CHECK: PASSED
+
+======== bash scripts/71_lbist_engine_sim.sh ========
+[71] check phase-shifter file / polynomials
+polynomial degree  8 primitive: yes
+polynomial degree 16 primitive: yes
+polynomial degree 32 primitive: yes
+polynomial degree 64 primitive: yes
+phase-shifter algebra (bit-level LFSR vs field delay), 64 channels: mismatches 0
+statistics over 16384 bits, 32 channels: worst |ones-0.5| = 0.0105, worst |agree-0.5| = 0.0114
+minimum circular separation over all 64 channels: 2521470033596907  (= 2^51.16)
+GEN CHECK: PASSED
+[71] model self-check
+MISR W=8: period of the autonomous register = 255 (expect 255) ok
+MISR W=16: period of the autonomous register = 65535 (expect 65535) ok
+W=8 single-bit errors: 512 cases, aliased 0
+W=8 random error streams: 554 aliased of 150000, expected 586 +/- 24 (2^-8)  ok
+model determinism / seed sensitivity: ok (sig c46a9929 vs 78bc6e99)
+MODEL SELF-CHECK: PASSED
+[71] generate vectors
+cfg A: nch=32 chlen=24 W=32 npat=40: 366 runs, faults with response difference 360, signature differs 360
+cfg B: nch=16 chlen=10 W=16 npat=30: 246 runs, faults with response difference 240, signature differs 240
+cfg C: nch=32 chlen=144 W=32 npat=12: 44 runs, faults with response difference 40, signature differs 40
+[71] yosys: Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)   cxxrtl header: /opt/oai-pkgs/yowasp_yosys/share/include/backends/cxxrtl/runtime/cxxrtl/cxxrtl.h
+[71] cfg A: yosys write_cxxrtl
+[71] cfg A: g++
+[71] cfg A: running
+sessions: 366 vectors x2 + 2 bad-config; faults with response difference 360, RTL signature differs 360, mismatches 0
+checks: 734, failures: 0
+=== LBIST ENGINE RTL vs MODEL (nch=32 chlen=24 W=32): PASSED ===
+[71] cfg B: yosys write_cxxrtl
+[71] cfg B: g++
+[71] cfg B: running
+sessions: 246 vectors x2 + 2 bad-config; faults with response difference 240, RTL signature differs 240, mismatches 0
+checks: 494, failures: 0
+=== LBIST ENGINE RTL vs MODEL (nch=16 chlen=10 W=16): PASSED ===
+[71] cfg C: yosys write_cxxrtl
+[71] cfg C: g++
+[71] cfg C: running
+sessions: 44 vectors x2 + 2 bad-config; faults with response difference 40, RTL signature differs 40, mismatches 0
+checks: 90, failures: 0
+=== LBIST ENGINE RTL vs MODEL (nch=32 chlen=144 W=32): PASSED ===
+=== LBIST ENGINE SIM (all configs): PASSED ===
+
+======== bash scripts/72_lbist_synth_check.sh ========
+[72] -set NCH 32 -set CHLEN 144 -set MISR_W 32 : 779 cells, flops 190
+[72] -set NCH 16 -set CHLEN 10 -set MISR_W 16 : 632 cells, flops 154
+=== LBIST_ENGINE SYNTH CHECK: PASSED ===
+
+######## PHASE 7A DONE ########

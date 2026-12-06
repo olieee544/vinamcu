@@ -1,0 +1,20 @@
+--- scripts/14_lec_scan.sh	2026-12-05 07:31:14.000000000 +0000
++++ scripts/14_lec_scan.sh	2026-12-06 10:32:20.138011575 +0000
+@@ -17,7 +17,7 @@
+ read_verilog $OUT/lec_gold_w.v
+ hierarchy -check -top chk_top
+ flatten
+-expose -evert t:sram_sp_1024x32 t:flash_rom_4096x32
++expose -evert t:sram_sp_1024x32 t:flash_rom_4096x32 t:sram_col_1024x1
+ opt_clean
+ rename chk_top gold
+ design -stash gold
+@@ -27,7 +27,7 @@
+ read_verilog $OUT/lec_gate_w.v
+ hierarchy -check -top chk_top
+ flatten
+-expose -evert t:sram_sp_1024x32 t:flash_rom_4096x32
++expose -evert t:sram_sp_1024x32 t:flash_rom_4096x32 t:sram_col_1024x1
+ opt_clean
+ rename chk_top gate
+ design -stash gate

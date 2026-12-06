@@ -1,0 +1,12 @@
+T1 reset values
+T2 guard (key / busy)
+T3 fault-free algorithms
+T4 AHB behaviour during MBIST
+T5 detection (no BIRA)
+T6 BIRA single cell
+T7 column, row, bad spare row, CAM overflow
+T8 JTAG TDR path
+T9 random fault sets vs set-cover oracle
+  200 vectors (152 repairable, 48 unrepairable), 152 integrity sweeps, 0 wrong
+checks: 651, failures: 0, sim clocks: 13089278
+=== MBIST 6B SUBSYSTEM TEST: PASSED ===

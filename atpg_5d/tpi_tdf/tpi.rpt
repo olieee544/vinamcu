@@ -1,0 +1,10 @@
+VinaMCU test-point analysis  (mode=tdf)
+======================================================================
+Random patterns 4096 (seed 1); fault universe 100124; random-pattern-resistant (undetected) 61793
+What-if coverage with the same patterns (no netlist change):
+  baseline (random patterns only)       :  38.28 %   (+0 faults)
+  + 32 observation points               :  43.31 %   (+5037 faults)
+Coverage vs number of observation points: 1:38.57%  2:38.82%  4:39.34%  8:40.07%  16:41.24%  32:43.31%
+Cost: each observation point = 1 scan flip-flop (or one XOR input into a shared one); each control point = 1 scan flip-flop + 1 mux/AND-OR.
+Transition mode: only observation points are modelled (control points: not evaluated).
+Run time 15.1 s

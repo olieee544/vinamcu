@@ -1,0 +1,12 @@
+LBIST observation-point selection report
+======================================================================
+faults 108572, patterns 8192, chains 32, PRPG seed DEADBEEFCAFE1234
+candidates: no real net name 35951, candidate 19955, cone has rtc/tck/async/clock source 757
+selected 128 points (greedy set cover on 15000 sampled undetected faults)
+
+coverage (exact, whole universe):
+    1024 patterns: no OP  63.53 %   with OP  77.09 %   gain +13.56 points
+    4096 patterns: no OP  70.12 %   with OP  82.62 %   gain +12.50 points
+    8192 patterns: no OP  73.69 %   with OP  84.92 %   gain +11.24 points
+
+coverage vs number of OP at 8192 patterns: 1:75.43%  2:76.08%  4:76.56%  8:77.28%  16:78.26%  32:80.18%  64:82.38%  96:83.91%  128:84.92%

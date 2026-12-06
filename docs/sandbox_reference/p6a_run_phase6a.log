@@ -1,0 +1,288 @@
+
+======== python3 scripts/mbist_algo.py --check-rom ========
+ROM CHECK: PASSED
+
+======== python3 scripts/50_mbist_faultmodel.py ========
+MBIST march fault-coverage matrix -- exhaustive on 8 words x 8 bits (64 cells), memory powers up to all-0
+Checkerboard column always uses bg=0101.. with cfg_apar=1 (address-parity data); other algos: solid bg=0 / multi-bg.
+backgrounds for 'multi-bg' column: ['0x0', '0xaa', '0xcc', '0xf0']  (solid + column stripes)
+
+=== SOLID background (bg=0) : detected/total (%) ===
+fault class             MATS+ 5N      March C- 10N       March A 15N       March B 17N   Checkerboard 4N
+SAF0              64/64 (100.0%)    64/64 (100.0%)    64/64 (100.0%)    64/64 (100.0%)    64/64 (100.0%)
+SAF1              64/64 (100.0%)    64/64 (100.0%)    64/64 (100.0%)    64/64 (100.0%)    64/64 (100.0%)
+TF_up             64/64 (100.0%)    64/64 (100.0%)    64/64 (100.0%)    64/64 (100.0%)    64/64 (100.0%)
+TF_down            0/64 (  0.0%)    64/64 (100.0%)    64/64 (100.0%)    64/64 (100.0%)    32/64 ( 50.0%)
+CFin_inter    5376/7168 ( 75.0%)7168/7168 (100.0%)7168/7168 (100.0%)7168/7168 (100.0%)2688/7168 ( 37.5%)
+CFid_inter    5376/14336 ( 37.5%)14336/14336 (100.0%)14336/14336 (100.0%)14336/14336 (100.0%)2688/14336 ( 18.8%)
+CFin_intra      448/896 ( 50.0%)  896/896 (100.0%)  896/896 (100.0%)  896/896 (100.0%)  672/896 ( 75.0%)
+CFid_intra     448/1792 ( 25.0%) 896/1792 ( 50.0%) 896/1792 ( 50.0%) 896/1792 ( 50.0%) 672/1792 ( 37.5%)
+AF_noaccess         8/8 (100.0%)      8/8 (100.0%)      8/8 (100.0%)      8/8 (100.0%)      8/8 (100.0%)
+AF_alias          56/56 (100.0%)    56/56 (100.0%)    56/56 (100.0%)    56/56 (100.0%)    32/56 ( 57.1%)
+AF_multi          56/56 (100.0%)    56/56 (100.0%)    56/56 (100.0%)    56/56 (100.0%)    32/56 ( 57.1%)
+
+=== MULTI background (all stripes) : detected/total (%) ===
+fault class             MATS+ 5N      March C- 10N       March A 15N       March B 17N   Checkerboard 4N
+SAF0              64/64 (100.0%)    64/64 (100.0%)    64/64 (100.0%)    64/64 (100.0%)    64/64 (100.0%)
+SAF1              64/64 (100.0%)    64/64 (100.0%)    64/64 (100.0%)    64/64 (100.0%)    64/64 (100.0%)
+TF_up             64/64 (100.0%)    64/64 (100.0%)    64/64 (100.0%)    64/64 (100.0%)    64/64 (100.0%)
+TF_down           56/64 ( 87.5%)    64/64 (100.0%)    64/64 (100.0%)    64/64 (100.0%)    32/64 ( 50.0%)
+CFin_inter    6944/7168 ( 96.9%)7168/7168 (100.0%)7168/7168 (100.0%)7168/7168 (100.0%)2688/7168 ( 37.5%)
+CFid_inter    11816/14336 ( 82.4%)14336/14336 (100.0%)14336/14336 (100.0%)14336/14336 (100.0%)2688/14336 ( 18.8%)
+CFin_intra      840/896 ( 93.8%)  896/896 (100.0%)  896/896 (100.0%)  896/896 (100.0%)  672/896 ( 75.0%)
+CFid_intra    1432/1792 ( 79.9%)1792/1792 (100.0%)1792/1792 (100.0%)1792/1792 (100.0%) 672/1792 ( 37.5%)
+AF_noaccess         8/8 (100.0%)      8/8 (100.0%)      8/8 (100.0%)      8/8 (100.0%)      8/8 (100.0%)
+AF_alias          56/56 (100.0%)    56/56 (100.0%)    56/56 (100.0%)    56/56 (100.0%)    32/56 ( 57.1%)
+AF_multi          56/56 (100.0%)    56/56 (100.0%)    56/56 (100.0%)    56/56 (100.0%)    32/56 ( 57.1%)
+
+MODEL SELF-CHECK: PASSED
+
+======== bash scripts/52_mbist_engine_sim.sh ========
+[52] check ROM
+ROM CHECK: PASSED
+[52] gen vectors
+wrote 660 vectors -> build_mbist/vectors.txt; detected: 553
+[52] yosys version: Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+[52] yosys write_cxxrtl
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+-- Running command `read_verilog -I rtl/mbist rtl/mbist/mbist_ctrl.v; hierarchy -check -top mbist_ctrl; proc; flatten; opt -fast; write_cxxrtl build_mbist/mbist_ctrl.cpp' --
+
+1. Executing Verilog-2005 frontend: rtl/mbist/mbist_ctrl.v
+Parsing Verilog input from `rtl/mbist/mbist_ctrl.v' to AST representation.
+Generating RTLIL representation for module `\mbist_ctrl'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \mbist_ctrl
+
+2.2. Analyzing design hierarchy..
+Top module:  \mbist_ctrl
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $rtl/mbist/mbist_ctrl.v:56$proc$58 in module mbist_ctrl.
+Marked 7 switch rules as full_case in process $rtl/mbist/mbist_ctrl.v:76$proc$43 in module mbist_ctrl.
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 4 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\mbist_ctrl.$rtl/mbist/mbist_ctrl.v:76$proc$43'.
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 1 switch.
+<suppressed ~10 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\mbist_ctrl.$rtl/mbist/mbist_ctrl.v:56$proc$58'.
+     1/1: $1\mb_el$func$rtl/mbist/mbist_ctrl.v:56$2.$result[18:0]$63
+Creating decoders for process `\mbist_ctrl.$rtl/mbist/mbist_ctrl.v:76$proc$43'.
+     1/14: $0\fail_vld[0:0]
+     2/14: $0\addr[9:0]
+     3/14: $0\opi[2:0]
+     4/14: $0\elem[2:0]
+     5/14: $0\st[2:0]
+     6/14: $0\fail_xor[31:0]
+     7/14: $0\fail_addr[9:0]
+     8/14: $0\ff_elem[2:0]
+     9/14: $0\ff_act[31:0]
+    10/14: $0\ff_exp[31:0]
+    11/14: $0\ff_addr[9:0]
+    12/14: $0\fail_cnt[15:0]
+    13/14: $0\cfg_err[0:0]
+    14/14: $0\done[0:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\mbist_ctrl.\mb_el$func$rtl/mbist/mbist_ctrl.v:56$1.$result' from process `\mbist_ctrl.$rtl/mbist/mbist_ctrl.v:56$proc$58'.
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\mbist_ctrl.\done' using process `\mbist_ctrl.$rtl/mbist/mbist_ctrl.v:76$proc$43'.
+  created $adff cell `$procdff$232' with positive edge clock and positive level reset.
+Creating register for signal `\mbist_ctrl.\cfg_err' using process `\mbist_ctrl.$rtl/mbist/mbist_ctrl.v:76$proc$43'.
+  created $adff cell `$procdff$237' with positive edge clock and positive level reset.
+Creating register for signal `\mbist_ctrl.\fail_cnt' using process `\mbist_ctrl.$rtl/mbist/mbist_ctrl.v:76$proc$43'.
+  created $adff cell `$procdff$242' with positive edge clock and positive level reset.
+Creating register for signal `\mbist_ctrl.\ff_addr' using process `\mbist_ctrl.$rtl/mbist/mbist_ctrl.v:76$proc$43'.
+  created $adff cell `$procdff$247' with positive edge clock and positive level reset.
+Creating register for signal `\mbist_ctrl.\ff_exp' using process `\mbist_ctrl.$rtl/mbist/mbist_ctrl.v:76$proc$43'.
+  created $adff cell `$procdff$252' with positive edge clock and positive level reset.
+Creating register for signal `\mbist_ctrl.\ff_act' using process `\mbist_ctrl.$rtl/mbist/mbist_ctrl.v:76$proc$43'.
+  created $adff cell `$procdff$257' with positive edge clock and positive level reset.
+Creating register for signal `\mbist_ctrl.\ff_elem' using process `\mbist_ctrl.$rtl/mbist/mbist_ctrl.v:76$proc$43'.
+  created $adff cell `$procdff$262' with positive edge clock and positive level reset.
+Creating register for signal `\mbist_ctrl.\fail_vld' using process `\mbist_ctrl.$rtl/mbist/mbist_ctrl.v:76$proc$43'.
+  created $adff cell `$procdff$267' with positive edge clock and positive level reset.
+Creating register for signal `\mbist_ctrl.\fail_addr' using process `\mbist_ctrl.$rtl/mbist/mbist_ctrl.v:76$proc$43'.
+  created $adff cell `$procdff$272' with positive edge clock and positive level reset.
+Creating register for signal `\mbist_ctrl.\fail_xor' using process `\mbist_ctrl.$rtl/mbist/mbist_ctrl.v:76$proc$43'.
+  created $adff cell `$procdff$277' with positive edge clock and positive level reset.
+Creating register for signal `\mbist_ctrl.\st' using process `\mbist_ctrl.$rtl/mbist/mbist_ctrl.v:76$proc$43'.
+  created $adff cell `$procdff$282' with positive edge clock and positive level reset.
+Creating register for signal `\mbist_ctrl.\elem' using process `\mbist_ctrl.$rtl/mbist/mbist_ctrl.v:76$proc$43'.
+  created $adff cell `$procdff$287' with positive edge clock and positive level reset.
+Creating register for signal `\mbist_ctrl.\opi' using process `\mbist_ctrl.$rtl/mbist/mbist_ctrl.v:76$proc$43'.
+  created $adff cell `$procdff$292' with positive edge clock and positive level reset.
+Creating register for signal `\mbist_ctrl.\addr' using process `\mbist_ctrl.$rtl/mbist/mbist_ctrl.v:76$proc$43'.
+  created $adff cell `$procdff$297' with positive edge clock and positive level reset.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\mbist_ctrl.$rtl/mbist/mbist_ctrl.v:56$proc$58'.
+Removing empty process `mbist_ctrl.$rtl/mbist/mbist_ctrl.v:56$proc$58'.
+Found and cleaned up 10 empty switches in `\mbist_ctrl.$rtl/mbist/mbist_ctrl.v:76$proc$43'.
+Removing empty process `mbist_ctrl.$rtl/mbist/mbist_ctrl.v:76$proc$43'.
+Cleaned up 11 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mbist_ctrl.
+<suppressed ~44 debug messages>
+
+4. Executing FLATTEN pass (flatten design).
+
+5. Executing OPT pass (performing simple optimizations).
+
+5.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mbist_ctrl.
+<suppressed ~2 debug messages>
+
+5.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mbist_ctrl'.
+Computing hashes of 187 cells of `\mbist_ctrl'.
+Finding duplicate cells in `\mbist_ctrl'.
+Computing hashes of 135 cells of `\mbist_ctrl'.
+Finding duplicate cells in `\mbist_ctrl'.
+Computing hashes of 126 cells of `\mbist_ctrl'.
+Finding duplicate cells in `\mbist_ctrl'.
+<suppressed ~183 debug messages>
+Removed a total of 61 cells.
+
+5.3. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$287 ($adff) from module mbist_ctrl (D = $procmux$113_Y, Q = \elem).
+Adding EN signal on $procdff$292 ($adff) from module mbist_ctrl (D = $procmux$97_Y, Q = \opi).
+Adding EN signal on $procdff$247 ($adff) from module mbist_ctrl (D = $procmux$186_Y, Q = \ff_addr).
+Adding EN signal on $procdff$262 ($adff) from module mbist_ctrl (D = $procmux$156_Y, Q = \ff_elem).
+Adding EN signal on $procdff$277 ($adff) from module mbist_ctrl (D = $rtl/mbist/mbist_ctrl.v:66$xor$25_Y, Q = \fail_xor).
+Adding EN signal on $procdff$252 ($adff) from module mbist_ctrl (D = $procmux$176_Y, Q = \ff_exp).
+Adding EN signal on $procdff$257 ($adff) from module mbist_ctrl (D = $procmux$166_Y, Q = \ff_act).
+Adding EN signal on $procdff$272 ($adff) from module mbist_ctrl (D = \addr, Q = \fail_addr).
+Adding EN signal on $procdff$297 ($adff) from module mbist_ctrl (D = $procmux$84_Y, Q = \addr).
+Adding EN signal on $procdff$232 ($adff) from module mbist_ctrl (D = $procmux$216_Y, Q = \done).
+Adding EN signal on $procdff$242 ($adff) from module mbist_ctrl (D = $procmux$196_Y, Q = \fail_cnt).
+Adding EN signal on $procdff$282 ($adff) from module mbist_ctrl (D = $procmux$128_Y, Q = \st).
+Adding EN signal on $procdff$237 ($adff) from module mbist_ctrl (D = $procmux$206_Y, Q = \cfg_err).
+
+5.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mbist_ctrl..
+Removed 8 unused cells and 152 unused wires.
+<suppressed ~11 debug messages>
+
+5.5. Rerunning OPT passes. (Removed registers in this run.)
+
+5.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mbist_ctrl.
+<suppressed ~9 debug messages>
+
+5.7. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mbist_ctrl'.
+Computing hashes of 166 cells of `\mbist_ctrl'.
+Finding duplicate cells in `\mbist_ctrl'.
+Computing hashes of 138 cells of `\mbist_ctrl'.
+Finding duplicate cells in `\mbist_ctrl'.
+Computing hashes of 135 cells of `\mbist_ctrl'.
+Finding duplicate cells in `\mbist_ctrl'.
+<suppressed ~93 debug messages>
+Removed a total of 31 cells.
+
+5.8. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mbist_ctrl..
+Removed 0 unused cells and 31 unused wires.
+<suppressed ~1 debug messages>
+
+5.10. Finished fast OPT passes.
+
+6. Executing CXXRTL backend.
+
+6.1. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `mbist_ctrl'. Setting top module to mbist_ctrl.
+
+6.1.1. Analyzing design hierarchy..
+Top module:  \mbist_ctrl
+
+6.1.2. Analyzing design hierarchy..
+Top module:  \mbist_ctrl
+Removed 0 unused modules.
+
+6.2. Executing FLATTEN pass (flatten design).
+
+6.3. Executing PROC pass (convert processes to netlists).
+
+6.3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+6.3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+6.3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+6.3.4. Executing PROC_INIT pass (extract init attributes).
+
+6.3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+6.3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+6.3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+6.3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+6.3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+6.3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+6.3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+6.3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mbist_ctrl.
+
+<suppressed ~12 debug messages>
+
+End of script. Logfile hash: 301d299bae, time: 0.04s, user: 0.04s, system: 0.00s
+Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 27% 2x read_verilog (0 sec), 18% 4x opt_expr (0 sec), ...
+[52] yosys datdir: <yosys-config not found>   generated include: #include <cxxrtl/cxxrtl.h>
+[52] g++ compile (attempt 1: include paths from yosys-config)
+[52] running sim
+vectors: 660, RTL detected: 553, mismatches vs python model: 0 (strobe!=cnt: 0)
+fault-free latency = 2*ops*1024 + elems + 2 : 60 ok, 0 bad
+directed checks: ok
+=== MBIST ENGINE RTL vs MODEL: PASSED ===
+
+======== bash scripts/53_mbist_synth_check.sh ========
+      710 cells
+=== MBIST_CTRL SYNTH CHECK: PASSED ===
+
+######## PHASE 6A DONE ########

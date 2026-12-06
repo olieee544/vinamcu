@@ -1,0 +1,11 @@
+LOC model: 3270 inputs, 3237 captured cells (3047 at-speed sys_clk, 190 hold), 50062 transition sites (100124 faults) -> atpg_tdf/vinamcu_loc.bench
+VinaMCU LOC transition-fault report (pseudo-random patterns, sampled fault simulation)
+======================================================================
+Patterns: 2048 (seed 1)   sampled sites: 2000  faults: 4000
+  coverage @     64 patterns :  17.43 %  (+/- 1.18 % @95 %)
+  coverage @    256 patterns :  25.37 %  (+/- 1.35 % @95 %)
+  coverage @   1024 patterns :  31.60 %  (+/- 1.44 % @95 %)
+  coverage @   2048 patterns :  35.88 %  (+/- 1.49 % @95 %)
+Undetected: 2565  (never activated 1151, activated but not observed 1414) -> atpg_tdf/tdf_undetected.txt
+Test time: 2048 x (381 shift + launch + capture) = 784765 tester cycles
+=== TDF PATTERNS: WRITTEN ===

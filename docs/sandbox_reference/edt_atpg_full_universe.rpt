@@ -1,0 +1,11 @@
+VinaMCU EDT ATPG report (stuck-at, full scan, compressed sys chains)
+======================================================================
+Fault universe         : 93160
+Detected (compacted)   : 91040   FC = 97.72 %   TC = 100.00 %
+Untestable (SAT UNSAT) : 2120   EDT-unencodable 0   aborted 0   aliased 0   live 0
+Patterns               : 1020   (cubes 3510, mean care bits 26.2)
+EDT                    : 32 chains (<= 96 cells), 2 in / 4 out channels, 104 shift edges per pattern
+Tester cycles          : 1020 x (104 shift + 1 capture) + unload = 107206
+Reference (Phase 5A)   : 5649 patterns x (381 + 1) + 381 = 2158299 cycles (+26 top-up)
+Cycle reduction        : 20.13 x   pattern count ratio 0.18
+Run time               : 560 s

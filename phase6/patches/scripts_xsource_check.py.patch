@@ -1,0 +1,11 @@
+--- scripts/xsource_check.py	2026-12-05 07:31:14.000000000 +0000
++++ scripts/xsource_check.py	2026-12-06 10:32:20.138011575 +0000
+@@ -12,7 +12,7 @@
+ po = {b for p in m['ports'].values() if p['direction'] == 'output' for b in p['bits'] if isinstance(b, int)}
+ viol = []; nmac = 0
+ for cn, c in m['cells'].items():
+-    if c['type'] not in ('sram_sp_1024x32', 'flash_rom_4096x32'): continue
++    if c['type'] not in ('sram_sp_1024x32', 'flash_rom_4096x32', 'sram_col_1024x1'): continue
+     nmac += 1
+     for i, b in enumerate(c['connections']['Q']):
+         if b in po or loads.get(b): viol.append(f'[X-01] {cn}.Q[{i}] reaches {(loads.get(b) or ["PO"])[0]}')

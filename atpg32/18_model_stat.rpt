@@ -1,0 +1,22 @@
+
+10. Printing statistics.
+
+=== chk_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+    50273 wires
+    50413 wire bits
+    20272 public wires
+    20412 public wire bits
+       31 ports
+      171 port bits
+    50252 cells
+    19233   $_AND_
+        2   $_DFF_NN0_
+      994   $_DFF_PN0_
+      151   $_DFF_PN1_
+     2090   $_DFF_P_
+    13321   $_NOT_
+    14461   $_OR_
+

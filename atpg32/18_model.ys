@@ -1,0 +1,13 @@
+read_liberty -ignore_miss_func -ignore_miss_dir /home/oliee/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_verilog -lib rtl/mem/macros/macros_bb.v
+read_verilog syn/vinamcu_top.dft32.v
+read_verilog atpg32/atpg_w.v
+hierarchy -check -top chk_top
+flatten
+setattr -set keep 1 t:$_*DFF*
+delete t:sram_sp_1024x32 t:flash_rom_4096x32
+techmap
+opt -full -noff
+opt_clean -purge
+tee -q -o atpg32/18_model_stat.rpt stat
+write_json atpg32/18_model.json

@@ -1,0 +1,8 @@
+[edt] PLL locked at 8450000 ns; 91 patterns, T=14 shift cycles/pattern, EDT 2 in / 4 out
+[edt] pattern 40 PO gpio_out[2]: got 1 exp 0
+[edt] patterns 91  EDT-out compares 2184 (mismatch 0)  direct-chain compares 1092 (mismatch 0)  PO compares 364 (mismatch 1)  clock errors 0
+=== EDT PATTERN SIM (CHIP, OCC+EDT): FAILED ===
+- edt/toy/tb_edt.v:108: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.044 2026-01-01
+- Verilator: $finish at 229us; walltime 0.002 s; speed 127.260 ms/s
+- Verilator: cpu 0.002 s on 1 threads; alloced 6 MB

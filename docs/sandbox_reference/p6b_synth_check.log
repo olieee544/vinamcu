@@ -1,0 +1,6 @@
+[56] bira: OK  cells: 6664 cells  flops: 482
+[56] tdr: OK  cells: 513 cells  flops: 289
+[56] subsys: OK  cells: 8668 cells  flops: 758
+[56] sram_bank: OK  cells: 767 cells  flops: 128
+[56] tap: OK  cells: 149 cells  flops: 58
+=== MBIST 6B SYNTH CHECK: PASSED ===

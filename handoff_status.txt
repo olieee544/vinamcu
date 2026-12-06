@@ -1,0 +1,53 @@
+== date
+Sat Dec  5 23:02:58 +07 2026
+== git
+
+== tools
+yosys     /nix/store/gv0a5hksczvig048g3mm73w6wcs6a7nz-devshell-dir/bin/yosys
+iverilog  /nix/store/gv0a5hksczvig048g3mm73w6wcs6a7nz-devshell-dir/bin/iverilog
+vvp       /nix/store/gv0a5hksczvig048g3mm73w6wcs6a7nz-devshell-dir/bin/vvp
+quaigh    /nix/store/gv0a5hksczvig048g3mm73w6wcs6a7nz-devshell-dir/bin/quaigh
+sta       /nix/store/gv0a5hksczvig048g3mm73w6wcs6a7nz-devshell-dir/bin/sta
+python3   /home/oliee/.venv-vinamcu/bin/python3
+== python
+/home/oliee/.venv-vinamcu/bin/python3
+Python 3.13.9
+pysat 1.9.dev25
+== liberty
+/home/oliee/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+12841637 /home/oliee/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+== md5 key files
+186e07910101cba97e6ab9efe06665c3  syn/vinamcu_top.syn.v
+6980aef6667ba20f9bcb8ca5a5df19a6  syn/vinamcu_top.scan.v
+6e36bdd6af52bfdd85658e071291add8  syn/vinamcu_top.dft.v
+db41d210c0b32f4665b405a6fb4348fc  syn/vinamcu_chip.syn.v
+467b8aed2f1b16cba804d2f338b088e1  scan/vinamcu_top.chains
+260b54620378623bb7e6e1d473d7737c  fw/firmware.hex
+== file check
+OK      scripts/scan_insert.py
+OK      scripts/18_atpg_model.sh
+OK      scripts/19_atpg.sh
+OK      scripts/20_atpg_sim.sh
+OK      scripts/22_tdf.sh
+OK      scripts/26_chip_synth.sh
+OK      scripts/26b_chip_lec_selftest.sh
+OK      scripts/28_classify_sa.sh
+OK      scripts/faultlib.py
+OK      scripts/fault_classify.py
+OK      scripts/tdf_model.py
+OK      scripts/benchsim.py
+OK      rtl/chip/vinamcu_chip.v
+OK      rtl/chip/clk_cells_bb.v
+OK      atpg/vinamcu.test
+OK      atpg/vinamcu.map.json
+OK      atpg/vinamcu.bench
+OK      atpg_tdf/tb_meta.json
+OK      atpg_5d/sa/topup/tb_meta.json
+MISSING rtl/edt/edt_top.v
+== sizes
+180M	atpg
+62M	atpg_tdf
+104M	atpg_5d
+20M	syn
+24M	scan
+276K	rtl

@@ -1,0 +1,60 @@
+[   1.2s] tdf: 100349 nodes, 3237 observed outputs, 2048 patterns
+[   1.5s] fault universe: 100124 faults
+[   1.9s]   block 1/4 (64 patterns): detected 17135, alive 82989
+[   2.4s]   block 2/4 (320 patterns): detected 25668, alive 74456
+[   2.8s]   block 3/4 (1344 patterns): detected 32852, alive 67272
+[   3.1s]   block 4/4 (2048 patterns): detected 35950, alive 64174
+[   3.1s] detected by the given patterns: 35950 / 100124   undetected: 64174
+[   3.1s] structural: UNOBSERVABLE 2978, TIED 2, left for SAT 61194
+[  21.4s] SAT 500/61194  new patterns 332  redundant 168
+[  31.0s] SAT 1000/61194  new patterns 483  redundant 517
+[  39.0s] SAT 1500/61194  new patterns 626  redundant 874
+[  41.4s] SAT 2000/61194  new patterns 674  redundant 1326
+[  44.8s] SAT 2500/61194  new patterns 757  redundant 1743
+[  46.9s] SAT 3000/61194  new patterns 808  redundant 2192
+[  48.6s] SAT 3500/61194  new patterns 843  redundant 2657
+[  50.6s] SAT 4000/61194  new patterns 899  redundant 3101
+[  53.0s] SAT 4500/61194  new patterns 960  redundant 3540
+[  55.8s] SAT 5000/61194  new patterns 1024  redundant 3976
+[  57.7s] SAT 5500/61194  new patterns 1075  redundant 4425
+[  68.3s] SAT 6000/61194  new patterns 1299  redundant 4701
+[  98.3s] SAT 6500/61194  new patterns 1593  redundant 4907
+[ 139.6s] SAT 7000/61194  new patterns 2035  redundant 4965
+[ 166.9s] SAT 7500/61194  new patterns 2535  redundant 4965
+[ 186.2s] SAT 8000/61194  new patterns 3035  redundant 4965
+[ 205.6s] SAT 8500/61194  new patterns 3535  redundant 4965
+[ 225.3s] SAT 9000/61194  new patterns 4035  redundant 4965
+[ 240.6s] SAT 9500/61194  new patterns 4417  redundant 5083
+[ 252.9s] SAT 10000/61194  new patterns 4723  redundant 5277
+[ 272.1s] SAT 10500/61194  new patterns 5129  redundant 5371
+[ 289.0s] SAT 11000/61194  new patterns 5565  redundant 5435
+[ 303.8s] SAT 11500/61194  new patterns 5934  redundant 5566
+[ 323.7s] SAT 12000/61194  new patterns 6405  redundant 5595
+[ 340.2s] SAT 12500/61194  new patterns 6836  redundant 5664
+[ 359.0s] SAT 13000/61194  new patterns 7265  redundant 5735
+[ 380.3s] SAT 13500/61194  new patterns 7718  redundant 5782
+[ 392.9s] SAT 14000/61194  new patterns 8014  redundant 5986
+[ 415.9s] SAT 14500/61194  new patterns 8383  redundant 6117
+[ 429.8s] SAT 15000/61194  new patterns 8632  redundant 6368
+[ 441.7s] SAT 15500/61194  new patterns 8938  redundant 6562
+[ 453.8s] SAT 16000/61194  new patterns 9223  redundant 6777
+[ 468.7s] SAT 16500/61194  new patterns 9596  redundant 6904
+[ 485.3s] SAT 17000/61194  new patterns 10020  redundant 6980
+[ 504.3s] SAT 17500/61194  new patterns 10459  redundant 7041
+[ 518.7s] SAT 18000/61194  new patterns 10750  redundant 7250
+[ 527.4s] SAT phase done: 18276 SAT calls, 10953 top-up patterns, stop: complete
+VinaMCU fault classification  (mode=tdf)
+======================================================================
+Patterns applied: 2048     fault universe: 100124  (STR + STF on LOC sites)
+Detected by the pattern set :   35950   FC =  35.91 %   TC =  40.02 %
+Undetected                  :   64174
+   UNOBSERVABLE                :    2978
+   TIED                        :       2
+   REDUNDANT                   :    7323
+   TESTABLE (top-up)           :   53871
+Untestable (unobservable + tied + redundant): 10303  (10.29 % of the universe)
+After top-up (10953 patterns = 0 selective-random + 10953 SAT): FC =  89.71 %   TC = 100.00 %
+Top-up detects 53871 faults (18276 SAT calls)
+Note: TIED/UNOBSERVABLE here are structural only; "REDUNDANT" = no LOC pattern (launch-on-capture, PI held) can detect it.
+Run time: 527.5 s
+=== FAULT CLASSIFY [tdf]: DONE ===

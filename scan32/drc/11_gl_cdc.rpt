@@ -1,0 +1,36 @@
+VinaMCU GATE CDC report (functional netlist)
+============================================================
+Violations: 0   (waived: 0)
+
+2-FF synchronizers recognised: 25
+  ASYNC    -> sys_clk   u_gpio.s1[0]
+  ASYNC    -> sys_clk   u_gpio.s1[10]
+  ASYNC    -> sys_clk   u_gpio.s1[11]
+  ASYNC    -> sys_clk   u_gpio.s1[12]
+  ASYNC    -> sys_clk   u_gpio.s1[13]
+  ASYNC    -> sys_clk   u_gpio.s1[14]
+  ASYNC    -> sys_clk   u_gpio.s1[15]
+  ASYNC    -> sys_clk   u_gpio.s1[1]
+  ASYNC    -> sys_clk   u_gpio.s1[2]
+  ASYNC    -> sys_clk   u_gpio.s1[3]
+  ASYNC    -> sys_clk   u_gpio.s1[4]
+  ASYNC    -> sys_clk   u_gpio.s1[5]
+  ASYNC    -> sys_clk   u_gpio.s1[6]
+  ASYNC    -> sys_clk   u_gpio.s1[7]
+  ASYNC    -> sys_clk   u_gpio.s1[8]
+  ASYNC    -> sys_clk   u_gpio.s1[9]
+  ASYNC    -> sys_clk   u_i2c.scl_s[0]
+  ASYNC    -> sys_clk   u_i2c.sda_s[0]
+  ASYNC    -> sys_clk   u_pmu.wk_s[0]
+  rtc_clk  -> sys_clk   u_rtc.alarm_s[0]
+  rtc_clk  -> sys_clk   u_rtc.sack_s[0]
+  sys_clk  -> rtc_clk   u_rtc.sreq_s[0]
+  rtc_clk  -> sys_clk   u_rtc.wack_s[0]
+  sys_clk  -> rtc_clk   u_rtc.wreq_s[0]
+  ASYNC    -> sys_clk   u_uart._732_.Q[0]
+
+Qualified multi-bit captures (enable from synchronized control): 66
+  sys_clk  -> rtc_clk   scan_out_rtc (1 bits)
+  rtc_clk  -> sys_clk   u_rtc.cnt_sys (32 bits)
+  sys_clk  -> rtc_clk   u_rtc.wdata_r (31 bits)
+  sys_clk  -> rtc_clk   u_rtc.wsel_r (2 bits)

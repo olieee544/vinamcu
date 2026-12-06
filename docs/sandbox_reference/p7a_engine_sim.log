@@ -1,0 +1,9 @@
+sessions: 366 vectors x2 + 2 bad-config; faults with response difference 360, RTL signature differs 360, mismatches 0
+checks: 734, failures: 0
+=== LBIST ENGINE RTL vs MODEL (nch=32 chlen=24 W=32): PASSED ===
+sessions: 246 vectors x2 + 2 bad-config; faults with response difference 240, RTL signature differs 240, mismatches 0
+checks: 494, failures: 0
+=== LBIST ENGINE RTL vs MODEL (nch=16 chlen=10 W=16): PASSED ===
+sessions: 44 vectors x2 + 2 bad-config; faults with response difference 40, RTL signature differs 40, mismatches 0
+checks: 90, failures: 0
+=== LBIST ENGINE RTL vs MODEL (nch=32 chlen=144 W=32): PASSED ===

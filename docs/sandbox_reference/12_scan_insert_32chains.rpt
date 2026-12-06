@@ -1,0 +1,48 @@
+VinaMCU scan insertion report
+============================================================
+Scan flip-flops : 3237   Non-scan : 0   Coverage : 100.00 %
+Replaced cell types:
+  sky130_fd_sc_hd__dfrtn_1     -> sky130_fd_sc_hd__sdfrtn_1          2
+  sky130_fd_sc_hd__dfrtp_1     -> sky130_fd_sc_hd__sdfrtp_1        994
+  sky130_fd_sc_hd__dfstp_2     -> sky130_fd_sc_hd__sdfstp_2        151
+  sky130_fd_sc_hd__dfxtp_1     -> sky130_fd_sc_hd__sdfxtp_1       2090
+
+Chains (negative-edge flops placed first):
+  sys0   domain=sys  length=   96  negedge=0
+  sys1   domain=sys  length=   96  negedge=0
+  sys2   domain=sys  length=   96  negedge=0
+  sys3   domain=sys  length=   96  negedge=0
+  sys4   domain=sys  length=   96  negedge=0
+  sys5   domain=sys  length=   96  negedge=0
+  sys6   domain=sys  length=   96  negedge=0
+  sys7   domain=sys  length=   95  negedge=0
+  sys8   domain=sys  length=   95  negedge=0
+  sys9   domain=sys  length=   95  negedge=0
+  sys10  domain=sys  length=   95  negedge=0
+  sys11  domain=sys  length=   95  negedge=0
+  sys12  domain=sys  length=   95  negedge=0
+  sys13  domain=sys  length=   95  negedge=0
+  sys14  domain=sys  length=   95  negedge=0
+  sys15  domain=sys  length=   95  negedge=0
+  sys16  domain=sys  length=   95  negedge=0
+  sys17  domain=sys  length=   95  negedge=0
+  sys18  domain=sys  length=   95  negedge=0
+  sys19  domain=sys  length=   95  negedge=0
+  sys20  domain=sys  length=   95  negedge=0
+  sys21  domain=sys  length=   95  negedge=0
+  sys22  domain=sys  length=   95  negedge=0
+  sys23  domain=sys  length=   95  negedge=0
+  sys24  domain=sys  length=   95  negedge=0
+  sys25  domain=sys  length=   95  negedge=0
+  sys26  domain=sys  length=   95  negedge=0
+  sys27  domain=sys  length=   95  negedge=0
+  sys28  domain=sys  length=   95  negedge=0
+  sys29  domain=sys  length=   95  negedge=0
+  sys30  domain=sys  length=   95  negedge=0
+  sys31  domain=sys  length=   95  negedge=0
+  rtc0   domain=rtc  length=   72  negedge=0
+  rtc1   domain=rtc  length=   71  negedge=0
+  tck0   domain=tck  length=   47  negedge=2
+
+Test ports added: scan_en, scan_in_sys[31:0]/scan_out_sys[31:0], scan_in_rtc[1:0]/scan_out_rtc[1:0], scan_in_tck[0:0]/scan_out_tck[0:0]
+SCE = scan_en & test_mode (cell u_dft_scan_en_and)

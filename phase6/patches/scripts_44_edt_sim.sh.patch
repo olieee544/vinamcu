@@ -1,0 +1,10 @@
+--- scripts/44_edt_sim.sh	2026-12-05 16:29:06.000000000 +0000
++++ scripts/44_edt_sim.sh	2026-12-06 10:32:20.146011567 +0000
+@@ -9,6 +9,6 @@
+ [ -f $DATA/tb_meta.json ] || { echo "ERROR: $DATA/tb_meta.json missing (run scripts/run_phase5e.sh / edt_atpg.py first)"; exit 1; }
+ python3 scripts/gen_edt_tb.py syn/vinamcu_chip_edt.syn.v $DATA tb/tb_edt.v
+ iverilog -g2012 -s tb_edt -DFUNCTIONAL -DUNIT_DELAY=#1 -o $DATA/tb_edt.out "$PDKV/primitives.v" "$PDKV/sky130_fd_sc_hd.v" \
+-  rtl/chip/vinamcu_pll.v syn/vinamcu_chip_edt.syn.v "$CORE" rtl/mem/macros/sram_sp_1024x32.v rtl/mem/macros/flash_rom_4096x32.v tb/tb_edt.v
++  rtl/chip/vinamcu_pll.v syn/vinamcu_chip_edt.syn.v "$CORE" rtl/mem/macros/sram_sp_1024x32.v rtl/mem/macros/flash_rom_4096x32.v rtl/mem/macros/sram_col_1024x1.v tb/tb_edt.v
+ vvp $DATA/tb_edt.out | tee "$LOG"
+ grep -q "EDT PATTERN SIM (CHIP, OCC+EDT): PASSED" "$LOG"

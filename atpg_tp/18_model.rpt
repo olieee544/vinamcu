@@ -1,0 +1,7 @@
+VinaMCU ATPG model (full scan, capture mode, stuck-at)
+============================================================
+Primary inputs (non-clock): 33   scan cells (PPI/PPO): 4554  (negedge, masked PPO: 2)
+Primary outputs: 85   bench gates: 70194  {'NOT': 18924, 'AND': 29730, 'OR': 21540}
+Written: atpg_tp/vinamcu.bench, atpg_tp/vinamcu.map.json
+ATPG model self-check: 4639 outputs x 64 patterns, mismatches 0
+=== ATPG MODEL CHECK: PASSED ===

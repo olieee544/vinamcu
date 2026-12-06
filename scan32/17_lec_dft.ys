@@ -1,0 +1,28 @@
+read_liberty -ignore_miss_func -ignore_miss_dir /home/oliee/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_verilog -lib rtl/mem/macros/macros_bb.v
+read_verilog syn/vinamcu_top.syn.v
+read_verilog scan32/lec_gold_w.v
+hierarchy -check -top chk_top
+flatten
+expose -evert t:sram_sp_1024x32 t:flash_rom_4096x32
+opt_clean
+rename chk_top gold
+design -stash gold
+read_liberty -ignore_miss_func -ignore_miss_dir /home/oliee/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_verilog -lib rtl/mem/macros/macros_bb.v
+read_verilog syn/vinamcu_top.dft32.v
+read_verilog scan32/lec_gate_w.v
+hierarchy -check -top chk_top
+flatten
+expose -evert t:sram_sp_1024x32 t:flash_rom_4096x32
+opt_clean
+rename chk_top gate
+design -stash gate
+design -copy-from gold -as gold gold
+design -copy-from gate -as gate gate
+equiv_make gold gate equiv
+hierarchy -top equiv
+async2sync
+equiv_simple
+tee -o scan32/17_lec_dft_status.rpt equiv_status
+equiv_status -assert

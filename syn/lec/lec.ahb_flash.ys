@@ -1,0 +1,34 @@
+# ---------- gold: generic gate checkpoint (07_synth_sky130.sh) ----------
+read_verilog -lib rtl/mem/macros/macros_bb.v
+read_rtlil syn/vinamcu_top.generic.il
+opt_dff -sat
+opt_clean
+hierarchy -top $paramod$17c46b176c1dde4d75f04d8706d3538d460ddf65\ahb_flash
+blackbox * $paramod$17c46b176c1dde4d75f04d8706d3538d460ddf65\ahb_flash %d
+expose -evert $paramod$17c46b176c1dde4d75f04d8706d3538d460ddf65\ahb_flash/c:*
+opt_clean
+rename $paramod$17c46b176c1dde4d75f04d8706d3538d460ddf65\ahb_flash gold
+design -stash gold
+# ---------- gate ----------
+read_verilog -lib rtl/mem/macros/macros_bb.v
+read_liberty -ignore_miss_func -ignore_miss_dir /home/oliee/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_verilog syn/vinamcu_top.syn.v
+hierarchy -check -top \$paramod$17c46b176c1dde4d75f04d8706d3538d460ddf65\ahb_flash
+blackbox * \$paramod$17c46b176c1dde4d75f04d8706d3538d460ddf65\ahb_flash %d sky130_fd_sc_hd__* %d
+flatten
+# sequential-constant register removal (SAT-proven from reset value), also applied to gold
+opt_dff -sat
+opt_clean
+expose -evert \$paramod$17c46b176c1dde4d75f04d8706d3538d460ddf65\ahb_flash/c:*
+opt_clean
+rename \$paramod$17c46b176c1dde4d75f04d8706d3538d460ddf65\ahb_flash gate
+design -stash gate
+# ---------- compare ----------
+design -copy-from gold -as gold gold
+design -copy-from gate -as gate gate
+equiv_make gold gate equiv
+hierarchy -top equiv
+async2sync
+equiv_simple -seq 2
+equiv_induct -seq 4
+equiv_status -assert

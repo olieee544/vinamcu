@@ -1,0 +1,12 @@
+VinaMCU Phase 5E summary: scan compression (EDT) for the sys_clk domain (stuck-at, 93 160-fault universe)
+==============================================================================
+                                    patterns    FC %    TC %  cycles/pattern   tester cycles
+Phase 5A: quaigh, 8 chains              5649   97.67       -             382         2158299
+same engine, NO compression, 8 ch       1010   97.72  100.00             382          386201
+EDT (32 chains, 2 in / 4 out)           1020   97.72  100.00             105          107206
+
+Pattern count vs the same engine without compression :  1.01 x   (cost of encoding constraints + compactor)
+Shift cycles per pattern                              :  0.27 x   (105 vs 382)
+Tester cycles, EDT vs uncompressed (same engine)      :  3.60 x fewer
+Tester cycles, EDT vs Phase 5A (quaigh patterns)      : 20.13 x fewer   (also includes the better pattern merging of this engine)
+Coverage change due to compression (TC)               : +0.00 points

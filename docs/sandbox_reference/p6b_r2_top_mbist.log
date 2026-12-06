@@ -1,0 +1,5 @@
+S1 mission mode: firmware starts MBIST through APB
+  ID seen @97, MBIST done @20680 (session ~20583 clocks)
+S2 test mode: JTAG MBIST_CTL / MBIST_STAT
+checks: 9, failures: 0, clocks: 82114
+=== MBIST 6B TOP-LEVEL INTEGRATION: PASSED ===

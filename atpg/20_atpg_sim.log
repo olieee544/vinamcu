@@ -1,0 +1,9 @@
+WARNING: rtl/mem/macros/flash_rom_4096x32.v:10: $readmemh(fw/firmware.hex): Not enough words in the file for the requested range [0:4095].
+WARNING: tb/tb_atpg.v:210: $readmemb(atpg/tb_pi.mem): Too many words in the file for the requested range [0:31].
+WARNING: tb/tb_atpg.v:210: $readmemb(atpg/tb_ld.mem): Too many words in the file for the requested range [0:31].
+WARNING: tb/tb_atpg.v:210: $readmemb(atpg/tb_ex.mem): Too many words in the file for the requested range [0:31].
+WARNING: tb/tb_atpg.v:211: $readmemb(atpg/tb_mk.mem): Too many words in the file for the requested range [0:31].
+WARNING: tb/tb_atpg.v:211: $readmemb(atpg/tb_po.mem): Too many words in the file for the requested range [0:31].
+[atpg] patterns 32  scan_out compares 141568 (mismatch 0)  PO compares 2720 (mismatch 0)
+=== ATPG PATTERN SIM: PASSED ===
+tb/tb_atpg.v:227: $finish called at 1728200000 (1ps)

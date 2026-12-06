@@ -1,0 +1,7 @@
+[57] M1 CAUGHT (2 failing checks): spare-row priority: lowest k wins instead of highest
+[57] M2 CAUGHT (19 failing checks): column repair read index off by one bit
+[57] M3 CAUGHT (8 failing checks): BIRA cannot use the last free spare row
+[57] M4 CAUGHT (3 failing checks): START accepted without the 0xA5 key (APB)
+[57] M5 CAUGHT (1 failing checks): JTAG start accepted with any key
+[57] M6 CAUGHT (18 failing checks): REPAIRED flag never set
+=== MBIST 6B MUTATION CHECK: PASSED (every injected bug was caught) ===

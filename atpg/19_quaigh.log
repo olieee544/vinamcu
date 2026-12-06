@@ -1,0 +1,25 @@
+Compression progress:  99%|██████████| [09:26<00:02, patterns=-]
+Compression progress: 100%|██████████| [09:27<00:01, patterns=-]
+Compression progress: 100%|██████████| [09:27<00:00, patterns=-]
+Compression progress: 100%|██████████| [09:28<00:00, patterns=2]
+Compression progress: 100%|██████████| [09:28<00:00, patterns=3]
+Compression progress: 100%|██████████| [09:28<00:00, patterns=6]
+Compression progress: 100%|██████████| [09:28<00:00, patterns=29]
+Compression progress: 100%|██████████| [09:28<00:00, patterns=81]
+Compression progress: 100%|██████████| [09:28<00:00, patterns=168]
+Compression progress: 100%|██████████| [09:28<00:00, patterns=302]
+Compression progress: 100%|██████████| [09:28<00:00, patterns=450]
+Compression progress: 100%|██████████| [09:28<00:00, patterns=637]
+Compression progress: 100%|██████████| [09:29<00:00, patterns=1029]
+Compression progress: 100%|██████████| [09:29<00:00, patterns=1380]
+Compression progress: 100%|██████████| [09:29<00:00, patterns=2266]
+Compression progress: 100%|██████████| [09:29<00:00, patterns=3115]
+Compression progress: 100%|██████████| [09:29<00:00, patterns=4175]
+Compression progress: 100%|██████████| [09:29<00:00, patterns=5410]
+Compression progress: 100%|██████████| [09:29<00:00, patterns=7970]
+Compression progress: 100%|██████████| [09:29<00:00, patterns=8000]
+Compression progress: 100%|██████████| [09:29<00:00, patterns=8012]
+Kept 8012 patterns, detecting 133424/137086 faults (97.33% coverage)
+real	14m42.545s
+user	12m51.840s
+sys	0m57.634s

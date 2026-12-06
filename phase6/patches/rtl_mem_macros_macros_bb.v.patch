@@ -1,0 +1,18 @@
+--- rtl/mem/macros/macros_bb.v	2026-12-06 09:40:53.568511246 +0000
++++ rtl/mem/macros/macros_bb.v	2026-12-06 10:30:36.163124576 +0000
+@@ -18,3 +18,15 @@
+   output wire [31:0] Q
+ );
+ endmodule
++
++// Phase 6B: spare-column storage of one SRAM bank (instantiated inside ahb_sram_mb as u_scol).
++(* blackbox *)
++module sram_col_1024x1 (
++  input  wire       CLK,
++  input  wire       CEN,
++  input  wire       WEN,
++  input  wire [9:0] A,
++  input  wire       D,
++  output wire       Q
++);
++endmodule

@@ -1,0 +1,33 @@
+# rank net  newly_covered_RPR_faults  SCOAP_CO  module  yosys_name
+1 n39019 287 54 u_cpu 
+2 n33249 181 91 u_cpu dut.u_cpu._17516_.A2
+3 n39343 179 39 u_cpu dut.u_cpu.genblk2.pcpi_div._1798_.A_N
+4 n33874 158 108 u_cpu 
+5 n24050 157 16 u_cpu dut.u_cpu._14794_.A1
+6 n48713 156 99 u_uart dut.u_uart._433_.D
+7 n23730 149 16 u_cpu dut.u_cpu._14709_.A1
+8 n23104 145 16 u_cpu dut.u_cpu._14539_.B1
+9 n21696 144 38 u_cpu dut.u_cpu._14159_.C1
+10 n23887 144 16 u_cpu dut.u_cpu._14751_.B1
+11 n21878 142 21 u_cpu 
+12 n22485 142 16 u_cpu dut.u_cpu._14370_.A1
+13 n25734 141 16 u_cpu dut.u_cpu._15255_.A1
+14 n24365 140 34 u_cpu dut.u_cpu._14876_.B1
+15 n21382 138 16 u_cpu dut.u_cpu._14075_.B1
+16 n22016 136 16 u_cpu dut.u_cpu._14243_.B1
+17 n1799 135 25 u_apb dut.u_apb._0701_.A2
+18 n22948 135 16 u_cpu dut.u_cpu._14497_.B1
+19 n22326 134 16 u_cpu dut.u_cpu._14327_.A1
+20 n25578 131 16 u_cpu dut.u_cpu._15213_.A1
+21 n45031 130 137 u_rtc 
+22 n38710 130 28 u_cpu dut.u_cpu.genblk2.pcpi_div._1615_.A2
+23 n23566 130 16 u_cpu dut.u_cpu._14666_.A1
+24 n24966 130 16 u_cpu dut.u_cpu._15046_.A1
+25 n22171 128 16 u_cpu dut.u_cpu._14284_.B1
+26 n24207 128 16 u_cpu dut.u_cpu._14837_.A1
+27 n24818 127 16 u_cpu dut.u_cpu._15003_.B1
+28 n21535 124 16 u_cpu dut.u_cpu._14117_.B1
+29 n22640 124 16 u_cpu dut.u_cpu._14413_.A1
+30 n21212 123 16 u_cpu dut.u_cpu._14033_.A1
+31 n24674 123 16 u_cpu dut.u_cpu._14961_.A1
+32 n26047 123 16 u_cpu dut.u_cpu._15340_.A1

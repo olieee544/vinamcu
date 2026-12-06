@@ -1,0 +1,10 @@
+--- scripts/29b_topup_sim.sh	2026-12-05 10:24:19.000000000 +0000
++++ scripts/29b_topup_sim.sh	2026-12-06 10:32:20.147011566 +0000
+@@ -13,6 +13,6 @@
+   sed -i "s#\"atpg/tb_#\"$D/tb_#g" tb/tb_topup.v; TOP=tb_atpg; PASSMSG="ATPG PATTERN SIM: PASSED"
+ fi
+ iverilog -g2012 -s $TOP -DFUNCTIONAL -DUNIT_DELAY=#1 -o $D/tb_topup.out "$PDKV/primitives.v" "$PDKV/sky130_fd_sc_hd.v" "$NET" \
+-  rtl/mem/macros/sram_sp_1024x32.v rtl/mem/macros/flash_rom_4096x32.v tb/tb_topup.v
++  rtl/mem/macros/sram_sp_1024x32.v rtl/mem/macros/flash_rom_4096x32.v rtl/mem/macros/sram_col_1024x1.v tb/tb_topup.v
+ vvp $D/tb_topup.out | tee $D/29b_sim.log
+ grep -q "$PASSMSG" $D/29b_sim.log && echo "=== TOP-UP PATTERN SIM [$MODE]: PASSED ==="

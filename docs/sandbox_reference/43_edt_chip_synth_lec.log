@@ -1,0 +1,8 @@
+syn/core32_bb.v: 35 ports
+chip+EDT netlist: syn/vinamcu_chip_edt.syn.v   EDT decompressor flip-flops: 32 (expect 32)
+  PASS  LEC edt_decomp: Of those cells 79 are proven and 0 are unproven.
+  PASS  LEC edt_comp: Of those cells 4 are proven and 0 are unproven.
+  PASS  LEC edt_top: Of those cells 72 are proven and 0 are unproven.
+  PASS  LEC vinamcu_occ: Of those cells 18 are proven and 0 are unproven.
+  PASS  LEC vinamcu_chip_edt: Of those cells 260 are proven and 0 are unproven.
+=== EDT CHIP SYNTH + LEC: PASSED ===

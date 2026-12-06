@@ -1,0 +1,5 @@
+xbound_insert.py unit test on a synthetic netlist (sram_sp_1024x32 + sram_col_1024x1 + flash_rom_4096x32):
+  65 mux2 (32 + 1 + 32), 33 xor3 (32 SRAM + 1 spare column), 32 xor2 (flash); spare-column bypass = D ^ A[0] ^ WEN; original Q net re-driven by the mux.
+Coverage comparator test: identical trees -> PASSED; EDT FC 97.72 -> 96.30 -> FAILED (DROP -1.42 points).
+Stage driver test: stops at the failing stage with its exit code, later stages not executed.
+Verilator 5.48 lint, whole RTL: 0 errors.

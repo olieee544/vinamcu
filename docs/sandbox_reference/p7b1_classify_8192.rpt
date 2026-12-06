@@ -1,0 +1,10 @@
+LBIST 8192 patterns: detected 103624/142056 = 72.95 %, undetected 38432
+  SAT pass 1 (LBIST observation) 70 s
+  SAT pass 2 (all outputs observed) 5 s
+sample of 600 undetected faults, scaled to 38432 undetected (142056 total faults):
+  A  LBIST-unobservable (testable by tester ATPG, invisible to LBIST)            74/600  =  12.3 %  [ 9.9, 15.2]  -> ~  4740 faults =  3.34 points of the universe
+  B  redundant (untestable even by the tester)                                   71/600  =  11.8 %  [ 9.5, 14.7]  -> ~  4548 faults =  3.20 points of the universe
+  C  random-resistant (testable by LBIST, PRPG did not find a test)             455/600  =  75.8 %  [72.3, 79.1]  -> ~ 29144 faults = 20.52 points of the universe
+  D  SAT budget exhausted (unknown)                                               0/600  =   0.0 %  [ 0.0,  0.6]  -> ~     0 faults =  0.00 points of the universe
+coverage now 72.95 %.  Ceiling of ANY pseudo-random test with this observation: 93.46 %  (all class C found)
+Test coverage (untestable-by-tester removed from the denominator): now 75.36 %

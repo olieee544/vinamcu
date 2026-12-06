@@ -1,0 +1,4 @@
+VinaMCU ATPG BASELINE (same engine, NO compression, every cell loaded directly)
+======================================================================
+Fault universe: 93234   Detected: 91064  FC = 97.67 %  TC = 100.00 %   untestable 2170  aborted 0
+Patterns: 953   cubes 3590 (mean care bits 25.8)   run time 193 s

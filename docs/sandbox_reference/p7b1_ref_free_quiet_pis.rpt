@@ -1,0 +1,21 @@
+LBIST coverage: dir=atpg observe=all fill=random source=random nch=32 seed=DEADBEEFCAFE1234 npat=4096
+model: 74655 nodes, fault universe 142068 (faultlib, collapsed); LBIST observes 4501 sys scan-cell outputs
+  patterns     256: detected   79908 / 142068 =  56.25 %   (   12 s)
+  patterns     512: detected   85578 / 142068 =  60.24 %   (   18 s)
+  patterns     768: detected   88770 / 142068 =  62.48 %   (   22 s)
+  patterns    1024: detected   90947 / 142068 =  64.02 %   (   26 s)
+  patterns    1280: detected   92778 / 142068 =  65.31 %   (   30 s)
+  patterns    1536: detected   93901 / 142068 =  66.10 %   (   34 s)
+  patterns    1792: detected   96045 / 142068 =  67.60 %   (   38 s)
+  patterns    2048: detected   97244 / 142068 =  68.45 %   (   42 s)
+  patterns    2304: detected   98876 / 142068 =  69.60 %   (   45 s)
+  patterns    2560: detected   99715 / 142068 =  70.19 %   (   50 s)
+  patterns    2816: detected  100405 / 142068 =  70.67 %   (   54 s)
+  patterns    3072: detected  101059 / 142068 =  71.13 %   (   57 s)
+  patterns    3328: detected  101575 / 142068 =  71.50 %   (   61 s)
+  patterns    3584: detected  102105 / 142068 =  71.87 %   (   64 s)
+  patterns    3840: detected  102608 / 142068 =  72.22 %   (   68 s)
+  patterns    4096: detected  103173 / 142068 =  72.62 %   (   71 s)
+coverage curve (detected / universe):
+     4096 patterns :  103173   72.62 %
+undetected after 4096 patterns: 38895

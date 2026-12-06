@@ -1,0 +1,16 @@
+VinaMCU scan chain trace (test_mode=1, scan_en=1, real liberty functions)
+============================================================
+  sys0   scan_in_sys[0]   -> scan_out_sys[0]   length  530  negedge 0
+  sys1   scan_in_sys[1]   -> scan_out_sys[1]   length  530  negedge 0
+  sys2   scan_in_sys[2]   -> scan_out_sys[2]   length  530  negedge 0
+  sys3   scan_in_sys[3]   -> scan_out_sys[3]   length  530  negedge 0
+  sys4   scan_in_sys[4]   -> scan_out_sys[4]   length  530  negedge 0
+  sys5   scan_in_sys[5]   -> scan_out_sys[5]   length  529  negedge 0
+  sys6   scan_in_sys[6]   -> scan_out_sys[6]   length  529  negedge 0
+  sys7   scan_in_sys[7]   -> scan_out_sys[7]   length  529  negedge 0
+  rtc0   scan_in_rtc[0]   -> scan_out_rtc[0]   length  143  negedge 0
+  tck0   scan_in_tck[0]   -> scan_out_tck[0]   length  174  negedge 2
+
+Chains traced OK: 10/10   flip-flops: 4554   on chains: 4554
+Errors: 0
+=== SCAN CHAIN TRACE: PASSED ===

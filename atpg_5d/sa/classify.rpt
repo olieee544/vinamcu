@@ -1,0 +1,14 @@
+VinaMCU fault classification  (mode=sa)
+======================================================================
+Patterns applied: 5649     fault universe: 93160  (stem + branch, locally collapsed)
+Detected by the pattern set :   91014   FC =  97.70 %   TC =  99.97 %
+Undetected                  :    2146
+   UNOBSERVABLE                :      60
+   REDUNDANT                   :    2060
+   TESTABLE (top-up)           :      26
+Untestable (unobservable + tied + redundant): 2120  (2.28 % of the universe)
+After top-up (26 patterns = 0 selective-random + 26 SAT): FC =  97.72 %   TC = 100.00 %
+Top-up detects 26 faults (2086 SAT calls)
+Note: counts are in THIS tool's fault universe (collapsed stem + branch faults); quaigh counts input/output pin faults of each gate,
+      so absolute numbers differ slightly (e.g. quaigh: 87644 / 89736 = 97.67 %). Compare the percentages / classes, not the counts.
+Run time: 12.9 s

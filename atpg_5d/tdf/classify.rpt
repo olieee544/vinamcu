@@ -1,0 +1,14 @@
+VinaMCU fault classification  (mode=tdf)
+======================================================================
+Patterns applied: 2048     fault universe: 100124  (STR + STF on LOC sites)
+Detected by the pattern set :   35950   FC =  35.91 %   TC =  40.02 %
+Undetected                  :   64174
+   UNOBSERVABLE                :    2978
+   TIED                        :       2
+   REDUNDANT                   :    7323
+   TESTABLE (top-up)           :   53871
+Untestable (unobservable + tied + redundant): 10303  (10.29 % of the universe)
+After top-up (10953 patterns = 0 selective-random + 10953 SAT): FC =  89.71 %   TC = 100.00 %
+Top-up detects 53871 faults (18276 SAT calls)
+Note: TIED/UNOBSERVABLE here are structural only; "REDUNDANT" = no LOC pattern (launch-on-capture, PI held) can detect it.
+Run time: 527.5 s

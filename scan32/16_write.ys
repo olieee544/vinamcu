@@ -1,0 +1,7 @@
+read_liberty -lib /home/oliee/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_verilog -lib rtl/mem/macros/macros_bb.v
+read_json scan32/dft.json
+hierarchy -check -top vinamcu_top
+check -assert
+tee -q -o scan32/16_dft_stat.rpt stat
+write_verilog -noattr syn/vinamcu_top.dft32.v

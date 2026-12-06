@@ -1,0 +1,11 @@
+--- scripts/10_gl_sim.sh	2026-12-05 07:31:14.000000000 +0000
++++ scripts/10_gl_sim.sh	2026-12-06 10:32:20.140011573 +0000
+@@ -15,7 +15,7 @@
+ # non-reset FFs start at X; gate models are X-pessimistic -> init them during POR (like +initreg)
+ python3 scripts/gen_gl_init.py $NET tb/gl_init.v ${GL_INIT:-0}
+ iverilog -g2012 -DGATE_SIM -o reports/gl_sim.out $CELLS $NET \
+-  rtl/mem/macros/sram_sp_1024x32.v rtl/mem/macros/flash_rom_4096x32.v \
++  rtl/mem/macros/sram_sp_1024x32.v rtl/mem/macros/flash_rom_4096x32.v rtl/mem/macros/sram_col_1024x1.v \
+   $(tr '\n' ' ' < tb/filelist_tb.f) tb/tb_vinamcu.v tb/gl_init.v
+ vvp reports/gl_sim.out | tee reports/10_gl_sim.log
+ grep -q "SYSTEM SIM \[GATE\]: PASSED" reports/10_gl_sim.log

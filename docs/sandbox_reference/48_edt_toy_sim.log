@@ -1,0 +1,10 @@
+['Detected (compacted)   : 2516   FC = 68.78 %   TC = 98.86 %', 'Patterns               : 91   (cubes 27, mean care bits 16.8)']
+toy env ready: edt/toy  (cells 206, 91 patterns)
+simulator: verilator
+[edt] PLL locked at 8450000 ns; 91 patterns, T=14 shift cycles/pattern, EDT 2 in / 4 out
+[edt] patterns 91  EDT-out compares 2184 (mismatch 0)  direct-chain compares 1092 (mismatch 0)  PO compares 364 (mismatch 0)  clock errors 0
+=== EDT PATTERN SIM (CHIP, OCC+EDT): PASSED ===
+[PASS] mutant [x stream bit] caught: [edt] pattern 40 PO gpio_out[0]: got 0 exp 1
+[PASS] mutant [expected EDT output] caught: [edt] pattern 40 EDT out u=1 k=2: got 1 exp 0
+[PASS] mutant [expected PO] caught: [edt] pattern 40 PO gpio_out[2]: got 1 exp 0
+=== EDT TOY SIM: PASSED (golden + 3/3 data mutants caught) ===

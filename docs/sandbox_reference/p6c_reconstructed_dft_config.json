@@ -1,0 +1,8 @@
+{"top": "vinamcu_top",
+ "clocks": ["sys_clk", "rtc_clk", "tck"],
+ "resets": ["por_n", "trst_n"],
+ "static": ["test_mode"],
+ "async_inputs": ["wkup_pin", "uart_rx", "gpio_in", "spi_miso", "i2c_scl_i", "i2c_sda_i"],
+ "input_domains": {"tms": "tck", "tdi": "tck"},
+ "test_mode_outputs": {},
+ "waivers": []}

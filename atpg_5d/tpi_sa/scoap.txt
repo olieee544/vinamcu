@@ -1,0 +1,60 @@
+SCOAP report
+============================================================
+nodes 50287 (inputs 3270, gates 47015), observed outputs 3319
+CC0: median 6  p90 18  p99 63  max 289  unreachable 0
+CC1: median 9  p90 29  p99 85  max 299  unreachable 0
+CO: median 45  p90 133  p99 218  max 366  unreachable 0
+
+Hardest to OBSERVE (largest CO):
+  n38227                   CO    366  CC0      6  CC1      7
+  n38232                   CO    358  CC0      5  CC1      2
+  n38233                   CO    355  CC0      8  CC1      3
+  n28764                   CO    354  CC0     10  CC1     13
+  n28761                   CO    354  CC0      8  CC1     13
+  n38235                   CO    354  CC0      4  CC1      9
+  n28771                   CO    353  CC0     14  CC1      9
+  n28770                   CO    353  CC0     14  CC1     10
+  n38230                   CO    353  CC0      5  CC1     24
+  n38234                   CO    351  CC0      7  CC1      6
+  n38228                   CO    351  CC0      7  CC1     22
+  n28765                   CO    346  CC0     10  CC1     21
+  n38236                   CO    346  CC0     12  CC1      7
+  n38238                   CO    345  CC0      8  CC1     13
+  n38231                   CO    345  CC0     13  CC1     23
+  n38237                   CO    344  CC0     24  CC1     14
+  n28767                   CO    338  CC0     10  CC1     29
+  n28772                   CO    338  CC0     29  CC1     10
+  n38249                   CO    338  CC0      2  CC1      4
+  n38247                   CO    338  CC0      2  CC1      3
+  n38242                   CO    338  CC0      2  CC1      4
+  n28773                   CO    337  CC0     30  CC1     11
+  n38245                   CO    337  CC0      3  CC1      5
+  n28519                   CO    336  CC0     31  CC1      9
+  n38250                   CO    334  CC0      3  CC1      8
+
+Hardest to CONTROL (largest max(CC0,CC1)):
+  n6394                    CC0      9  CC1    299  CO     37
+  n6392                    CC0      9  CC1    290  CO     46
+  n6375                    CC0      9  CC1    289  CO     37
+  n6373                    CC0    289  CC1      8  CO     46
+  n6358                    CC0    281  CC1     11  CO     36
+  n6355                    CC0     10  CC1    280  CO     37
+  n6334                    CC0    271  CC1      8  CO     47
+  n6337                    CC0      8  CC1    270  CO     33
+  n6333                    CC0    263  CC1     10  CO     41
+  n6318                    CC0      9  CC1    262  CO     37
+  n28779                   CC0    257  CC1     14  CO    110
+  n28778                   CC0     13  CC1    256  CO    111
+  n6302                    CC0    254  CC1     11  CO     38
+  n6298                    CC0     10  CC1    253  CO     39
+  n6279                    CC0      7  CC1    250  CO     34
+  n38340                   CC0     10  CC1    246  CO     44
+  n6278                    CC0      9  CC1    245  CO     39
+  n6275                    CC0    244  CC1      8  CO     40
+  n49340                   CC0    240  CC1      6  CO      5
+  n49339                   CC0      5  CC1    239  CO      6
+  n6274                    CC0    236  CC1     10  CO     48
+  n6256                    CC0      9  CC1    235  CO     37
+  n6257                    CC0    227  CC1     10  CO     46
+  n49337                   CC0     12  CC1    227  CO     18
+  n6238                    CC0      9  CC1    226  CO     37

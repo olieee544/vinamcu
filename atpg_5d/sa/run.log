@@ -1,0 +1,29 @@
+[   2.0s] sa: 50287 nodes, 3320 observed outputs, 5649 patterns
+[   2.4s] fault universe: 93160 faults
+[   3.6s]   block 1/5 (64 patterns): detected 59387, alive 33773
+[   4.0s]   block 2/5 (320 patterns): detected 73751, alive 19409
+[   4.3s]   block 3/5 (1344 patterns): detected 84274, alive 8886
+[   4.4s]   block 4/5 (5440 patterns): detected 90978, alive 2182
+[   4.4s]   block 5/5 (5649 patterns): detected 91014, alive 2146
+[   4.4s] detected by the given patterns: 91014 / 93160   undetected: 2146
+[   4.5s] structural: UNOBSERVABLE 60, TIED 0, left for SAT 2086
+[   4.7s] SAT 500/2086  new patterns 0  redundant 500
+[   5.2s] SAT 1000/2086  new patterns 2  redundant 998
+[   5.8s] SAT 1500/2086  new patterns 10  redundant 1490
+[  12.5s] SAT 2000/2086  new patterns 17  redundant 1983
+[  12.9s] SAT phase done: 2086 SAT calls, 26 top-up patterns, stop: complete
+VinaMCU fault classification  (mode=sa)
+======================================================================
+Patterns applied: 5649     fault universe: 93160  (stem + branch, locally collapsed)
+Detected by the pattern set :   91014   FC =  97.70 %   TC =  99.97 %
+Undetected                  :    2146
+   UNOBSERVABLE                :      60
+   REDUNDANT                   :    2060
+   TESTABLE (top-up)           :      26
+Untestable (unobservable + tied + redundant): 2120  (2.28 % of the universe)
+After top-up (26 patterns = 0 selective-random + 26 SAT): FC =  97.72 %   TC = 100.00 %
+Top-up detects 26 faults (2086 SAT calls)
+Note: counts are in THIS tool's fault universe (collapsed stem + branch faults); quaigh counts input/output pin faults of each gate,
+      so absolute numbers differ slightly (e.g. quaigh: 87644 / 89736 = 97.67 %). Compare the percentages / classes, not the counts.
+Run time: 12.9 s
+=== FAULT CLASSIFY [sa]: DONE ===

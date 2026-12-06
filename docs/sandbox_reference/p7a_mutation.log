@@ -1,0 +1,11 @@
+[73] M1 CAUGHT (12 failing checks): MISR also absorbs during phase 0 (power-up garbage)
+[73] M2 CAUGHT (12 failing checks): PRPG also advances during the capture cycle
+[73] M3 CAUGHT (12 failing checks): MISR polynomial tap wrong
+[73] M4 CAUGHT (12 failing checks): no final unload phase (off by one)
+[73] M5 CAUGHT (12 failing checks): MISR input order rotated
+[73] M6 CAUGHT (12 failing checks): PRPG polynomial tap wrong (x^60 -> x^59)
+[73] M7 CAUGHT (12 failing checks): phase-shifter tap changed (channel 5)
+[73] M8 CAUGHT (12 failing checks): scan_en also high in the capture cycle
+[73] M9 CAUGHT (12 failing checks): pass compare inverted
+[73] M10 CAUGHT (1 failing checks): seed 0 accepted (lock-up not rejected)
+=== LBIST MUTATION CHECK: PASSED (every injected bug was caught) ===

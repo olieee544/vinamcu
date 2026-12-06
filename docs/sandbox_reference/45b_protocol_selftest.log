@@ -1,0 +1,7 @@
+[PASS] golden data window (patterns 510..521) passes the protocol check
+[PASS] x stream bit flipped: caught  MISMATCH pattern 3: PO values differ from tb_po.mem
+[PASS] expected EDT output bit flipped: caught  MISMATCH pattern 4 EDT out u=25 k=0: got 1 exp 0
+[PASS] direct-chain load bit flipped: caught  MISMATCH pattern 2 chain rtc1 u=15
+[PASS] expected PO bit flipped: caught  MISMATCH pattern 5: PO values differ from tb_po.mem
+[PASS] expected direct-chain output bit flipped: caught  MISMATCH pattern 4 chain rtc0 u=61
+=== EDT PROTOCOL SELF-TEST: PASSED (golden + 5/5 mutants caught) ===

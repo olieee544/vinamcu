@@ -1,0 +1,33 @@
+%Warning-PINCONNECTEMPTY: rtl/top/vinamcu_top.v:79:6: Instance pin connected by name with empty reference: 'mem_la_read'
+%Warning-PINCONNECTEMPTY: rtl/top/vinamcu_top.v:79:22: Instance pin connected by name with empty reference: 'mem_la_write'
+%Warning-PINCONNECTEMPTY: rtl/top/vinamcu_top.v:79:39: Instance pin connected by name with empty reference: 'mem_la_addr'
+%Warning-PINCONNECTEMPTY: rtl/top/vinamcu_top.v:79:55: Instance pin connected by name with empty reference: 'mem_la_wdata'
+%Warning-PINCONNECTEMPTY: rtl/top/vinamcu_top.v:79:72: Instance pin connected by name with empty reference: 'mem_la_wstrb'
+%Warning-PINCONNECTEMPTY: rtl/top/vinamcu_top.v:80:6: Instance pin connected by name with empty reference: 'pcpi_valid'
+%Warning-PINCONNECTEMPTY: rtl/top/vinamcu_top.v:80:21: Instance pin connected by name with empty reference: 'pcpi_insn'
+%Warning-PINCONNECTEMPTY: rtl/top/vinamcu_top.v:80:35: Instance pin connected by name with empty reference: 'pcpi_rs1'
+%Warning-PINCONNECTEMPTY: rtl/top/vinamcu_top.v:80:48: Instance pin connected by name with empty reference: 'pcpi_rs2'
+%Warning-PINCONNECTEMPTY: rtl/top/vinamcu_top.v:82:19: Instance pin connected by name with empty reference: 'eoi'
+%Warning-PINCONNECTEMPTY: rtl/top/vinamcu_top.v:82:27: Instance pin connected by name with empty reference: 'trace_valid'
+%Warning-PINCONNECTEMPTY: rtl/top/vinamcu_top.v:82:43: Instance pin connected by name with empty reference: 'trace_data'
+%Warning-WIDTHEXPAND: rtl/mbist/mbist_bira.v:80:63: Operator AND expects 4 bits on the LHS, but LHS's SEL generates 1 bits.
+%Warning-WIDTHEXPAND: rtl/mbist/mbist_bira.v:80:63: Operator AND expects 4 bits on the RHS, but RHS's SEL generates 1 bits.
+%Warning-WIDTHTRUNC: rtl/mbist/mbist_bira.v:151:24: Bit extraction of var[1:0] requires 1 bit index, not 4 bits.
+%Warning-WIDTHTRUNC: rtl/mbist/mbist_bira.v:159:66: Bit extraction of var[0:0] requires 1 bit index, not 4 bits.
+%Warning-UNUSEDSIGNAL: rtl/top/vinamcu_top.v:87:65: Signal is not used: 'HPROT'
+%Warning-UNUSEDSIGNAL: rtl/top/vinamcu_top.v:130:16: Bits of signal are not used: 'PADDR'[15:12]
+%Warning-UNUSEDSIGNAL: rtl/top/vinamcu_top.v:130:77: Bits of signal are not used: 'PSEL'[15:10]
+%Warning-UNUSEDSIGNAL: rtl/top/vinamcu_top.v:149:8: Signal is not used: 'timer_irq'
+%Warning-UNUSEDSIGNAL: rtl/mem/ahb_sram_mb.v:16:22: Bits of signal are not used: 'HADDR'[31:12]
+%Warning-UNUSEDSIGNAL: rtl/mem/ahb_sram_mb.v:17:22: Bits of signal are not used: 'HTRANS'[0]
+%Warning-UNUSEDSIGNAL: rtl/mem/ahb_sram_mb.v:37:28: Signal is not used: 'fi_bus'
+%Warning-UNUSEDSIGNAL: rtl/mbist/mbist_subsys.v:31:22: Bits of signal are not used: 'PADDR'[11:8,1:0]
+%Warning-UNUSEDSIGNAL: rtl/mbist/mbist_subsys.v:32:22: Bits of signal are not used: 'PWDATA'[23:13]
+%Warning-UNUSEDSIGNAL: rtl/mbist/mbist_subsys.v:74:14: Bits of signal are not used: 'sess_cfg'[11]
+%Warning-UNUSEDSIGNAL: rtl/mbist/mbist_subsys.v:92:8: Signal is not used: 'eng_busy'
+%Warning-UNUSEDSIGNAL: rtl/mbist/mbist_subsys.v:92:38: Signal is not used: 'eng_cfg_err'
+%Warning-UNUSEDSIGNAL: rtl/mbist/mbist_subsys.v:116:29: Signal is not used: 'bira_ovf'
+%Warning-UNUSEDSIGNAL: rtl/mbist/mbist_subsys.v:116:50: Signal is not used: 'cam_cnt'
+%Warning-UNUSEDPARAM: rtl/dft/jtag_tap.v:15:34: Parameter is not used: 'I_BYPASS'
+%Warning-UNUSEDPARAM: rtl/mbist/mbist_ctrl.v:47:48: Parameter is not used: 'OP_R0'
+%Warning-SYNCASYNCNET: rtl/top/vinamcu_top.v:38:19: Signal flopped as both synchronous and async: 'vinamcu_top.rst_core_n'

@@ -1,0 +1,14 @@
+WARNING: rtl/mem/macros/flash_rom_4096x32.v:10: $readmemh(fw/firmware.hex): Not enough words in the file for the requested range [0:4095].
+WARNING: tb/tb_chip_atpg.v:118: $readmemb(atpg_tdf/tb_pi.mem): Too many words in the file for the requested range [0:5].
+WARNING: tb/tb_chip_atpg.v:118: $readmemb(atpg_tdf/tb_ld.mem): Too many words in the file for the requested range [0:5].
+WARNING: tb/tb_chip_atpg.v:118: $readmemb(atpg_tdf/tb_ex.mem): Too many words in the file for the requested range [0:5].
+WARNING: tb/tb_chip_atpg.v:119: $readmemb(atpg_tdf/tb_mk.mem): Too many words in the file for the requested range [0:5].
+WARNING: tb/tb_chip_atpg.v:119: $readmemb(atpg_tdf/tb_po.mem): Too many words in the file for the requested range [0:5].
+[chip-tdf] INJECTED stuck-at-1 on u_aon._498_.D
+[chip-tdf] PLL locked at 8350000 ns (ref 500.0 ns -> PLL 100.00 ns)
+[chip-tdf] pattern 0 chain sys0 cell 0: got 1 exp 0
+[chip-tdf] pattern 3 chain sys0 cell 0: got 1 exp 0
+[chip-tdf] pattern 5 chain sys0 cell 0: got 1 exp 0
+[chip-tdf] patterns 6  scan_out compares 19422 (mismatch 3)  PO compares 0 (mismatch 0)  clock errors 0
+=== CHIP TDF PATTERN SIM (OCC): FAILED ===
+tb/tb_chip_atpg.v:142: $finish called at 282950000 (1ps)

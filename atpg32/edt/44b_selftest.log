@@ -1,0 +1,20 @@
+WARNING: rtl/mem/macros/flash_rom_4096x32.v:10: $readmemh(fw/firmware.hex): Not enough words in the file for the requested range [0:4095].
+WARNING: tb/tb_edt.v:178: $readmemb(atpg32/edt/tb_x.mem): Too many words in the file for the requested range [0:7].
+WARNING: tb/tb_edt.v:178: $readmemb(atpg32/edt/tb_pi.mem): Too many words in the file for the requested range [0:7].
+WARNING: tb/tb_edt.v:178: $readmemb(atpg32/edt/tb_dl.mem): Too many words in the file for the requested range [0:7].
+WARNING: tb/tb_edt.v:179: $readmemb(atpg32/edt/tb_eo.mem): Too many words in the file for the requested range [0:7].
+WARNING: tb/tb_edt.v:179: $readmemb(atpg32/edt/tb_do.mem): Too many words in the file for the requested range [0:7].
+WARNING: tb/tb_edt.v:179: $readmemb(atpg32/edt/tb_po.mem): Too many words in the file for the requested range [0:7].
+[edt] INJECTED stuck-at-0 on u_aon._498_.D
+[edt] PLL locked at 8450000 ns; 8 patterns, T=104 shift cycles/pattern, EDT 2 in / 4 out
+[edt] pattern 0 EDT out u=95 k=0: got 0 exp 1
+[edt] pattern 0 EDT out u=95 k=1: got 1 exp 0
+[edt] pattern 1 EDT out u=95 k=0: got 0 exp 1
+[edt] pattern 1 EDT out u=95 k=1: got 1 exp 0
+[edt] pattern 2 EDT out u=95 k=0: got 1 exp 0
+[edt] pattern 2 EDT out u=95 k=1: got 0 exp 1
+[edt] pattern 4 EDT out u=95 k=0: got 0 exp 1
+[edt] pattern 4 EDT out u=95 k=1: got 1 exp 0
+[edt] patterns 8  EDT-out compares 3072 (mismatch 12)  direct-chain compares 1504 (mismatch 0)  PO compares 624 (mismatch 0)  clock errors 0
+=== EDT PATTERN SIM (CHIP, OCC+EDT): FAILED ===
+tb/tb_edt.v:200: $finish called at 110650000 (1ps)

@@ -1,0 +1,11 @@
+--- scripts/16_xbound.sh	2026-12-05 16:28:51.000000000 +0000
++++ scripts/16_xbound.sh	2026-12-06 10:32:20.138011575 +0000
+@@ -26,7 +26,7 @@
+ hierarchy -check -top chk_top
+ flatten
+ # keep the macro instances so the checker can see whether their Q bits still have loads
+-setattr -set keep 1 t:sram_sp_1024x32 t:flash_rom_4096x32
++setattr -set keep 1 t:sram_sp_1024x32 t:flash_rom_4096x32 t:sram_col_1024x1
+ opt -full
+ opt_clean -purge
+ write_json $OUT/16_xchk.json

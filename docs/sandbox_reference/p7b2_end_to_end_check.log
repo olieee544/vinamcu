@@ -1,0 +1,5 @@
+old bench: 4459 inputs / 4511 outputs;  new bench: 4587 inputs / 4639 outputs
+(1) old outputs compared 4511, different in the new bench: 0 functional + 7 scan_out chain-end pins  (1024 random patterns, OP flops random)
+(1b) scan_out pins checked against the last cell of their chain in the new design: 10, wrong: 0
+(2) observation points checked 128, observing a different net than selected: 0
+=== LBIST OP END-TO-END CHECK: PASSED ===

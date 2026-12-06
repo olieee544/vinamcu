@@ -1,0 +1,2 @@
+[57] M5 CAUGHT (1 failing checks): JTAG start accepted with any key
+=== MBIST 6B MUTATION CHECK: PASSED (every injected bug was caught) ===

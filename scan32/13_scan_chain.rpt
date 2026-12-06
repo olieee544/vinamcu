@@ -1,0 +1,41 @@
+VinaMCU scan chain trace (test_mode=1, scan_en=1, real liberty functions)
+============================================================
+  sys0   scan_in_sys[0]   -> scan_out_sys[0]   length   96  negedge 0
+  sys1   scan_in_sys[1]   -> scan_out_sys[1]   length   96  negedge 0
+  sys2   scan_in_sys[2]   -> scan_out_sys[2]   length   96  negedge 0
+  sys3   scan_in_sys[3]   -> scan_out_sys[3]   length   96  negedge 0
+  sys4   scan_in_sys[4]   -> scan_out_sys[4]   length   96  negedge 0
+  sys5   scan_in_sys[5]   -> scan_out_sys[5]   length   96  negedge 0
+  sys6   scan_in_sys[6]   -> scan_out_sys[6]   length   96  negedge 0
+  sys7   scan_in_sys[7]   -> scan_out_sys[7]   length   95  negedge 0
+  sys8   scan_in_sys[8]   -> scan_out_sys[8]   length   95  negedge 0
+  sys9   scan_in_sys[9]   -> scan_out_sys[9]   length   95  negedge 0
+  sys10  scan_in_sys[10]  -> scan_out_sys[10]  length   95  negedge 0
+  sys11  scan_in_sys[11]  -> scan_out_sys[11]  length   95  negedge 0
+  sys12  scan_in_sys[12]  -> scan_out_sys[12]  length   95  negedge 0
+  sys13  scan_in_sys[13]  -> scan_out_sys[13]  length   95  negedge 0
+  sys14  scan_in_sys[14]  -> scan_out_sys[14]  length   95  negedge 0
+  sys15  scan_in_sys[15]  -> scan_out_sys[15]  length   95  negedge 0
+  sys16  scan_in_sys[16]  -> scan_out_sys[16]  length   95  negedge 0
+  sys17  scan_in_sys[17]  -> scan_out_sys[17]  length   95  negedge 0
+  sys18  scan_in_sys[18]  -> scan_out_sys[18]  length   95  negedge 0
+  sys19  scan_in_sys[19]  -> scan_out_sys[19]  length   95  negedge 0
+  sys20  scan_in_sys[20]  -> scan_out_sys[20]  length   95  negedge 0
+  sys21  scan_in_sys[21]  -> scan_out_sys[21]  length   95  negedge 0
+  sys22  scan_in_sys[22]  -> scan_out_sys[22]  length   95  negedge 0
+  sys23  scan_in_sys[23]  -> scan_out_sys[23]  length   95  negedge 0
+  sys24  scan_in_sys[24]  -> scan_out_sys[24]  length   95  negedge 0
+  sys25  scan_in_sys[25]  -> scan_out_sys[25]  length   95  negedge 0
+  sys26  scan_in_sys[26]  -> scan_out_sys[26]  length   95  negedge 0
+  sys27  scan_in_sys[27]  -> scan_out_sys[27]  length   95  negedge 0
+  sys28  scan_in_sys[28]  -> scan_out_sys[28]  length   95  negedge 0
+  sys29  scan_in_sys[29]  -> scan_out_sys[29]  length   95  negedge 0
+  sys30  scan_in_sys[30]  -> scan_out_sys[30]  length   95  negedge 0
+  sys31  scan_in_sys[31]  -> scan_out_sys[31]  length   95  negedge 0
+  rtc0   scan_in_rtc[0]   -> scan_out_rtc[0]   length   72  negedge 0
+  rtc1   scan_in_rtc[1]   -> scan_out_rtc[1]   length   71  negedge 0
+  tck0   scan_in_tck[0]   -> scan_out_tck[0]   length   47  negedge 2
+
+Chains traced OK: 35/35   flip-flops: 3237   on chains: 3237
+Errors: 0
+=== SCAN CHAIN TRACE: PASSED ===

@@ -1,0 +1,19 @@
+[   1.2s] bench 61124 nodes, 108572 faults, LBIST observes 4104 sys scan cells, 8192 patterns, 32 chains
+[   2.9s] candidate nets: no real net name 35951, candidate 19955, cone has rtc/tck/async/clock source 757
+[  96.4s] patterns built + simulated (chain length 129)
+[ 113.1s] baseline coverage 73.69 %  (80002/108572), undetected 28570
+[ 119.4s] 7130 candidate nets can newly detect at least one of the 15000 sampled undetected faults
+[ 119.5s] greedy: 128 observation points cover 6518 of 15000 sampled faults
+[ 135.6s]     1024 patterns: no OP   68972 =  63.53 %   with 128 OP   83694 =  77.09 %
+[ 156.1s]     4096 patterns: no OP   76130 =  70.12 %   with 128 OP   89701 =  82.62 %
+[ 181.4s]     8192 patterns: no OP   80002 =  73.69 %   with 128 OP   92202 =  84.92 %
+[ 197.6s]   first   1 OP: 81901 = 75.43 % at 8192 patterns
+[ 206.8s]   first   2 OP: 82605 = 76.08 % at 8192 patterns
+[ 216.9s]   first   4 OP: 83127 = 76.56 % at 8192 patterns
+[ 227.0s]   first   8 OP: 83906 = 77.28 % at 8192 patterns
+[ 235.9s]   first  16 OP: 84967 = 78.26 % at 8192 patterns
+[ 244.7s]   first  32 OP: 87053 = 80.18 % at 8192 patterns
+[ 253.4s]   first  64 OP: 89441 = 82.38 % at 8192 patterns
+[ 261.7s]   first  96 OP: 91099 = 83.91 % at 8192 patterns
+[ 270.0s]   first 128 OP: 92202 = 84.92 % at 8192 patterns
+[ 270.0s] wrote /home/claude/w7/work/tp/ops.txt, tp_report.rpt

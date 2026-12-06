@@ -1,0 +1,7 @@
+VinaMCU ATPG pattern report (stuck-at, full scan)
+============================================================
+Patterns: 8012   X bits filled: 0   inputs 4459  outputs 4511 (masked PPO 2)
+quaigh responses: not present in pattern file (expected values computed by benchsim)
+Sampled stuck-at coverage (benchsim, 6000 faults on 3000 random sites): 97.83 % (+/- 0.37 % @95 %)
+Test time: 8012 x (514 shift + 1 capture) + 514 = 4126694 tester cycles
+=== ATPG PATTERNS: WRITTEN ===

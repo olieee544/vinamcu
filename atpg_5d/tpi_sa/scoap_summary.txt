@@ -1,0 +1,8 @@
+SCOAP report
+============================================================
+nodes 50287 (inputs 3270, gates 47015), observed outputs 3319
+CC0: median 6  p90 18  p99 63  max 289  unreachable 0
+CC1: median 9  p90 29  p99 85  max 299  unreachable 0
+CO: median 45  p90 133  p99 218  max 366  unreachable 0
+
+Hardest to OBSERVE (largest CO):

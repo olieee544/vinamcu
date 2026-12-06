@@ -1,0 +1,52 @@
+/* ESTIMATED timing views of the VinaMCU hard macros (no real macro yet).
+   SRAM numbers are in the range of the sky130 OpenRAM 1 KB macro; flash is a placeholder.
+   Replace with the real macro .lib in Phase 9 (P&R). NOT sign-off data. */
+library (vinamcu_macros_est) {
+  delay_model : table_lookup;
+  time_unit : "1ns"; voltage_unit : "1V"; current_unit : "1mA";
+  capacitive_load_unit (1, pf); pulling_resistance_unit : "1kohm"; leakage_power_unit : "1nW";
+  nom_voltage : 1.8; nom_temperature : 25; nom_process : 1;
+  input_threshold_pct_rise : 50; input_threshold_pct_fall : 50;
+  output_threshold_pct_rise : 50; output_threshold_pct_fall : 50;
+  slew_lower_threshold_pct_rise : 20; slew_lower_threshold_pct_fall : 20;
+  slew_upper_threshold_pct_rise : 80; slew_upper_threshold_pct_fall : 80;
+  slew_derate_from_library : 1.0;
+  type (b32) { base_type : array; data_type : bit; bit_width : 32; bit_from : 31; bit_to : 0; downto : true; }
+  type (b12) { base_type : array; data_type : bit; bit_width : 12; bit_from : 11; bit_to : 0; downto : true; }
+  type (b10) { base_type : array; data_type : bit; bit_width : 10; bit_from : 9;  bit_to : 0; downto : true; }
+  type (b4)  { base_type : array; data_type : bit; bit_width : 4;  bit_from : 3;  bit_to : 0; downto : true; }
+  cell (sram_sp_1024x32) {
+    area : 160000;
+    pin (CLK) { direction : input; clock : true; capacitance : 0.02; }
+    pin (CEN) { direction : input; capacitance : 0.005;
+      timing () { related_pin : "CLK"; timing_type : setup_rising; rise_constraint (scalar) { values ("0.6"); } fall_constraint (scalar) { values ("0.6"); } }
+      timing () { related_pin : "CLK"; timing_type : hold_rising;  rise_constraint (scalar) { values ("0.1"); } fall_constraint (scalar) { values ("0.1"); } } }
+    bus (WEN) { bus_type : b4; direction : input; capacitance : 0.005;
+      timing () { related_pin : "CLK"; timing_type : setup_rising; rise_constraint (scalar) { values ("0.6"); } fall_constraint (scalar) { values ("0.6"); } }
+      timing () { related_pin : "CLK"; timing_type : hold_rising;  rise_constraint (scalar) { values ("0.1"); } fall_constraint (scalar) { values ("0.1"); } } }
+    bus (A) { bus_type : b10; direction : input; capacitance : 0.005;
+      timing () { related_pin : "CLK"; timing_type : setup_rising; rise_constraint (scalar) { values ("0.6"); } fall_constraint (scalar) { values ("0.6"); } }
+      timing () { related_pin : "CLK"; timing_type : hold_rising;  rise_constraint (scalar) { values ("0.1"); } fall_constraint (scalar) { values ("0.1"); } } }
+    bus (D) { bus_type : b32; direction : input; capacitance : 0.005;
+      timing () { related_pin : "CLK"; timing_type : setup_rising; rise_constraint (scalar) { values ("0.6"); } fall_constraint (scalar) { values ("0.6"); } }
+      timing () { related_pin : "CLK"; timing_type : hold_rising;  rise_constraint (scalar) { values ("0.1"); } fall_constraint (scalar) { values ("0.1"); } } }
+    bus (Q) { bus_type : b32; direction : output;
+      timing () { related_pin : "CLK"; timing_type : rising_edge;
+        cell_rise (scalar) { values ("4.0"); } cell_fall (scalar) { values ("4.0"); }
+        rise_transition (scalar) { values ("0.3"); } fall_transition (scalar) { values ("0.3"); } } }
+  }
+  cell (flash_rom_4096x32) {
+    area : 400000;
+    pin (CLK) { direction : input; clock : true; capacitance : 0.02; }
+    pin (CEN) { direction : input; capacitance : 0.005;
+      timing () { related_pin : "CLK"; timing_type : setup_rising; rise_constraint (scalar) { values ("1.0"); } fall_constraint (scalar) { values ("1.0"); } }
+      timing () { related_pin : "CLK"; timing_type : hold_rising;  rise_constraint (scalar) { values ("0.1"); } fall_constraint (scalar) { values ("0.1"); } } }
+    bus (A) { bus_type : b12; direction : input; capacitance : 0.005;
+      timing () { related_pin : "CLK"; timing_type : setup_rising; rise_constraint (scalar) { values ("1.0"); } fall_constraint (scalar) { values ("1.0"); } }
+      timing () { related_pin : "CLK"; timing_type : hold_rising;  rise_constraint (scalar) { values ("0.1"); } fall_constraint (scalar) { values ("0.1"); } } }
+    bus (Q) { bus_type : b32; direction : output;
+      timing () { related_pin : "CLK"; timing_type : rising_edge;
+        cell_rise (scalar) { values ("8.0"); } cell_fall (scalar) { values ("8.0"); }
+        rise_transition (scalar) { values ("0.3"); } fall_transition (scalar) { values ("0.3"); } } }
+  }
+}

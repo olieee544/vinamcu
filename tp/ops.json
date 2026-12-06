@@ -1,0 +1,900 @@
+{
+ "ops": [
+  {
+   "rank": 1,
+   "inst": "u_mbist.u_bira._7919_",
+   "pin": "A1",
+   "bit": 20963,
+   "node": "n60432"
+  },
+  {
+   "rank": 2,
+   "inst": "u_mbist.u_bira._5552_",
+   "pin": "A2",
+   "bit": 18510,
+   "node": "n52747"
+  },
+  {
+   "rank": 3,
+   "inst": "u_mbist.u_bira._4989_",
+   "pin": "C",
+   "bit": 17904,
+   "node": "n50524"
+  },
+  {
+   "rank": 4,
+   "inst": "u_cpu.genblk2.pcpi_div._1723_",
+   "pin": "A2",
+   "bit": 14380,
+   "node": "n39507"
+  },
+  {
+   "rank": 5,
+   "inst": "u_mbist.u_bira._6384_",
+   "pin": "A3",
+   "bit": 19438,
+   "node": "n55593"
+  },
+  {
+   "rank": 6,
+   "inst": "u_cpu._17575_",
+   "pin": "A2",
+   "bit": 12173,
+   "node": "n33419"
+  },
+  {
+   "rank": 7,
+   "inst": "u_cpu._17786_",
+   "pin": "B",
+   "bit": 12384,
+   "node": "n34143"
+  },
+  {
+   "rank": 8,
+   "inst": "u_cpu.genblk2.pcpi_div._1818_",
+   "pin": "C",
+   "bit": 14475,
+   "node": "n39822"
+  },
+  {
+   "rank": 9,
+   "inst": "u_uart._433_",
+   "pin": "D",
+   "bit": 25238,
+   "node": "n73084"
+  },
+  {
+   "rank": 10,
+   "inst": "u_cpu._15304_",
+   "pin": "A1",
+   "bit": 9839,
+   "node": "n26050"
+  },
+  {
+   "rank": 11,
+   "inst": "u_cpu._14585_",
+   "pin": "A1",
+   "bit": 9104,
+   "node": "n23479"
+  },
+  {
+   "rank": 12,
+   "inst": "u_cpu._14924_",
+   "pin": "B1",
+   "bit": 9450,
+   "node": "n24691"
+  },
+  {
+   "rank": 13,
+   "inst": "u_cpu.genblk2.pcpi_div._1623_",
+   "pin": "A2",
+   "bit": 14279,
+   "node": "n39182"
+  },
+  {
+   "rank": 14,
+   "inst": "u_cpu._14967_",
+   "pin": "A1",
+   "bit": 9494,
+   "node": "n24851"
+  },
+  {
+   "rank": 15,
+   "inst": "u_cpu._14246_",
+   "pin": "B1",
+   "bit": 8760,
+   "node": "n22212"
+  },
+  {
+   "rank": 16,
+   "inst": "u_cpu._15138_",
+   "pin": "A1",
+   "bit": 9669,
+   "node": "n25431"
+  },
+  {
+   "rank": 17,
+   "inst": "u_cpu._14329_",
+   "pin": "B1",
+   "bit": 8843,
+   "node": "n22528"
+  },
+  {
+   "rank": 18,
+   "inst": "u_cpu._14499_",
+   "pin": "B1",
+   "bit": 9016,
+   "node": "n23168"
+  },
+  {
+   "rank": 19,
+   "inst": "u_cpu._14840_",
+   "pin": "A1",
+   "bit": 9365,
+   "node": "n24384"
+  },
+  {
+   "rank": 20,
+   "inst": "u_cpu._14713_",
+   "pin": "A1",
+   "bit": 9235,
+   "node": "n23930"
+  },
+  {
+   "rank": 21,
+   "inst": "u_cpu._14205_",
+   "pin": "A1",
+   "bit": 8718,
+   "node": "n22050"
+  },
+  {
+   "rank": 22,
+   "inst": "u_cpu._14288_",
+   "pin": "B1",
+   "bit": 8802,
+   "node": "n22375"
+  },
+  {
+   "rank": 23,
+   "inst": "u_cpu._14628_",
+   "pin": "A1",
+   "bit": 9148,
+   "node": "n23629"
+  },
+  {
+   "rank": 24,
+   "inst": "u_cpu._14756_",
+   "pin": "A1",
+   "bit": 9279,
+   "node": "n24085"
+  },
+  {
+   "rank": 25,
+   "inst": "u_cpu._15010_",
+   "pin": "A1",
+   "bit": 9538,
+   "node": "n24994"
+  },
+  {
+   "rank": 26,
+   "inst": "u_cpu._14542_",
+   "pin": "A1",
+   "bit": 9060,
+   "node": "n23321"
+  },
+  {
+   "rank": 27,
+   "inst": "u_cpu._15471_",
+   "pin": "A1",
+   "bit": 10009,
+   "node": "n26647"
+  },
+  {
+   "rank": 28,
+   "inst": "u_cpu._15178_",
+   "pin": "B1",
+   "bit": 9711,
+   "node": "n25582"
+  },
+  {
+   "rank": 29,
+   "inst": "u_cpu._15347_",
+   "pin": "A1",
+   "bit": 9883,
+   "node": "n26204"
+  },
+  {
+   "rank": 30,
+   "inst": "u_uart._366_",
+   "pin": "C",
+   "bit": 25136,
+   "node": "n72686"
+  },
+  {
+   "rank": 31,
+   "inst": "u_cpu._15053_",
+   "pin": "A1",
+   "bit": 9582,
+   "node": "n25137"
+  },
+  {
+   "rank": 32,
+   "inst": "u_cpu._15096_",
+   "pin": "A1",
+   "bit": 9626,
+   "node": "n25282"
+  },
+  {
+   "rank": 33,
+   "inst": "u_cpu._14456_",
+   "pin": "A1",
+   "bit": 8973,
+   "node": "n23010"
+  },
+  {
+   "rank": 34,
+   "inst": "u_cpu._15514_",
+   "pin": "A1",
+   "bit": 10053,
+   "node": "n26795"
+  },
+  {
+   "rank": 35,
+   "inst": "u_sram0._0855_",
+   "pin": "A3",
+   "bit": 23721,
+   "node": "n68504"
+  },
+  {
+   "rank": 36,
+   "inst": "u_cpu._15430_",
+   "pin": "B1",
+   "bit": 9967,
+   "node": "n26493"
+  },
+  {
+   "rank": 37,
+   "inst": "u_cpu._14372_",
+   "pin": "A1",
+   "bit": 8887,
+   "node": "n22691"
+  },
+  {
+   "rank": 38,
+   "inst": "u_sram1._0855_",
+   "pin": "A3",
+   "bit": 24384,
+   "node": "n70383"
+  },
+  {
+   "rank": 39,
+   "inst": "u_apb._0701_",
+   "pin": "A2",
+   "bit": 615,
+   "node": "n1810"
+  },
+  {
+   "rank": 40,
+   "inst": "u_cpu._15389_",
+   "pin": "A1",
+   "bit": 9926,
+   "node": "n26347"
+  },
+  {
+   "rank": 41,
+   "inst": "u_apb._0715_",
+   "pin": "A2",
+   "bit": 639,
+   "node": "n1902"
+  },
+  {
+   "rank": 42,
+   "inst": "u_cpu._17492_",
+   "pin": "A2",
+   "bit": 12090,
+   "node": "n33124"
+  },
+  {
+   "rank": 43,
+   "inst": "u_mbist.u_bira._7047_",
+   "pin": "A1",
+   "bit": 19102,
+   "node": "n54440"
+  },
+  {
+   "rank": 44,
+   "inst": "u_cpu._12846_",
+   "pin": "B1",
+   "bit": 7325,
+   "node": "n16810"
+  },
+  {
+   "rank": 45,
+   "inst": "u_cpu._14413_",
+   "pin": "B1",
+   "bit": 8928,
+   "node": "n22833"
+  },
+  {
+   "rank": 46,
+   "inst": "u_cpu.genblk2.pcpi_div._1529_",
+   "pin": "A1",
+   "bit": 14175,
+   "node": "n38828"
+  },
+  {
+   "rank": 47,
+   "inst": "u_mbist.u_bira._7918_",
+   "pin": "D",
+   "bit": 20974,
+   "node": "n60491"
+  },
+  {
+   "rank": 48,
+   "inst": "u_cpu.genblk2.pcpi_div._1501_",
+   "pin": "A2",
+   "bit": 14158,
+   "node": "n38764"
+  },
+  {
+   "rank": 49,
+   "inst": "u_apb._0807_",
+   "pin": "A2",
+   "bit": 791,
+   "node": "n2453"
+  },
+  {
+   "rank": 50,
+   "inst": "u_apb._0783_",
+   "pin": "A2",
+   "bit": 750,
+   "node": "n2292"
+  },
+  {
+   "rank": 51,
+   "inst": "u_cpu._14796_",
+   "pin": "B2",
+   "bit": 9321,
+   "node": "n24232"
+  },
+  {
+   "rank": 52,
+   "inst": "u_cpu._15219_",
+   "pin": "B1",
+   "bit": 9751,
+   "node": "n25715"
+  },
+  {
+   "rank": 53,
+   "inst": "u_cpu._13659_",
+   "pin": "A2",
+   "bit": 8157,
+   "node": "n19957"
+  },
+  {
+   "rank": 54,
+   "inst": "u_apb._0745_",
+   "pin": "A2",
+   "bit": 689,
+   "node": "n2088"
+  },
+  {
+   "rank": 55,
+   "inst": "u_cpu._13880_",
+   "pin": "B1",
+   "bit": 8382,
+   "node": "n20820"
+  },
+  {
+   "rank": 56,
+   "inst": "u_cpu._13070_",
+   "pin": "B",
+   "bit": 7555,
+   "node": "n17664"
+  },
+  {
+   "rank": 57,
+   "inst": "u_cpu._14881_",
+   "pin": "B1",
+   "bit": 9406,
+   "node": "n24517"
+  },
+  {
+   "rank": 58,
+   "inst": "u_apb._0777_",
+   "pin": "A2",
+   "bit": 741,
+   "node": "n2269"
+  },
+  {
+   "rank": 59,
+   "inst": "u_apb._0821_",
+   "pin": "A2",
+   "bit": 815,
+   "node": "n2546"
+  },
+  {
+   "rank": 60,
+   "inst": "u_cpu._13615_",
+   "pin": "B1",
+   "bit": 8111,
+   "node": "n19772"
+  },
+  {
+   "rank": 61,
+   "inst": "u_cpu._17703_",
+   "pin": "B",
+   "bit": 12301,
+   "node": "n33851"
+  },
+  {
+   "rank": 62,
+   "inst": "u_apb._0731_",
+   "pin": "A2",
+   "bit": 665,
+   "node": "n1992"
+  },
+  {
+   "rank": 63,
+   "inst": "u_mbist.u_bira._7067_",
+   "pin": "A1",
+   "bit": 19170,
+   "node": "n54665"
+  },
+  {
+   "rank": 64,
+   "inst": "u_cpu._13255_",
+   "pin": "A2",
+   "bit": 7743,
+   "node": "n18367"
+  },
+  {
+   "rank": 65,
+   "inst": "u_cpu._13436_",
+   "pin": "B1",
+   "bit": 7928,
+   "node": "n19076"
+  },
+  {
+   "rank": 66,
+   "inst": "u_cpu._14668_",
+   "pin": "B1",
+   "bit": 9188,
+   "node": "n23761"
+  },
+  {
+   "rank": 67,
+   "inst": "u_timer._283_",
+   "pin": "C",
+   "bit": 24879,
+   "node": "n71775"
+  },
+  {
+   "rank": 68,
+   "inst": "u_cpu._13347_",
+   "pin": "B1",
+   "bit": 7837,
+   "node": "n18714"
+  },
+  {
+   "rank": 69,
+   "inst": "u_cpu._13969_",
+   "pin": "B1",
+   "bit": 8473,
+   "node": "n21166"
+  },
+  {
+   "rank": 70,
+   "inst": "u_cpu._14103_",
+   "pin": "B1",
+   "bit": 8611,
+   "node": "n21689"
+  },
+  {
+   "rank": 71,
+   "inst": "u_cpu._14668_",
+   "pin": "B2",
+   "bit": 9190,
+   "node": "n23777"
+  },
+  {
+   "rank": 72,
+   "inst": "u_cpu._14881_",
+   "pin": "B2",
+   "bit": 9408,
+   "node": "n24533"
+  },
+  {
+   "rank": 73,
+   "inst": "u_cpu._15260_",
+   "pin": "B1",
+   "bit": 9793,
+   "node": "n25870"
+  },
+  {
+   "rank": 74,
+   "inst": "u_cpu._13569_",
+   "pin": "B1",
+   "bit": 8065,
+   "node": "n19597"
+  },
+  {
+   "rank": 75,
+   "inst": "u_cpu._13704_",
+   "pin": "B1",
+   "bit": 8202,
+   "node": "n20120"
+  },
+  {
+   "rank": 76,
+   "inst": "u_cpu._13836_",
+   "pin": "A2",
+   "bit": 8338,
+   "node": "n20648"
+  },
+  {
+   "rank": 77,
+   "inst": "u_mbist.u_bira._6327_",
+   "pin": "A",
+   "bit": 19378,
+   "node": "n55386"
+  },
+  {
+   "rank": 78,
+   "inst": "u_apb._0833_",
+   "pin": "A3",
+   "bit": 825,
+   "node": "n2568"
+  },
+  {
+   "rank": 79,
+   "inst": "u_cpu._13924_",
+   "pin": "A1",
+   "bit": 8427,
+   "node": "n20995"
+  },
+  {
+   "rank": 80,
+   "inst": "u_cpu._14413_",
+   "pin": "B2",
+   "bit": 8930,
+   "node": "n22850"
+  },
+  {
+   "rank": 81,
+   "inst": "u_cpu._15260_",
+   "pin": "B2",
+   "bit": 9795,
+   "node": "n25886"
+  },
+  {
+   "rank": 82,
+   "inst": "u_apb._0897_",
+   "pin": "A2",
+   "bit": 941,
+   "node": "n3001"
+  },
+  {
+   "rank": 83,
+   "inst": "u_cpu._13119_",
+   "pin": "A1",
+   "bit": 7601,
+   "node": "n17829"
+  },
+  {
+   "rank": 84,
+   "inst": "u_cpu._13482_",
+   "pin": "A2",
+   "bit": 7976,
+   "node": "n19255"
+  },
+  {
+   "rank": 85,
+   "inst": "u_cpu._14058_",
+   "pin": "A1",
+   "bit": 8564,
+   "node": "n21518"
+  },
+  {
+   "rank": 86,
+   "inst": "u_cpu._15219_",
+   "pin": "B2",
+   "bit": 9753,
+   "node": "n25731"
+  },
+  {
+   "rank": 87,
+   "inst": "u_mbist.u_bira._5907_",
+   "pin": "A",
+   "bit": 18931,
+   "node": "n53872"
+  },
+  {
+   "rank": 88,
+   "inst": "u_mbist.u_bira._7062_",
+   "pin": "A1",
+   "bit": 19153,
+   "node": "n54610"
+  },
+  {
+   "rank": 89,
+   "inst": "u_apb._0867_",
+   "pin": "A2",
+   "bit": 891,
+   "node": "n2818"
+  },
+  {
+   "rank": 90,
+   "inst": "u_cpu._12983_",
+   "pin": "B1",
+   "bit": 7464,
+   "node": "n17317"
+  },
+  {
+   "rank": 91,
+   "inst": "u_cpu._13209_",
+   "pin": "B",
+   "bit": 7697,
+   "node": "n18188"
+  },
+  {
+   "rank": 92,
+   "inst": "u_timer._283_",
+   "pin": "B",
+   "bit": 24876,
+   "node": "n71754"
+  },
+  {
+   "rank": 93,
+   "inst": "u_apb._0761_",
+   "pin": "A2",
+   "bit": 715,
+   "node": "n2178"
+  },
+  {
+   "rank": 94,
+   "inst": "u_cpu._14150_",
+   "pin": "B1",
+   "bit": 8658,
+   "node": "n21854"
+  },
+  {
+   "rank": 95,
+   "inst": "u_mbist.u_bira._7002_",
+   "pin": "A1",
+   "bit": 18949,
+   "node": "n53929"
+  },
+  {
+   "rank": 96,
+   "inst": "u_mbist.u_bira._7012_",
+   "pin": "A1",
+   "bit": 18983,
+   "node": "n54041"
+  },
+  {
+   "rank": 97,
+   "inst": "u_mbist.u_bira._7127_",
+   "pin": "A1",
+   "bit": 19364,
+   "node": "n55335"
+  },
+  {
+   "rank": 98,
+   "inst": "u_timer._283_",
+   "pin": "A",
+   "bit": 24874,
+   "node": "n71740"
+  },
+  {
+   "rank": 99,
+   "inst": "u_timer._284_",
+   "pin": "B",
+   "bit": 24871,
+   "node": "n71723"
+  },
+  {
+   "rank": 100,
+   "inst": "u_apb._0881_",
+   "pin": "A2",
+   "bit": 915,
+   "node": "n2911"
+  },
+  {
+   "rank": 101,
+   "inst": "u_cpu._12759_",
+   "pin": "B1",
+   "bit": 7237,
+   "node": "n16476"
+  },
+  {
+   "rank": 102,
+   "inst": "u_cpu._12890_",
+   "pin": "A",
+   "bit": 7370,
+   "node": "n16989"
+  },
+  {
+   "rank": 103,
+   "inst": "u_cpu._14013_",
+   "pin": "A2",
+   "bit": 8519,
+   "node": "n21349"
+  },
+  {
+   "rank": 104,
+   "inst": "u_cpu._17850_",
+   "pin": "A2",
+   "bit": 12448,
+   "node": "n34391"
+  },
+  {
+   "rank": 105,
+   "inst": "u_apb._1175_",
+   "pin": "A2",
+   "bit": 1339,
+   "node": "n4358"
+  },
+  {
+   "rank": 106,
+   "inst": "u_cpu._13028_",
+   "pin": "A2",
+   "bit": 7510,
+   "node": "n17487"
+  },
+  {
+   "rank": 107,
+   "inst": "u_cpu._13299_",
+   "pin": "B1",
+   "bit": 7789,
+   "node": "n18537"
+  },
+  {
+   "rank": 108,
+   "inst": "u_cpu._13526_",
+   "pin": "B1",
+   "bit": 8020,
+   "node": "n19428"
+  },
+  {
+   "rank": 109,
+   "inst": "u_cpu._13748_",
+   "pin": "A2",
+   "bit": 8248,
+   "node": "n20304"
+  },
+  {
+   "rank": 110,
+   "inst": "u_cpu._14796_",
+   "pin": "B1",
+   "bit": 9319,
+   "node": "n24216"
+  },
+  {
+   "rank": 111,
+   "inst": "u_mbist.u_bira._4989_",
+   "pin": "B",
+   "bit": 17901,
+   "node": "n50511"
+  },
+  {
+   "rank": 112,
+   "inst": "u_mbist.u_bira._7022_",
+   "pin": "A1",
+   "bit": 19017,
+   "node": "n54153"
+  },
+  {
+   "rank": 113,
+   "inst": "u_mbist.u_bira._7097_",
+   "pin": "A1",
+   "bit": 19272,
+   "node": "n55009"
+  },
+  {
+   "rank": 114,
+   "inst": "u_mbist.u_bira._6359_",
+   "pin": "B2",
+   "bit": 19412,
+   "node": "n55505"
+  },
+  {
+   "rank": 115,
+   "inst": "u_cpu._12935_",
+   "pin": "A2",
+   "bit": 7417,
+   "node": "n17147"
+  },
+  {
+   "rank": 116,
+   "inst": "u_cpu._13392_",
+   "pin": "A2",
+   "bit": 7884,
+   "node": "n18908"
+  },
+  {
+   "rank": 117,
+   "inst": "u_cpu.genblk2.pcpi_div._1585_",
+   "pin": "A2",
+   "bit": 14241,
+   "node": "n39052"
+  },
+  {
+   "rank": 118,
+   "inst": "u_i2c._500_",
+   "pin": "A3",
+   "bit": 15452,
+   "node": "n43476"
+  },
+  {
+   "rank": 119,
+   "inst": "u_mbist.u_bira._7017_",
+   "pin": "A1",
+   "bit": 19000,
+   "node": "n54096"
+  },
+  {
+   "rank": 120,
+   "inst": "u_mbist.u_bira._6035_",
+   "pin": "A",
+   "bit": 19067,
+   "node": "n54324"
+  },
+  {
+   "rank": 121,
+   "inst": "u_mbist.u_bira._7052_",
+   "pin": "A1",
+   "bit": 19119,
+   "node": "n54496"
+  },
+  {
+   "rank": 122,
+   "inst": "u_mbist.u_bira._6179_",
+   "pin": "A",
+   "bit": 19220,
+   "node": "n54835"
+  },
+  {
+   "rank": 123,
+   "inst": "u_mbist.u_bira._7122_",
+   "pin": "A1",
+   "bit": 19349,
+   "node": "n55281"
+  },
+  {
+   "rank": 124,
+   "inst": "u_apb._0929_",
+   "pin": "A2",
+   "bit": 993,
+   "node": "n3182"
+  },
+  {
+   "rank": 125,
+   "inst": "u_cpu._12804_",
+   "pin": "A2",
+   "bit": 7280,
+   "node": "n16645"
+  },
+  {
+   "rank": 126,
+   "inst": "u_cpu._13792_",
+   "pin": "B1",
+   "bit": 8292,
+   "node": "n20467"
+  },
+  {
+   "rank": 127,
+   "inst": "u_mbist.u_bira._6003_",
+   "pin": "A",
+   "bit": 19033,
+   "node": "n54209"
+  },
+  {
+   "rank": 128,
+   "inst": "u_mbist.u_bira._6243_",
+   "pin": "A",
+   "bit": 19288,
+   "node": "n55065"
+  }
+ ]
+}

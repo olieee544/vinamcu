@@ -1,0 +1,12 @@
+VinaMCU test-point analysis  (mode=sa)
+======================================================================
+Random patterns 4096 (seed 1); fault universe 142068; random-pattern-resistant (undetected) 37193
+What-if coverage with the same patterns (no netlist change):
+  baseline (random patterns only)       :  73.82 %   (+0 faults)
+  + 256 observation points              :  87.91 %   (+20023 faults)
+  + 128 control points                  :  75.77 %   (+2763 faults)
+  + 256 OP + 128 CP                     :  89.32 %   (+22016 faults)
+Coverage vs number of observation points: 1:75.66%  2:76.16%  4:76.74%  8:77.35%  16:78.33%  32:79.93%  64:82.35%  128:85.46%  256:87.91%
+Cost: each observation point = 1 scan flip-flop (or one XOR input into a shared one); each control point = 1 scan flip-flop + 1 mux/AND-OR.
+SCOAP summary: see scoap.txt (run scoap_report.py).  Control points are only modelled for stuck-at mode.
+Run time 256.9 s

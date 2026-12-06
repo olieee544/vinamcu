@@ -1,0 +1,2 @@
+protocol check: patterns 0..39: 40 patterns replayed cycle by cycle (104 edges each), 155760 comparisons, mismatches 0
+=== EDT PROTOCOL CHECK: PASSED ===

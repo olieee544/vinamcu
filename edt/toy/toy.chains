@@ -1,0 +1,241 @@
+CHAIN sys0 sys scan_in_sys[0] scan_out_sys[0] 6 0
+  t_s0_0
+  t_s0_1
+  t_s0_2
+  t_s0_3
+  t_s0_4
+  t_s0_5
+CHAIN sys1 sys scan_in_sys[1] scan_out_sys[1] 6 0
+  t_s1_0
+  t_s1_1
+  t_s1_2
+  t_s1_3
+  t_s1_4
+  t_s1_5
+CHAIN sys2 sys scan_in_sys[2] scan_out_sys[2] 6 0
+  t_s2_0
+  t_s2_1
+  t_s2_2
+  t_s2_3
+  t_s2_4
+  t_s2_5
+CHAIN sys3 sys scan_in_sys[3] scan_out_sys[3] 6 0
+  t_s3_0
+  t_s3_1
+  t_s3_2
+  t_s3_3
+  t_s3_4
+  t_s3_5
+CHAIN sys4 sys scan_in_sys[4] scan_out_sys[4] 6 0
+  t_s4_0
+  t_s4_1
+  t_s4_2
+  t_s4_3
+  t_s4_4
+  t_s4_5
+CHAIN sys5 sys scan_in_sys[5] scan_out_sys[5] 6 0
+  t_s5_0
+  t_s5_1
+  t_s5_2
+  t_s5_3
+  t_s5_4
+  t_s5_5
+CHAIN sys6 sys scan_in_sys[6] scan_out_sys[6] 6 0
+  t_s6_0
+  t_s6_1
+  t_s6_2
+  t_s6_3
+  t_s6_4
+  t_s6_5
+CHAIN sys7 sys scan_in_sys[7] scan_out_sys[7] 6 0
+  t_s7_0
+  t_s7_1
+  t_s7_2
+  t_s7_3
+  t_s7_4
+  t_s7_5
+CHAIN sys8 sys scan_in_sys[8] scan_out_sys[8] 6 0
+  t_s8_0
+  t_s8_1
+  t_s8_2
+  t_s8_3
+  t_s8_4
+  t_s8_5
+CHAIN sys9 sys scan_in_sys[9] scan_out_sys[9] 6 0
+  t_s9_0
+  t_s9_1
+  t_s9_2
+  t_s9_3
+  t_s9_4
+  t_s9_5
+CHAIN sys10 sys scan_in_sys[10] scan_out_sys[10] 6 0
+  t_s10_0
+  t_s10_1
+  t_s10_2
+  t_s10_3
+  t_s10_4
+  t_s10_5
+CHAIN sys11 sys scan_in_sys[11] scan_out_sys[11] 6 0
+  t_s11_0
+  t_s11_1
+  t_s11_2
+  t_s11_3
+  t_s11_4
+  t_s11_5
+CHAIN sys12 sys scan_in_sys[12] scan_out_sys[12] 6 0
+  t_s12_0
+  t_s12_1
+  t_s12_2
+  t_s12_3
+  t_s12_4
+  t_s12_5
+CHAIN sys13 sys scan_in_sys[13] scan_out_sys[13] 6 0
+  t_s13_0
+  t_s13_1
+  t_s13_2
+  t_s13_3
+  t_s13_4
+  t_s13_5
+CHAIN sys14 sys scan_in_sys[14] scan_out_sys[14] 6 0
+  t_s14_0
+  t_s14_1
+  t_s14_2
+  t_s14_3
+  t_s14_4
+  t_s14_5
+CHAIN sys15 sys scan_in_sys[15] scan_out_sys[15] 6 0
+  t_s15_0
+  t_s15_1
+  t_s15_2
+  t_s15_3
+  t_s15_4
+  t_s15_5
+CHAIN sys16 sys scan_in_sys[16] scan_out_sys[16] 6 0
+  t_s16_0
+  t_s16_1
+  t_s16_2
+  t_s16_3
+  t_s16_4
+  t_s16_5
+CHAIN sys17 sys scan_in_sys[17] scan_out_sys[17] 6 0
+  t_s17_0
+  t_s17_1
+  t_s17_2
+  t_s17_3
+  t_s17_4
+  t_s17_5
+CHAIN sys18 sys scan_in_sys[18] scan_out_sys[18] 6 0
+  t_s18_0
+  t_s18_1
+  t_s18_2
+  t_s18_3
+  t_s18_4
+  t_s18_5
+CHAIN sys19 sys scan_in_sys[19] scan_out_sys[19] 6 0
+  t_s19_0
+  t_s19_1
+  t_s19_2
+  t_s19_3
+  t_s19_4
+  t_s19_5
+CHAIN sys20 sys scan_in_sys[20] scan_out_sys[20] 6 0
+  t_s20_0
+  t_s20_1
+  t_s20_2
+  t_s20_3
+  t_s20_4
+  t_s20_5
+CHAIN sys21 sys scan_in_sys[21] scan_out_sys[21] 6 0
+  t_s21_0
+  t_s21_1
+  t_s21_2
+  t_s21_3
+  t_s21_4
+  t_s21_5
+CHAIN sys22 sys scan_in_sys[22] scan_out_sys[22] 6 0
+  t_s22_0
+  t_s22_1
+  t_s22_2
+  t_s22_3
+  t_s22_4
+  t_s22_5
+CHAIN sys23 sys scan_in_sys[23] scan_out_sys[23] 6 0
+  t_s23_0
+  t_s23_1
+  t_s23_2
+  t_s23_3
+  t_s23_4
+  t_s23_5
+CHAIN sys24 sys scan_in_sys[24] scan_out_sys[24] 6 0
+  t_s24_0
+  t_s24_1
+  t_s24_2
+  t_s24_3
+  t_s24_4
+  t_s24_5
+CHAIN sys25 sys scan_in_sys[25] scan_out_sys[25] 6 0
+  t_s25_0
+  t_s25_1
+  t_s25_2
+  t_s25_3
+  t_s25_4
+  t_s25_5
+CHAIN sys26 sys scan_in_sys[26] scan_out_sys[26] 6 0
+  t_s26_0
+  t_s26_1
+  t_s26_2
+  t_s26_3
+  t_s26_4
+  t_s26_5
+CHAIN sys27 sys scan_in_sys[27] scan_out_sys[27] 6 0
+  t_s27_0
+  t_s27_1
+  t_s27_2
+  t_s27_3
+  t_s27_4
+  t_s27_5
+CHAIN sys28 sys scan_in_sys[28] scan_out_sys[28] 6 0
+  t_s28_0
+  t_s28_1
+  t_s28_2
+  t_s28_3
+  t_s28_4
+  t_s28_5
+CHAIN sys29 sys scan_in_sys[29] scan_out_sys[29] 6 0
+  t_s29_0
+  t_s29_1
+  t_s29_2
+  t_s29_3
+  t_s29_4
+  t_s29_5
+CHAIN sys30 sys scan_in_sys[30] scan_out_sys[30] 6 0
+  t_s30_0
+  t_s30_1
+  t_s30_2
+  t_s30_3
+  t_s30_4
+  t_s30_5
+CHAIN sys31 sys scan_in_sys[31] scan_out_sys[31] 6 0
+  t_s31_0
+  t_s31_1
+  t_s31_2
+  t_s31_3
+  t_s31_4
+  t_s31_5
+CHAIN rtc0 rtc scan_in_rtc[0] scan_out_rtc[0] 5 0
+  t_r0_0
+  t_r0_1
+  t_r0_2
+  t_r0_3
+  t_r0_4
+CHAIN rtc1 rtc scan_in_rtc[1] scan_out_rtc[1] 4 0
+  t_r1_0
+  t_r1_1
+  t_r1_2
+  t_r1_3
+CHAIN tck0 tck scan_in_tck scan_out_tck 5 2
+  t_k_0
+  t_k_1
+  t_k_2
+  t_k_3
+  t_k_4

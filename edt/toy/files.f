@@ -1,0 +1,9 @@
+edt/toy/toy_core.v
+/home/oliee/VinaMCU_DFT/rtl/chip/vinamcu_chip_edt.v
+edt/toy/rtl/edt/edt_decomp.v
+edt/toy/rtl/edt/edt_comp.v
+edt/toy/rtl/edt/edt_top.v
+/home/oliee/VinaMCU_DFT/rtl/chip/vinamcu_occ.v
+/home/oliee/VinaMCU_DFT/rtl/chip/sky130_clk_cells_sim.v
+/home/oliee/VinaMCU_DFT/rtl/chip/vinamcu_pll.v
+edt/toy/tb_edt.v

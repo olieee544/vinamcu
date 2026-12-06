@@ -1,0 +1,37 @@
+{
+  "top": "vinamcu_top",
+  "clocks": [
+    "sys_clk",
+    "rtc_clk",
+    "tck"
+  ],
+  "resets": [
+    "por_n",
+    "trst_n"
+  ],
+  "static": [
+    "test_mode",
+    "scan_en"
+  ],
+  "input_domains": {
+    "tms": "tck",
+    "tdi": "tck",
+    "spi_miso": "sys_clk",
+    "_comment": "spi_miso is source-synchronous to SCLK generated from sys_clk",
+    "scan_in_sys": "sys_clk",
+    "scan_in_rtc": "rtc_clk",
+    "scan_in_tck": "tck"
+  },
+  "async_inputs": [
+    "uart_rx",
+    "gpio_in",
+    "i2c_scl_i",
+    "i2c_sda_i",
+    "wkup_pin"
+  ],
+  "test_mode_outputs": {
+    "core_pwr_en": "1",
+    "core_iso_en": "0"
+  },
+  "waivers": []
+}
