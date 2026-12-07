@@ -95,7 +95,12 @@ module tb_chip_lbist;
     shift_cfg(seedA, npat, sigA ^ 32'h00010000); session(expect_cyc + 50, 0);
     check(run_done && !run_pass, "2: wrong golden (one bit flipped) -> lb_pass = 0");
     begin : bitflip integer bf; for (bf = 0; bf < 32; bf = bf + 1) begin
-      shift_cfg(seedA, npat, sigA ^ (32'd1 << bf)); session(expect_cyc + 50, 0);
+      shift_cfg(seedA, npat, sigA ^ (32'd1 << bf));
+      if (bf > 0) begin
+        check(ow[151:88] === seedA && ow[87:64] === npat[23:0] && ow[63:32] === (sigA ^ (32'd1 << (bf-1))) && ow[31:0] === sigA, "2c: register holds after the session");
+        if (!(ow[63:32] === (sigA ^ (32'd1 << (bf-1))))) $display("  [FAIL] after the session with golden bit %0d flipped: golden field read back %h, expected %h", bf-1, ow[63:32], sigA ^ (32'd1 << (bf-1)));
+      end
+      session(expect_cyc + 50, 0);
       if (!(run_done && !run_pass)) $display("  [FAIL] golden bit %0d flipped but lb_pass=%b", bf, run_pass);
       check(run_done && !run_pass, "2b: every golden bit is compared");
     end end
