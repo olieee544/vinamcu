@@ -1,0 +1,6 @@
+[92] M1 CAUGHT (2 failing checks): two PRPG chain inputs swapped at the core (wiring)
+[92] M2 CAUGHT (2 failing checks): two chain outputs swapped at the MISR input (wiring)
+[92] M3 CAUGHT (2 failing checks): core scan_en stuck at 1 (the capture never happens)
+[92] M4 CAUGHT (5 failing checks): signature captured one clock after done, with priority over the shift (the bug fixed in 7B-3)
+[92] M5 OK (no effect, as expected): rtc / tck scan inputs not tied low but to the PRPG (those chains are never clocked: must NOT change the result) -> equivalence expected
+=== LBIST CHIP MUTATION CHECK: PASSED ===

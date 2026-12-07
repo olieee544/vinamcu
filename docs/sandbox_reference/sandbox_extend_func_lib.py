@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
-# Extend techlib/sky130_fd_sc_hd_func.lib with the 35 cell types the real VinaMCU netlist uses (functions of sky130_fd_sc_hd, written from the
-# library definition; the extended file is VALIDATED by rebuilding the user's ATPG bench and comparing all outputs on random patterns).
+# Extend techlib/sky130_fd_sc_hd_func.lib with the cell types the real VinaMCU netlists use (functions from sky130_fd_sc_hd definitions).
 import re, sys
 src, dst = sys.argv[1:3]
-lib = open(src).read().rstrip()
-assert lib.endswith("}"); lib = lib[:-1]
+lib = open(src).read().rstrip(); assert lib.endswith("}"); lib = lib[:-1]
 TIM = lambda rel, sense: ('      timing () { related_pin : "%s"; timing_sense : %s;\n        cell_rise (scalar) { values ("0.1"); }  cell_fall (scalar) { values ("0.1"); }\n'
                           '        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }\n') % (rel, sense)
-COMB = {  # name: (output pin, function)
+COMB = {
  "or2_0": ("X", "(A|B)"), "and2_0": ("X", "(A&B)"),
  "nor4b_1": ("Y", "(!A&!B&!C&D_N)"), "nor4bb_1": ("Y", "(!A&!B&C_N&D_N)"), "nand4b_1": ("Y", "!(!A_N&B&C&D)"), "nand4bb_1": ("Y", "!(!A_N&!B_N&C&D)"),
  "a222oi_1": ("Y", "!((A1&A2)|(B1&B2)|(C1&C2))"), "a31o_1": ("X", "((A1&A2&A3)|B1)"), "or4b_1": ("X", "(A|B|C|!D_N)"),
@@ -27,20 +25,17 @@ for name, (op, fn) in COMB.items():
     out.append(f'    pin ({op}) {{ direction : output; function : "{fn}";\n')
     for p in pins: out.append(TIM(p, "non_unate"))
     out.append("    }\n  }\n")
-DUP = {"dfstp_2": "dfstp_1"}   # same function, other drive strength
-FF = {  # name: (clock pin, edge, async pin or None, kind)
- "sdfrtp_1": ("CLK", "CLK", "RESET_B", "clear", "!RESET_B"), "sdfstp_2": ("CLK", "CLK", "SET_B", "preset", "!SET_B"),
- "sdfxtp_1": ("CLK", "CLK", None, None, None), "sdfrtn_1": ("CLK_N", "!CLK_N", "RESET_B", "clear", "!RESET_B"),
-}
+FF = {"sdfrtp_1": ("CLK", "CLK", "RESET_B", "clear", "!RESET_B"), "sdfstp_2": ("CLK", "CLK", "SET_B", "preset", "!SET_B"),
+      "sdfxtp_1": ("CLK", "CLK", None, None, None), "sdfrtn_1": ("CLK_N", "!CLK_N", "RESET_B", "clear", "!RESET_B")}
 for name, (ckp, clk_on, ap, kind, cond) in FF.items():
     out.append(f"  cell (sky130_fd_sc_hd__{name}) {{\n    area : 30.0;\n")
     out.append(f'    ff (IQ, IQ_N) {{ clocked_on : "{clk_on}"; next_state : "((D&!SCE)|(SCD&SCE))";' + (f' {kind} : "{cond}";' if kind else "") + " }\n")
     out.append(f"    pin ({ckp}) {{ direction : input; clock : true; capacitance : 0.002; }}\n")
     for p in ("D", "SCD", "SCE") + ((ap,) if ap else ()): out.append(f"    pin ({p}) {{ direction : input; capacitance : 0.002; }}\n")
     out.append('    pin (Q) { direction : output; function : "IQ";\n      timing () { related_pin : "%s"; timing_type : %s;\n        cell_rise (scalar) { values ("0.3"); }  cell_fall (scalar) { values ("0.3"); }\n        rise_transition (scalar) { values ("0.05"); }  fall_transition (scalar) { values ("0.05"); } }\n    }\n  }\n' % (ckp, "falling_edge" if ckp == "CLK_N" else "rising_edge"))
-import re as _re
+DUP = {"dfstp_2": "dfstp_1"}
+text = lib + "\n" + "".join(out)
 for new, old in DUP.items():
-    blk = _re.search(r"  cell \(sky130_fd_sc_hd__%s\) \{.*?\n  \}\n" % old, lib + "\n", _re.S).group(0)
-    out.append(blk.replace("sky130_fd_sc_hd__" + old, "sky130_fd_sc_hd__" + new))
-open(dst, "w").write(lib + "\n" + "".join(out) + "}\n")
-have = set(re.findall(r"cell \((sky130_fd_sc_hd__\w+)\)", open(dst).read())); print("cells in extended lib:", len(have))
+    blk = re.search(r"  cell \(sky130_fd_sc_hd__%s\) \{.*?\n  \}\n" % old, text + "\n", re.S).group(0)
+    text += blk.replace("sky130_fd_sc_hd__" + old, "sky130_fd_sc_hd__" + new)
+open(dst, "w").write(text + "}\n"); print("cells:", len(set(re.findall(r"cell \((sky130_fd_sc_hd__\w+)\)", text))))

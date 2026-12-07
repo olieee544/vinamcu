@@ -1,0 +1,6 @@
+Violations: 0
+  TOTAL     :  4375 FF bits
+Violations: 0   (waived: 0)
+2-FF synchronizers recognised: 39
+Qualified multi-bit captures (enable from synchronized control): 132
+=== GATE DFT-DRC/CDC: PASSED ===

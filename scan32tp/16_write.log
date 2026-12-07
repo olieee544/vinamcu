@@ -1,0 +1,45 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)
+
+-- Executing script file `scan32tp/16_write.ys' --
+
+1. Executing Liberty frontend: /home/oliee/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+Imported 428 cell types from liberty file.
+
+2. Executing Verilog-2005 frontend: rtl/mem/macros/macros_bb.v
+Parsing Verilog input from `rtl/mem/macros/macros_bb.v' to AST representation.
+Generating RTLIL representation for module `\sram_sp_1024x32'.
+Generating RTLIL representation for module `\flash_rom_4096x32'.
+Generating RTLIL representation for module `\sram_col_1024x1'.
+Successfully finished Verilog frontend.
+
+3. Executing JSON frontend.
+Importing module vinamcu_top from JSON tree.
+
+4. Executing HIERARCHY pass (managing design hierarchy).
+
+4.1. Analyzing design hierarchy..
+Top module:  \vinamcu_top
+
+4.2. Analyzing design hierarchy..
+Top module:  \vinamcu_top
+Removed 0 unused modules.
+
+5. Executing CHECK pass (checking for obvious problems).
+Checking module vinamcu_top...
+Found and reported 0 problems.
+7. Executing Verilog backend.
+
+7.1. Executing BMUXMAP pass.
+
+7.2. Executing DEMUXMAP pass.
+Dumping module `\vinamcu_top'.
+
+End of script. Logfile hash: 81cf2cac82, CPU: user 1.04s system 0.18s, MEM: 278.71 MB peak
+Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)
+Time spent: 44% 2x write_verilog (0 sec), 44% 2x read_json (0 sec), ...

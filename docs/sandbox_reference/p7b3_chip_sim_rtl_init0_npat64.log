@@ -1,0 +1,12 @@
+npat 64  expected cycles to done 8711
+session A: done=1 cycles=8711 (expected 8711)
+read-back after session A: deadbeefcafe12340000400000000064132d8d  (expected seed deadbeefcafe1234 npat 000040 golden 0)
+SIG A 64132d8d
+golden=sig session: done=1 pass=1 cycles=8711 (sig used 64132d8d)
+SIG B c62e4bcb
+session B: after-A c62e4bcb  fresh c62e4bcb
+checks: 19, failures: 0
+=== LBIST FULL-CHIP SIM (npat 64): PASSED ===
+- tb/tb_chip_lbist.v:118: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.49
+- Verilator: $finish at 5ms; walltime 25.964 s; speed 689.864 us/s

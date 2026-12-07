@@ -1,0 +1,39 @@
+LBIST coverage: dir=atpg32tp observe=sys fill=const source=prpg nch=32 seed=DEADBEEFCAFE1234 npat=8192
+model: 61277 nodes, fault universe 109092 (faultlib, collapsed); LBIST observes 4232 sys scan-cell outputs
+  patterns     256: detected   74551 / 109092 =  68.34 %   (    8 s)
+  patterns     512: detected   80196 / 109092 =  73.51 %   (   12 s)
+  patterns     768: detected   82714 / 109092 =  75.82 %   (   16 s)
+  patterns    1024: detected   84118 / 109092 =  77.11 %   (   20 s)
+  patterns    1280: detected   85098 / 109092 =  78.01 %   (   24 s)
+  patterns    1536: detected   85577 / 109092 =  78.44 %   (   27 s)
+  patterns    1792: detected   85973 / 109092 =  78.81 %   (   30 s)
+  patterns    2048: detected   86659 / 109092 =  79.44 %   (   34 s)
+  patterns    2304: detected   87102 / 109092 =  79.84 %   (   37 s)
+  patterns    2560: detected   87473 / 109092 =  80.18 %   (   40 s)
+  patterns    2816: detected   87898 / 109092 =  80.57 %   (   44 s)
+  patterns    3072: detected   88103 / 109092 =  80.76 %   (   47 s)
+  patterns    3328: detected   88573 / 109092 =  81.19 %   (   50 s)
+  patterns    3584: detected   88833 / 109092 =  81.43 %   (   53 s)
+  patterns    3840: detected   89203 / 109092 =  81.77 %   (   57 s)
+  patterns    4096: detected   89407 / 109092 =  81.96 %   (   60 s)
+  patterns    4352: detected   89578 / 109092 =  82.11 %   (   63 s)
+  patterns    4608: detected   89715 / 109092 =  82.24 %   (   67 s)
+  patterns    4864: detected   90041 / 109092 =  82.54 %   (   70 s)
+  patterns    5120: detected   90144 / 109092 =  82.63 %   (   73 s)
+  patterns    5376: detected   90270 / 109092 =  82.75 %   (   77 s)
+  patterns    5632: detected   90411 / 109092 =  82.88 %   (   81 s)
+  patterns    5888: detected   90589 / 109092 =  83.04 %   (   84 s)
+  patterns    6144: detected   90672 / 109092 =  83.12 %   (   87 s)
+  patterns    6400: detected   90928 / 109092 =  83.35 %   (   90 s)
+  patterns    6656: detected   90993 / 109092 =  83.41 %   (   94 s)
+  patterns    6912: detected   91098 / 109092 =  83.51 %   (   97 s)
+  patterns    7168: detected   91176 / 109092 =  83.58 %   (  100 s)
+  patterns    7424: detected   91291 / 109092 =  83.68 %   (  103 s)
+  patterns    7680: detected   91383 / 109092 =  83.77 %   (  106 s)
+  patterns    7936: detected   91452 / 109092 =  83.83 %   (  109 s)
+  patterns    8192: detected   91511 / 109092 =  83.88 %   (  113 s)
+coverage curve (detected / universe):
+     1024 patterns :   84118   77.11 %
+     4096 patterns :   89407   81.96 %
+     8192 patterns :   91511   83.88 %
+undetected after 8192 patterns: 17581

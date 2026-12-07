@@ -1,0 +1,8 @@
+syn/core32tp_bb.v: 35 ports
+LBIST wrapper flip-flops per module: {'lbist_chip_ctrl': 342}  total 342
+flip-flop census: all engine/controller flops have an asynchronous reset or set (power-up value defined)
+chip+LBIST netlist: syn/vinamcu_chip_lbist.syn.v   lbist_chip_ctrl flip-flops (config shift register + status): 342
+  PASS  LEC lbist_chip_ctrl: Of those cells 1110 are proven and 0 are unproven.
+  PASS  LEC vinamcu_occ: Of those cells 18 are proven and 0 are unproven.
+  PASS  LEC vinamcu_chip_lbist: Of those cells 264 are proven and 0 are unproven.
+=== LBIST CHIP SYNTH + LEC: PASSED ===

@@ -1,0 +1,11 @@
+VinaMCU GATE DFT DRC (test_mode = 1 netlist)
+============================================================
+Violations: 0
+
+Scan-readiness summary (flip-flop bits per clock domain)
+  rtc_clk   :   141 FF bits,   0 negedge,    0 without async/sync reset
+  sys_clk   :  4065 FF bits,   0 negedge, 2059 without async/sync reset
+  tck       :   169 FF bits,   2 negedge,    0 without async/sync reset
+  TOTAL     :  4375 FF bits
+
+Memories (need scan bypass / MBIST later)

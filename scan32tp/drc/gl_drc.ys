@@ -1,0 +1,26 @@
+read_liberty -ignore_miss_func -ignore_miss_dir /home/oliee/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+delete sky130_fd_sc_hd__mux2_1 sky130_fd_sc_hd__mux2i_1
+read_verilog techlib/cells_dft_override.v
+read_verilog rtl/mem/macros/sram_sp_1024x32.v rtl/mem/macros/flash_rom_4096x32.v rtl/mem/macros/sram_col_1024x1.v
+read_verilog syn/vinamcu_top.dft32tp.v
+hierarchy -check -top vinamcu_top
+proc
+memory -nomap
+# fold mux-feedback hold logic back into flip-flop enables (needed to recognise qualified CDC captures)
+opt_dff
+flatten
+opt_clean
+delete -port vinamcu_top/scan_en
+connect -set scan_en 1'0
+opt -full
+opt_clean
+write_json scan32tp/drc/11_gl_func.json
+delete -port vinamcu_top/test_mode
+connect -set test_mode 1'1
+opt -full
+# re-optimise combinational logic after tying test_mode=1: removes redundant terms such as
+# (~q & por_n) | por_n that opt cannot fold (absorption), so reset/clock tracing sees the real driver
+abc -g AND,NAND,OR,NOR,XOR,XNOR,ANDNOT,ORNOT,MUX
+opt -full
+opt_clean -purge
+write_json scan32tp/drc/11_gl_test.json

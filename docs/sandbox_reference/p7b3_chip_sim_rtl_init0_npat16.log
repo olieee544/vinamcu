@@ -1,0 +1,13 @@
+[90] running ./build_l7c/vl_i0_rtl/sim +NPAT=16 +EXPA=777812ad +EXPB=e67a0081 
+npat 16  expected cycles to done 2279
+session A: done=1 cycles=2279 (expected 2279)
+read-back after session A: deadbeefcafe123400001000000000777812ad  (expected seed deadbeefcafe1234 npat 000010 golden 0)
+SIG A 777812ad
+golden=sig session: done=1 pass=1 cycles=2279 (sig used 777812ad)
+SIG B e67a0081
+session B: after-A e67a0081  fresh e67a0081
+checks: 19, failures: 0
+=== LBIST FULL-CHIP SIM (npat 16): PASSED ===
+- tb/tb_chip_lbist.v:118: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.49
+- Verilator: $finish at 2ms; walltime 3.710 s; speed 700.649 us/s
