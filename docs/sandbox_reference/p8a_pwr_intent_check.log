@@ -1,0 +1,35 @@
+[80] (1) analyser self-test
+selftest crossings: [('w1', 'u_c.y', 'u_a.y'), ('w2', 'u_c.z', 'u_a.z')] unprotected: ['w2']
+=== PWR-INTENT SELFTEST: PASSED ===
+[80] (2) UPF as written (blocks not listed in the UPF are treated as PD_AON)
+top-level instances: 25   PD_AON: 11  PD_CORE: 14
+  PD_AON  : u_aon u_mbist u_mbtdr u_pmu u_rstc u_rtc u_tap
+  PD_CORE : u_apb u_bridge u_cpu u_flash u_gpio u_i2c u_ic u_spi u_sram0 u_sram1 u_sys u_timer u_uart u_wdt
+  (instances named _N_ are top-level glue gates: PD_AON, the parent domain)
+[80]     blocks assumed PD_AON although reset by rst_core_n (power-domain mismatch candidates):
+  u_mbist   UPF says PD_AON   reset says PD_CORE  resets ['rst_core_n'] 
+  u_mbtdr   UPF says PD_AON   reset says PD_CORE  resets ['rst_core_n', 'trst_n'] MIXED (also has trst_n)
+mismatching instances: 2
+MIXED-DOMAIN blocks (flops reset from BOTH rst_core_n and an always-on reset): u_mbtdr
+  -> a module cannot sit in two power domains: the part reset by rst_core_n loses power in STANDBY while the part reset by trst_n stays alive.
+  -> in the UPF it must be split (sys-side flops into PD_CORE, tck-side flops + the tdo path into PD_AON) or its sys-side must move to an always-on reset. Phase 8B.
+[80] (3) with the mismatching blocks moved to PD_CORE (as their reset says)
+PD_CORE -> PD_AON / output-port crossings: 18 (distinct nets 15)
+  PADDR                  u_apb.PADDR                  -> u_aon.PADDR, u_rtc.PADDR                                     ISO ISO_CORE clamp 0
+  PENABLE                u_apb.PENABLE                -> u_aon.PENABLE, u_rtc.PENABLE                                 ISO ISO_CORE clamp 0
+  PWRITE                 u_apb.PWRITE                 -> u_aon.PWRITE, u_rtc.PWRITE                                   ISO ISO_CORE clamp 0
+  cpu_trap               u_cpu.trap                   -> <PORT>                                                       ISO ISO_CORE clamp 0
+  gpio_oe                u_gpio.gpio_oe               -> <PORT>                                                       ISO ISO_CORE clamp 0
+  gpio_out               u_gpio.gpio_out              -> <PORT>                                                       ISO ISO_CORE clamp 0
+  i2c_scl_oe             u_i2c.scl_oe                 -> <PORT>                                                       ISO ISO_CORE clamp 0
+  i2c_sda_oe             u_i2c.sda_oe                 -> <PORT>                                                       ISO ISO_CORE clamp 0
+  mb_tdo                 u_mbtdr.tdo_mb               -> u_tap.mb_tdo                                                 ISO ISO_CORE clamp 0
+  spi_cs_n               u_spi.cs_n                   -> <PORT>                                                       ISO ISO_CORE_HI clamp 1
+  spi_mosi               u_spi.mosi                   -> <PORT>                                                       ISO ISO_CORE clamp 0
+  spi_sclk               u_spi.sclk                   -> <PORT>                                                       ISO ISO_CORE clamp 0
+  test_status            u_sys.test_status            -> <PORT>                                                       ISO ISO_CORE clamp 0
+  uart_tx                u_uart.uart_tx               -> <PORT>                                                       ISO ISO_CORE_HI clamp 1
+  wdt_timeout            u_wdt.wdt_timeout            -> u_rstc.wdt_timeout                                           ISO ISO_CORE clamp 0
+
+PD_AON -> PD_CORE crossings: 21 (distinct nets 6) -- always-on sources, no isolation needed
+=== PWR INTENT CHECK: FAILED (mixed-domain block: see above; to be fixed in Phase 8B) ===

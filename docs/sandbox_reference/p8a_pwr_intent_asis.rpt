@@ -1,0 +1,26 @@
+VinaMCU power-intent structural report (Phase 8A)
+==============================================================================
+top-level instances: 25   PD_AON: 11  PD_CORE: 14
+  PD_AON  : u_aon u_mbist u_mbtdr u_pmu u_rstc u_rtc u_tap
+  PD_CORE : u_apb u_bridge u_cpu u_flash u_gpio u_i2c u_ic u_spi u_sram0 u_sram1 u_sys u_timer u_uart u_wdt
+  (instances named _N_ are top-level glue gates: PD_AON, the parent domain)
+
+PD_CORE -> PD_AON / output-port crossings: 22 (distinct nets 16)
+  PADDR                  u_apb.PADDR                  -> u_aon.PADDR, u_mbist.PADDR, u_rtc.PADDR                      ISO ISO_CORE clamp 0
+  PENABLE                u_apb.PENABLE                -> u_aon.PENABLE, u_mbist.PENABLE, u_rtc.PENABLE                ISO ISO_CORE clamp 0
+  PWRITE                 u_apb.PWRITE                 -> u_aon.PWRITE, u_mbist.PWRITE, u_rtc.PWRITE                   ISO ISO_CORE clamp 0
+  cpu_trap               u_cpu.trap                   -> <PORT>                                                       ISO ISO_CORE clamp 0
+  gpio_oe                u_gpio.gpio_oe               -> <PORT>                                                       ISO ISO_CORE clamp 0
+  gpio_out               u_gpio.gpio_out              -> <PORT>                                                       ISO ISO_CORE clamp 0
+  i2c_scl_oe             u_i2c.scl_oe                 -> <PORT>                                                       ISO ISO_CORE clamp 0
+  i2c_sda_oe             u_i2c.sda_oe                 -> <PORT>                                                       ISO ISO_CORE clamp 0
+  mb_q0                  u_sram0.tst_q                -> u_mbist.tst_q0                                               ISO ISO_CORE clamp 0
+  mb_q1                  u_sram1.tst_q                -> u_mbist.tst_q1                                               ISO ISO_CORE clamp 0
+  spi_cs_n               u_spi.cs_n                   -> <PORT>                                                       ISO ISO_CORE_HI clamp 1
+  spi_mosi               u_spi.mosi                   -> <PORT>                                                       ISO ISO_CORE clamp 0
+  spi_sclk               u_spi.sclk                   -> <PORT>                                                       ISO ISO_CORE clamp 0
+  test_status            u_sys.test_status            -> <PORT>                                                       ISO ISO_CORE clamp 0
+  uart_tx                u_uart.uart_tx               -> <PORT>                                                       ISO ISO_CORE_HI clamp 1
+  wdt_timeout            u_wdt.wdt_timeout            -> u_rstc.wdt_timeout                                           ISO ISO_CORE clamp 0
+
+PD_AON -> PD_CORE crossings: 32 (distinct nets 14) -- always-on sources, no isolation needed
