@@ -12,7 +12,7 @@ DESC[3]="BIRA cannot use the last free spare row";                      FILE[3]=
 FROM[3]='(r_cnt <= free_rows)';                                         TO[3]='(r_cnt < free_rows)'
 DESC[4]="START accepted without the 0xA5 key (APB)";                    FILE[4]=rtl/mbist/mbist_subsys.v
 FROM[4]='PWDATA[0] & key_ok & ~busy & ~test_mode;';                     TO[4]='PWDATA[0] & ~busy & ~test_mode;'
-DESC[5]="JTAG start accepted with any key";                             FILE[5]=rtl/mbist/mbist_tdr.v
+DESC[5]="JTAG start accepted with any key";                             FILE[5]=rtl/mbist/mbist_tdr_aon.v
 FROM[5]="if (ctl_sh[0] && ctl_sh[31:24] == 8'hA5)";                     TO[5]="if (ctl_sh[0])"
 DESC[6]="REPAIRED flag never set";                                      FILE[6]=rtl/mbist/mbist_subsys.v
 FROM[6]='repaired_r <= rep_applied;';                                   TO[6]="repaired_r <= 1'b0;"

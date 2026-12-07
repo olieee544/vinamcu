@@ -1,0 +1,62 @@
+# =====================================================================
+# VinaMCU power intent (IEEE 1801 / UPF 2.1 style)
+# PD_AON  : always-on  (top glue, reset ctrl, PMU, AON regs, RTC, JTAG TAP)
+# PD_CORE : switchable (CPU, bus, memories, core peripherals, WDT)
+# Both domains 1.8 V (Sky130 HD) -> NO level shifters needed.
+# STANDBY = PD_CORE off, wake = reboot (no state retention, like MCU "standby" mode).
+# NOTE: not consumed by the open-source flow; written for review and for commercial
+#       power-aware tools later. Syntax has not been checked by a UPF tool.
+# =====================================================================
+set_design_top vinamcu_top
+
+# ---------------- domains ----------------
+create_power_domain PD_AON  -include_scope
+create_power_domain PD_CORE -elements { u_cpu u_bridge u_ic u_flash u_sram0 u_sram1 u_apb \
+                                        u_uart u_gpio u_timer u_sys u_spi u_i2c u_wdt }
+
+# ---------------- supplies ----------------
+create_supply_port VDD
+create_supply_port VSS
+create_supply_net  VDD
+create_supply_net  VSS
+create_supply_net  VDD_CORE_SW
+connect_supply_net VDD -ports VDD
+connect_supply_net VSS -ports VSS
+
+create_supply_set SS_AON  -function {power VDD}         -function {ground VSS}
+create_supply_set SS_CORE -function {power VDD_CORE_SW} -function {ground VSS}
+associate_supply_set SS_AON  -handle PD_AON.primary
+associate_supply_set SS_CORE -handle PD_CORE.primary
+
+# ---------------- power switch (header) ----------------
+create_power_switch SW_CORE -domain PD_AON \
+  -input_supply_port  {vin  VDD} \
+  -output_supply_port {vout VDD_CORE_SW} \
+  -control_port       {sw_en core_pwr_en} \
+  -on_state           {ON  vin {sw_en}} \
+  -off_state          {OFF {!sw_en}}
+
+# ---------------- isolation (PD_CORE outputs, placed in AON parent) ----------------
+# Clamp 0: APB PSEL/PENABLE/PWRITE into u_rtc/u_aon, wdt_timeout into u_rstc, pads.
+set_isolation ISO_CORE -domain PD_CORE \
+  -isolation_supply_set SS_AON \
+  -clamp_value 0 \
+  -applies_to outputs \
+  -isolation_signal core_iso_en -isolation_sense high \
+  -location parent
+# cs_n / uart_tx idle high -> clamp 1
+set_isolation ISO_CORE_HI -domain PD_CORE \
+  -isolation_supply_set SS_AON \
+  -clamp_value 1 \
+  -elements { u_spi/cs_n u_uart/uart_tx } \
+  -isolation_signal core_iso_en -isolation_sense high \
+  -location parent
+
+# ---------------- power states ----------------
+add_power_state PD_AON.primary  -state ON  {-supply_expr {power == `{FULL_ON, 1.8} && ground == `{FULL_ON, 0.0}}}
+add_power_state PD_CORE.primary -state ON  {-supply_expr {power == `{FULL_ON, 1.8} && ground == `{FULL_ON, 0.0}}}
+add_power_state PD_CORE.primary -state OFF {-supply_expr {power == `{OFF}}}
+
+# ---------------- DFT note ----------------
+# test_mode=1 forces core_pwr_en=1 and core_iso_en=0 (checked by rule DFT-04),
+# so scan/ATPG always sees PD_CORE powered and isolation transparent.

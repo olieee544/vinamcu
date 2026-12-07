@@ -1,0 +1,11 @@
+--- rtl/filelist_synth.f	2026-12-07 06:11:04.174847504 +0000
++++ rtl/filelist_synth.f	2026-12-07 06:11:04.300847423 +0000
+@@ -9,6 +9,8 @@
+ rtl/mbist/mbist_ctrl.v
+ rtl/mbist/mbist_bira.v
+ rtl/mbist/mbist_tdr.v
++rtl/mbist/mbist_tdr_aon.v
++rtl/mbist/mbist_tdr_core.v
+ rtl/mbist/mbist_subsys.v
+ rtl/periph/apb_uart.v
+ rtl/periph/apb_gpio.v

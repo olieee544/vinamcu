@@ -28,7 +28,7 @@ module mb_sys (
   wire mb_sel_ctl, mb_sel_stat, mb_cdr, mb_shdr, mb_udr, mb_tdo, tdo_oe;
   jtag_tap u_tap (.tck(tck), .trst_n(trst_n), .tms(tms), .tdi(tdi), .tdo(tdo), .tdo_oe(tdo_oe),
     .mb_sel_ctl(mb_sel_ctl), .mb_sel_stat(mb_sel_stat), .mb_cdr(mb_cdr), .mb_shdr(mb_shdr), .mb_udr(mb_udr), .mb_tdo(mb_tdo));
-  mbist_tdr u_tdr (.tck(tck), .trst_n(trst_n), .sys_clk(sys_clk), .sys_rst_n(rst_n),
+  mbist_tdr u_tdr (.tck(tck), .trst_n(trst_n), .sys_clk(sys_clk), .sys_rst_n(rst_n), .core_na_d(1'b0),
     .sel_ctl(mb_sel_ctl), .sel_stat(mb_sel_stat), .st_cdr(mb_cdr), .st_shdr(mb_shdr), .st_udr(mb_udr), .tdi(tdi),
     .tdo_mb(mb_tdo), .cfg_sys(cfg), .go_sys(go), .stat_sys(stat));
 

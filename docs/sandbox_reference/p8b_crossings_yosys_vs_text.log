@@ -1,0 +1,3 @@
+yosys bit-level extraction: PD_CORE -> PD_AON/port pairs 22, PD_AON -> PD_CORE pairs 24
+text analyser (non-glue): PD_CORE -> PD_AON/port 22, PD_AON -> PD_CORE 24
+=== CROSSING EXTRACTION: text analyser == yosys bit-level: PASSED ===

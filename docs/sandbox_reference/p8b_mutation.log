@@ -1,0 +1,20 @@
+# M2..M6 from the first run (all CAUGHT) and M1 rerun after the generator fix (CAUGHT).
+# First run of M1 was NOT CAUGHT because the --no-iso option of 82_pwr_model_gen.py still left the clamp on the unpowered branch (a defect of the mutation, not of the test); fixed, rerun below.
+[86] reference (no mutation)
+[86] reference PASSED (as required)
+[86] M2 CAUGHT (2 failing checks): wrong clamp value on spi_cs_n / uart_tx (0 instead of 1)
+  [FAIL] output not at its clamp while PD_CORE is off: spi_cs_n=0 (clamp is 1)  (line 86, cycle 305)
+[86] M3 CAUGHT (4 failing checks): PMU opens the power switch BEFORE enabling isolation
+  [FAIL] isolation must be enabled when the power switch opens  (line 80, cycle 296)
+[86] M4 CAUGHT (1 failing checks): TDR core half without the 'arm' mask (spurious start at wake)
+  [FAIL] GO_REJ must be 0: the start request issued while the core was off must not become a spurious start (STAT=c0)  (line 113, cycle 2572)
+[86] M5 CAUGHT (1 failing checks): firmware without the restore of the repair registers
+  [FAIL] firmware: repair registers lost + restored from BKP == original (TEST_STATUS=0000bad3, 0x600D expected; 0xBAD1/2 = not lost, 0xBAD3/4 = resto
+[86] M6 CAUGHT (2 failing checks): CORE_NA stuck at 0 (JTAG cannot tell that the core is off)
+  [FAIL] MBIST_STAT bit 70 CORE_NA must be 1 while the core is off  (line 91, cycle 1300)
+--- rerun of M1 with the corrected generator:
+[86] reference (no mutation)
+[86] reference PASSED (as required)
+[86] M1 CAUGHT (5 failing checks): no isolation at all (power-aware model without clamps)
+  [FAIL] output not at its clamp while PD_CORE is off: cpu_trap=1  (line 86, cycle 305)
+=== PWR MUTATION CHECK: PASSED (every injected error was caught) ===

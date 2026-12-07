@@ -1,7 +1,7 @@
 # =====================================================================
 # VinaMCU power intent (IEEE 1801 / UPF 2.1 style)
-# PD_AON  : always-on  (top glue, reset ctrl, PMU, AON regs, RTC, JTAG TAP)
-# PD_CORE : switchable (CPU, bus, memories, core peripherals, WDT)
+# PD_AON  : always-on  (top glue, reset ctrl, PMU, AON regs, RTC, JTAG TAP, MBIST JTAG registers u_mbtdr = tck side + CORE_NA status)
+# PD_CORE : switchable (CPU, bus, memories, core peripherals, WDT, MBIST engine u_mbist, MBIST TDR core half u_mbtdr_c)
 # Both domains 1.8 V (Sky130 HD) -> NO level shifters needed.
 # STANDBY = PD_CORE off, wake = reboot (no state retention, like MCU "standby" mode).
 # NOTE: not consumed by the open-source flow; written for review and for commercial
@@ -11,8 +11,10 @@ set_design_top vinamcu_top
 
 # ---------------- domains ----------------
 create_power_domain PD_AON  -include_scope
+# Phase 8B: u_mbist (MBIST engine + BIRA + APB slot 9) and u_mbtdr_c (TDR core half) added -- both are reset by rst_core_n.
+# u_mbtdr (the AON half: tck registers, cfg_t / start toggle, CORE_NA) is NOT listed: it stays in the parent domain PD_AON.
 create_power_domain PD_CORE -elements { u_cpu u_bridge u_ic u_flash u_sram0 u_sram1 u_apb \
-                                        u_uart u_gpio u_timer u_sys u_spi u_i2c u_wdt }
+                                        u_uart u_gpio u_timer u_sys u_spi u_i2c u_wdt u_mbist u_mbtdr_c }
 
 # ---------------- supplies ----------------
 create_supply_port VDD
@@ -57,6 +59,13 @@ add_power_state PD_AON.primary  -state ON  {-supply_expr {power == `{FULL_ON, 1.
 add_power_state PD_CORE.primary -state ON  {-supply_expr {power == `{FULL_ON, 1.8} && ground == `{FULL_ON, 0.0}}}
 add_power_state PD_CORE.primary -state OFF {-supply_expr {power == `{OFF}}}
 
+# ---------------- MBIST / JTAG notes (Phase 8B) ----------------
+# * u_mbtdr_c/stat_c (72 bit, CORE -> AON) is covered by the domain-wide ISO_CORE strategy (clamp 0): while PD_CORE is off the always-on TDR captures zeros and the
+#   status bit CORE_NA (STAT bit 70, computed from always-on signals) = 1.  The tdo path is entirely in PD_AON: no PD_CORE -> TAP crossing remains.
+# * MBIST repair registers (u_mbist, ahb_sram_mb spare rows) are NOT retained: STANDBY = reboot.  Firmware restores them after wake from the always-on BKP0/BKP1 registers
+#   (see docs/README_phase8B.md).  A retention strategy (set_retention) would be needed to keep them in hardware; not used.
+# * Isolation cells are not implemented in the open-source flow (the synthesis script excludes the lpflow cells): the isolation exists as intent here and as a
+#   behavioural model in scripts/82_pwr_model_gen.py.
 # ---------------- DFT note ----------------
 # test_mode=1 forces core_pwr_en=1 and core_iso_en=0 (checked by rule DFT-04),
 # so scan/ATPG always sees PD_CORE powered and isolation transparent.

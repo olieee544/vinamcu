@@ -1,0 +1,19 @@
+
+8. Printing statistics.
+
+=== mbist_tdr_core ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       16 wires
+      275 wire bits
+       15 public wires
+      274 public wire bits
+        8 ports
+      172 port bits
+      104 cells
+        1   $_AND_
+       98   $_DFF_PN0_
+        4   $_DFF_PN1_
+        1   $_XOR_
+

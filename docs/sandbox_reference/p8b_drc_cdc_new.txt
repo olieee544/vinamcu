@@ -1,0 +1,11 @@
+05_dft_drc.rpt:Violations: 0
+05_dft_drc.rpt:  TOTAL     :  3448 FF bits
+06_cdc.rpt:Violations: 0   (waived: 0)
+06_cdc.rpt:2-FF synchronizers recognised: 40
+06_cdc.rpt:Qualified multi-bit captures (enable from synchronized control): 132
+run.log:Violations: 0
+run.log:  TOTAL     :  3448 FF bits
+run.log:Violations: 0   (waived: 0)
+run.log:2-FF synchronizers recognised: 40
+run.log:Qualified multi-bit captures (enable from synchronized control): 132
+CDC: PASSED ===

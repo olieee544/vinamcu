@@ -1,0 +1,47 @@
+
+VinaMCU boot, RST_CAUSE=0x00000001
+== STAGE 1: POR boot, functional tests ==
+[PASS] CHIP_ID = 0x564E0100
+[PASS] .data init = 0xC0FFEE11
+[PASS] .bss zero = 0x00000000
+[PASS] SRAM0 byte = 0x1234AB78
+[PASS] SRAM1 half = 0xBEEFF00F
+[PASS] MUL/DIV = 0xFFFEF1FA
+[PASS] GPIO loopback = 0x00005AC3
+[PASS] TIMER match = 0x00000001
+[PASS] SPI mode rx = 0x00000096
+[PASS] SPI mode rx = 0x00000097
+[PASS] SPI mode rx = 0x00000094
+[PASS] SPI mode rx = 0x00000095
+[PASS] I2C write ACK = 0x00000000
+[PASS] I2C read ACK = 0x00000000
+[PASS] I2C readback = 0xDEAD5A01
+[PASS] I2C NACK @0x51 = 0x00000001
+Z[PASS] UART RX loopback = 0x0000005A
+[PASS] RTC counting = 0x00000001
+[PASS] RTC alarm = 0x00000001
+[PASS] RTC alarm clear = 0x00000000
+-> entering STANDBY (RTC alarm wake)
+   [harness] cycle 189857: PD_CORE power OFF
+   [harness] cycle 190339: PD_CORE power ON (wake)
+
+VinaMCU boot, RST_CAUSE=0x00000004
+== STAGE 2: wake from STANDBY ==
+[PASS] RST_CAUSE stby = 0x00000004
+[PASS] BKP retained = 0x00000001
+
+VinaMCU boot, RST_CAUSE=0x00000002
+== STAGE 3: after WDT reset ==
+[PASS] WDT kick (stage 2) = 0x00000000
+[PASS] RST_CAUSE wdt = 0x00000002
+[PASS] BKP stage = 0x00000002
+[PASS] WDT stopped by reset = 0x00000000
+total failures = 0x00000000
+ALL FIRMWARE TESTS PASSED
+
+---------------------------------------------
+cpu_trap at cycle 291092
+TEST_STATUS        = 0x0000600D (expect 0x0000600D)
+SPI slave ok_mask  = 0xF (expect 0xF, master->slave bytes, 4 modes)
+JTAG IDCODE        = 0x1564E001, done@552, ok=1
+=== SYSTEM SIM (CXXRTL): PASSED ===

@@ -1,0 +1,7 @@
+A: first boot
+   PD_CORE power OFF at cycle 304
+B: core OFF
+C: wake
+   PD_CORE power ON at cycle 1919
+checks: 18, failures: 0, clocks: 2572
+=== PWR-AWARE CHIP TEST: PASSED ===

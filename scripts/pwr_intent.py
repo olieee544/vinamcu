@@ -31,6 +31,7 @@ def parse_modules(text):
 def parse_top_instances(body):
     """named-port instances in the top module body -> {inst: (celltype, {port: netexpr})}"""
     out = {}
+    body = re.sub(r"#\(\s*(?:\.\w+\([^()]*\)\s*,?\s*)*\)", "", body)       # drop '#( .PARAM(v), ... )' of parameterised instances (RTL view): 'picorv32 #(..) u_cpu (' -> 'picorv32  u_cpu ('
     for m in re.finditer(r"^\s{2}(\\?\S+)\s+(\\?[\w$.\[\]\\]+)\s*\(\n(.*?)\n\s{2}\);", body, re.S | re.M):
         ctype, iname, conns = m.group(1), m.group(2), m.group(3)
         if ctype in ("assign", "wire", "input", "output", "reg"): continue
@@ -62,27 +63,39 @@ def domain_of(inst, upf, default="PD_AON"):
         if inst in v["elements"]: return d
     return default
 
+def net_elems(expr):
+    """base net names in a port connection expression: a plain / escaped net, a bit select, or a CONCATENATION { a, b[3:0], \\c[1] [2], ... } (each element counted once).
+    Constants (4'b0), replications and empty connections yield nothing."""
+    ex = expr.strip()
+    if not ex: return []
+    if ex.startswith("{"):
+        out = []; seen = set()
+        for part in ex.strip("{} \t\n").split(","):
+            for b in net_elems(part):
+                if b not in seen: seen.add(b); out.append(b)
+        return out
+    if re.match(r"^\d+'", ex): return []
+    mm = re.match(r"^(\\\S+)\s*(\[[^\]]*\])?\s*$", ex)                 # escaped identifier: keeps its own [n]; a trailing [n] is a bit select
+    base = mm.group(1) if mm else re.sub(r"\s*\[[^\]]*\]\s*$", "", ex)
+    return [base] if re.match(r"^\\?[\w$\\.\[\]]+$", base) else []
+
 def analyse(net_text, upf, forced_map=None, top_name="vinamcu_top"):
     mods = parse_modules(net_text); top = mods[top_name]; insts = parse_top_instances(top["body"])
     port_dir = {}
     for iname, (ctype, pc) in insts.items():
         mp = mods.get(ctype)
-        if mp is None:
+        if mp is None:                                    # parameterised instance: type '\\$paramod$<hash>\\name' -> module 'name' (RTL view) or the same long name (Sky130 view)
+            base = ctype.split("\\")[-1]
             for k in mods:
-                if k.endswith("\\" + ctype) or k == ctype: mp = mods[k]; break
+                if k == base or k.endswith("\\" + base): mp = mods[k]; break
         port_dir[iname] = mp["ports"] if mp else {}
     dom = {i: (forced_map or {}).get(i) or domain_of(i, upf) for i in insts}
     drivers = collections.defaultdict(list); loads = collections.defaultdict(list)
     for iname, (ctype, pc) in insts.items():
         for p, e in pc.items():
-            ex = e.strip()
-            if re.match(r"^\d+'", ex) or ex.startswith("{"): continue
-            # escaped identifiers keep their bracket part:  \PRD[10] [31]  -> net name '\PRD[10]' (the trailing [31] is a bit select of the bus)
-            mm = re.match(r"^(\\\S+)\s*(\[[^\]]*\])?\s*$", ex)
-            base = mm.group(1) if mm else re.sub(r"\s*\[[^\]]*\]\s*$", "", ex)
-            if not re.match(r"^\\?[\w$\\.\[\]]+$", base): continue
             d = port_dir[iname].get(p, {}).get("dir")
-            (drivers if d == "output" else loads)[base].append((iname, p))
+            for base in net_elems(e):
+                (drivers if d == "output" else loads)[base].append((iname, p))
     alias = {}
     for lhs, rhs in top_assigns(top["body"]):
         l = re.sub(r"\s*\[.*\]\s*$", "", lhs).strip(); r = re.sub(r"\s*\[.*\]\s*$", "", rhs).strip()

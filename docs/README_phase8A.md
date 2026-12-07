@@ -1,5 +1,9 @@
 # Phase 8A -- power-intent inventory and structural check
 
+> **CORRECTION (found in 8B):** the first version of `pwr_intent.py` skipped any port connected to a concatenation (`{ _1_[15:13], PSEL }`), so the nets `PSEL` and `PWDATA` (u_apb -> u_aon / u_rtc)
+> were missing from the crossing list. Correct counts for the 6C design with u_mbist / u_mbtdr in PD_CORE: **17 distinct PD_CORE -> PD_AON / port nets** (not 15) and **10** PD_AON -> PD_CORE nets (not 6).
+> The findings F1-F5 are unchanged (both missing nets are covered by the domain-wide ISO_CORE clamp 0). The analyser is fixed and cross-checked against an independent Yosys bit-level extraction (8B).
+
 8A answers: **what does the chip's power intent really look like, and where does the UPF disagree with the RTL?** Nothing in RTL, netlist or UPF is changed.
 All numbers below come from the sandbox (Python on the hierarchical netlist `syn/vinamcu_top.syn.v` and `upf/vinamcu.upf` of package VinaMCU_P8_pkg, MD5 15203a01...); not yet run on the user's machine.
 
@@ -23,7 +27,7 @@ Two real tool bugs were found and fixed while building it (bus nets `PRD[n]` mer
 | F3 | The `ISO_CORE` strategy is domain-wide, so `mb_tdo` shows as "isolated" only by accident; the design never decided it | analysis | Medium |
 | F4 | MBIST repair state (`rrv/rra/rcv/rci`, 758 flops in `u_mbist`; spare rows 128 flops in each `ahb_sram_mb`) is plain registers in PD_CORE and **is lost in STANDBY** (already stated in README_phase6B) | RTL + flop census | Medium (functional: must be reloaded after wake) |
 | F5 | Synthesis `dont_use` contains `*lpflow*`, the Sky130 HD family that holds the low-power cells (isolation, level shifters). The open flow therefore cannot insert real isolation cells; the isolation exists only in UPF intent | `scripts/07_synth_sky130.sh` | Medium (limits 8B: isolation can be modelled, not implemented with real cells, unless the dont_use list is changed and the real liberty is checked) |
-| F6 | With the two blocks placed in PD_CORE, the remaining crossings are covered: 18 PD_CORE -> PD_AON / port crossings (15 distinct nets) each map to a strategy; clamp 1 for `cs_n` / `uart_tx` (idle high) confirmed; 21 PD_AON -> PD_CORE crossings (6 nets) need no isolation | `reports/80_pwr_intent_corrected.rpt` | Info |
+| F6 | With the two blocks placed in PD_CORE, the remaining crossings are covered: 17 PD_CORE -> PD_AON / port nets (corrected; first reported as 15) each map to a strategy; clamp 1 for `cs_n` / `uart_tx` (idle high) confirmed; PD_AON -> PD_CORE crossings (10 nets, corrected; first reported as 6) need no isolation | `reports/80_pwr_intent_corrected.rpt` | Info |
 | F7 | `rst_aon_n` / `por_n` fan-out, PMU sequence (iso on -> reset on -> power off -> power on -> iso off -> reset off) and the `test_mode` override of `core_pwr_en` / `core_iso_en` are consistent with the UPF comments; not re-verified dynamically | RTL read | Info |
 
 ## 4. Result of `bash scripts/80_pwr_intent_check.sh`
@@ -41,4 +45,4 @@ Two real tool bugs were found and fixed while building it (bus nets `PRD[n]` mer
 cd ~ && tar -xzf VinaMCU_P8A_delta.tar.gz
 cd ~/VinaMCU_DFT && bash scripts/80_pwr_intent_check.sh 2>&1 | tee reports/80_pwr_intent_check.log
 ```
-Expected: self-test PASSED, `u_mbist` and `u_mbtdr` listed as mismatches, the MIXED-DOMAIN line for `u_mbtdr`, 18 covered crossings, final line FAILED (mixed-domain block).
+Expected: self-test PASSED, `u_mbist` and `u_mbtdr` listed as mismatches, the MIXED-DOMAIN line for `u_mbtdr`, 17 covered nets (corrected), final line FAILED (mixed-domain block).

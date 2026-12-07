@@ -18,7 +18,9 @@ chk() {   # name, top, files...
   echo "[56] $name: OK  cells:$cells  flops: $ff"
 }
 chk bira      mbist_bira      rtl/mbist/mbist_bira.v
-chk tdr       mbist_tdr       rtl/mbist/mbist_tdr.v
+chk tdr       mbist_tdr       rtl/mbist/mbist_tdr.v rtl/mbist/mbist_tdr_aon.v rtl/mbist/mbist_tdr_core.v
+chk tdr_aon   mbist_tdr_aon   rtl/mbist/mbist_tdr_aon.v
+chk tdr_core  mbist_tdr_core  rtl/mbist/mbist_tdr_core.v
 chk subsys    mbist_subsys    rtl/mbist/mbist_algo_rom.v rtl/mbist/mbist_ctrl.v rtl/mbist/mbist_bira.v rtl/mbist/mbist_subsys.v
 chk sram_bank ahb_sram_mb     rtl/mem/ahb_sram_mb.v rtl/mem/macros/macros_bb.v
 chk tap       jtag_tap        rtl/dft/jtag_tap.v

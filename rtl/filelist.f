@@ -9,6 +9,8 @@ rtl/mbist/mbist_algo_rom.v
 rtl/mbist/mbist_ctrl.v
 rtl/mbist/mbist_bira.v
 rtl/mbist/mbist_tdr.v
+rtl/mbist/mbist_tdr_aon.v
+rtl/mbist/mbist_tdr_core.v
 rtl/mbist/mbist_subsys.v
 rtl/periph/apb_uart.v
 rtl/periph/apb_gpio.v

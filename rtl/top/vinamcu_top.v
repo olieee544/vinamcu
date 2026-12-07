@@ -6,7 +6,8 @@
 // Memory map: 0x0000_0000 FLASH 16K | 0x2000_0000 SRAM0 4K | 0x2000_1000 SRAM1 4K
 // APB 0x4000_n000: 0 UART 1 GPIO 2 TIMER 3 SYSCTRL 4 SPI 5 I2C 6 WDT 7 RTC 8 AON_CTRL 9 MBIST (Phase 6B)
 // Phase 6B: u_sram0/u_sram1 = ahb_sram_mb (MBIST port + spare row/col repair), u_mbist = engine+BIRA+APB (PD_CORE),
-//           u_mbtdr = JTAG MBIST TDRs (tck domain / CDC, PD_AON side), TAP gets MBIST_CTL / MBIST_STAT.
+//           JTAG MBIST TDRs, TAP gets MBIST_CTL / MBIST_STAT.
+// Phase 8B: the TDR is split by power domain: u_mbtdr = PD_AON half, u_mbtdr_c = PD_CORE half (see UPF).
 module vinamcu_top #(parameter FW_HEX = "fw/firmware.hex") (
   input  wire        sys_clk,
   input  wire        rtc_clk,
@@ -57,11 +58,17 @@ module vinamcu_top #(parameter FW_HEX = "fw/firmware.hex") (
   jtag_tap u_tap (.tck(tck), .trst_n(trst_n), .tms(tms), .tdi(tdi), .tdo(tdo), .tdo_oe(tdo_oe),
     .mb_sel_ctl(mb_sel_ctl), .mb_sel_stat(mb_sel_stat), .mb_cdr(mb_cdr), .mb_shdr(mb_shdr), .mb_udr(mb_udr), .mb_tdo(mb_tdo));
 
-  // MBIST JTAG test-data registers (tck domain) + synchronisers into sys_clk
-  wire [11:0] mb_cfg; wire mb_go; wire [71:0] mb_stat;
-  mbist_tdr u_mbtdr (.tck(tck), .trst_n(trst_n), .sys_clk(sys_clk), .sys_rst_n(rst_core_n),
+  // MBIST JTAG test-data registers.  Phase 8B: split by power domain.
+  //   u_mbtdr   (PD_AON)  : tck-side registers, configuration cfg_t + start toggle (survive STANDBY), CORE_NA status, tdo path
+  //   u_mbtdr_c (PD_CORE) : status register, synchronisers into sys_clk; its stat_c output is the isolated CORE -> AON crossing
+  // core_na_d = PD_CORE not available (unpowered / isolated / in reset), computed ONLY from always-on signals.
+  wire [11:0] mb_cfg_t, mb_cfg; wire mb_go_tog, mb_go; wire [71:0] mb_stat, mb_stat_c;
+  wire core_na_d = ~(core_pwr_en & ~core_iso_en) | ~rst_core_n;
+  mbist_tdr_aon u_mbtdr (.tck(tck), .trst_n(trst_n), .sys_clk(sys_clk), .sys_rst_n(rst_aon_n), .core_na_d(core_na_d),
     .sel_ctl(mb_sel_ctl), .sel_stat(mb_sel_stat), .st_cdr(mb_cdr), .st_shdr(mb_shdr), .st_udr(mb_udr), .tdi(tdi),
-    .tdo_mb(mb_tdo), .cfg_sys(mb_cfg), .go_sys(mb_go), .stat_sys(mb_stat));
+    .tdo_mb(mb_tdo), .cfg_t_o(mb_cfg_t), .go_tog_o(mb_go_tog), .stat_c(mb_stat_c));
+  mbist_tdr_core u_mbtdr_c (.sys_clk(sys_clk), .sys_rst_n(rst_core_n), .cfg_t(mb_cfg_t), .go_tog(mb_go_tog), .stat_sys(mb_stat),
+    .cfg_sys(mb_cfg), .go_sys(mb_go), .stat_c(mb_stat_c));
 
   // ---------------- CPU ----------------
   wire        mem_valid, mem_instr, mem_ready;

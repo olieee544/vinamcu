@@ -1,0 +1,37 @@
+[80] (1) analyser self-test
+selftest crossings: [('w1', 'u_c.y', 'u_a.y'), ('w2', 'u_c.z', 'u_a.z')] unprotected: ['w2']
+=== PWR-INTENT SELFTEST: PASSED ===
+[80b] build_p8/top_rtl.v: 38 module(s), 22 top-level named instances
+[80] (2) current design (build_p8/top_rtl.v, upf/vinamcu.upf)
+mismatching instances: 0
+top-level instances: 30   PD_AON: 14  PD_CORE: 16
+  PD_AON  : u_aon u_mbtdr u_pmu u_rstc u_rtc u_tap
+  PD_CORE : u_apb u_bridge u_cpu u_flash u_gpio u_i2c u_ic u_mbist u_mbtdr_c u_spi u_sram0 u_sram1 u_sys u_timer u_uart u_wdt
+  (instances named _N_ are top-level glue gates: PD_AON, the parent domain)
+PD_CORE -> PD_AON / output-port crossings: 22 (distinct nets 17)
+  PADDR                  u_apb.PADDR                  -> u_aon.PADDR, u_rtc.PADDR                                     ISO ISO_CORE clamp 0
+  PENABLE                u_apb.PENABLE                -> u_aon.PENABLE, u_rtc.PENABLE                                 ISO ISO_CORE clamp 0
+  PSEL                   u_apb.PSEL                   -> u_aon.PSEL, u_rtc.PSEL                                       ISO ISO_CORE clamp 0
+  PWDATA                 u_apb.PWDATA                 -> u_aon.PWDATA, u_rtc.PWDATA                                   ISO ISO_CORE clamp 0
+  PWRITE                 u_apb.PWRITE                 -> u_aon.PWRITE, u_rtc.PWRITE                                   ISO ISO_CORE clamp 0
+  cpu_trap               u_cpu.trap                   -> <PORT>                                                       ISO ISO_CORE clamp 0
+  gpio_oe                u_gpio.gpio_oe               -> <PORT>                                                       ISO ISO_CORE clamp 0
+  gpio_out               u_gpio.gpio_out              -> <PORT>                                                       ISO ISO_CORE clamp 0
+  i2c_scl_oe             u_i2c.scl_oe                 -> <PORT>                                                       ISO ISO_CORE clamp 0
+  i2c_sda_oe             u_i2c.sda_oe                 -> <PORT>                                                       ISO ISO_CORE clamp 0
+  mb_stat_c              u_mbtdr_c.stat_c             -> u_mbtdr.stat_c                                               ISO ISO_CORE clamp 0
+  spi_cs_n               u_spi.cs_n                   -> <PORT>                                                       ISO ISO_CORE_HI clamp 1
+  spi_mosi               u_spi.mosi                   -> <PORT>                                                       ISO ISO_CORE clamp 0
+  spi_sclk               u_spi.sclk                   -> <PORT>                                                       ISO ISO_CORE clamp 0
+  test_status            u_sys.test_status            -> <PORT>                                                       ISO ISO_CORE clamp 0
+  uart_tx                u_uart.uart_tx               -> <PORT>                                                       ISO ISO_CORE_HI clamp 1
+  wdt_timeout            u_wdt.wdt_timeout            -> u_rstc.wdt_timeout                                           ISO ISO_CORE clamp 0
+
+PD_AON -> PD_CORE crossings: 24 (distinct nets 7) -- always-on sources, no isolation needed
+[80] (3) independent bit-level extraction (Yosys) vs text analyser
+yosys bit-level extraction: PD_CORE -> PD_AON/port pairs 22, PD_AON -> PD_CORE pairs 24
+text analyser (non-glue): PD_CORE -> PD_AON/port 22, PD_AON -> PD_CORE 24
+=== CROSSING EXTRACTION: text analyser == yosys bit-level: PASSED ===
+[80] (4) negative control: the Phase 6C design must still be flagged
+[80]     6C design flagged as expected (u_mbist / u_mbtdr mismatch, u_mbtdr mixed-domain)
+=== PWR INTENT CHECK: PASSED ===
